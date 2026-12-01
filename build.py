@@ -1134,6 +1134,7 @@ def build():
     if data_cards_keyed:
         _pinned = ["2026-10-14-DrX-100万组合模拟仓",
                    "2026-10-14-DrX-新金路箱体回归模拟交易",
+                   "2026-12-01-DrX-滨江集团箱体对照模拟盘",
                    "2026-11-06-SGu-双基金核心卫星模拟仓"]
         _map = dict(data_cards_keyed)
         tab_cards["data"] = ([_map[k] for k in _pinned if k in _map]
