@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrX-沪深300箱体筛选模拟仓 · DrX Daily</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261201a">
+
+
+<script>(function(){try{var t=localStorage.getItem('drx_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script><script>(function(){try{var l=localStorage.getItem('drx_lang');if(l==='en'){document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';}}catch(e){}})();</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top-row"><p class="back"><a href="../../index.html#data">← <span class="lz">全部报告</span><span class="le">All Reports</span></a></p><span class="top-btns"><a class="msg-btn drx-account-link" href="../../account.html"><span class="lz">账号</span><span class="le">Account</span></a><button type="button" class="theme-toggle lang-toggle">EN</button></span></div>
+<p class="actions"><button type="button" onclick="window.print()"><span class="lz">下载 PDF / 打印</span><span class="le">Download PDF / Print</span></button> <button type="button" class="theme-toggle">深色模式</button><span class="prevnext"><a href="../../custom/数据掘金/2026-11-06-SGu-双基金核心卫星模拟仓.html" title="SGu-双基金核心-卫星模拟仓：每日运行记录"><span class="lz">后一篇 ↑</span><span class="le">Next ↑</span></a><a href="../../custom/数据掘金/2026-11-16-DrX-Transformer实操第四篇-Phase3技术报告.html" title="DrX-Transformer 实操 · 第四篇：Phase 3 技术报告——数据源核查、诊断试点与付费数据准入"><span class="lz">前一篇 ↓</span><span class="le">Prev ↓</span></a></span></p>
+<h1><span class="lz">DrX-沪深300箱体筛选模拟仓</span><span class="le">DrX-CSI 300 Box-Regression Screened Portfolio: A CNY 1,000,000 Simulated Account</span></h1><div class="abstract"><h3><span class="lz">英文摘要</span><span class="le">Abstract</span></h3><p>This page documents a CNY 1,000,000 simulated portfolio that combines two layers. The first layer is a screening model for CSI 300 constituents: using a 180-day robust price box and an OLS regression channel on forward-adjusted prices, each stock receives a fitness score out of 100 built from trend fit, position inside the box, box quality, channel fit and liquidity; the watchlist takes the top 20 names of the highest grade. The second layer trades those names under the same mechanical box-regression rule set used by this site&#x27;s single-stock simulated accounts: limit buys at the box lower edge split into a 60 percent trial tranche and a 40 percent confirmation tranche, a hard stop locked at entry from ATR and box height, and a three-step 30/40/30 take-profit ladder. A portfolio layer caps concurrent holdings at eight names and new entries at two per day, sizes each position by trend regime, and limits the locked maximum loss of every trade to 1.00 percent of equity. The account is revalued daily and every signal, fill and rule decision is logged, so the experiment separates the value of screening-based stock selection from the value of the trading rules themselves.</p></div>
+<p><strong>DrX Quantitative Research</strong> · 2026年12月3日启动 · 每日 17:20 更新</p>
+<blockquote>
+<p>100 万元虚拟资金，两层结构：第一层用沪深300 boxreg 适配筛选器选出观察名单（A 档前 20 只），第二层对名单内的股票执行与新金路、滨江集团模拟盘完全相同的箱体回归数字规程，并在组合层加上仓位与风险约束。本仓要回答的问题是：当「选股」交给筛选器、「买卖」交给机械规则时，多股组合的箱体策略能否摆脱单股模拟盘里反复止损的宿命。全程模拟研究，与任何实盘持仓无关，信号不构成投资建议。</p>
+</blockquote>
+<!-- DAILY-CARD:START -->
+
+<h2>今日操作（2026-12-03 盘前）</h2>
+<ul>
+<li>目前空仓；现金 1,000,000.00 元（组合今日启动，尚无权益记录）</li>
+</ul>
+<p><strong>今天怎么做：</strong></p>
+<ul>
+<li>首日信号将于今日盘前按 2026-12-02 收盘数据逐只重算生成，命中买入区的股票挂下沿限价单，明日盘中判定成交</li>
+</ul>
+<blockquote>
+<p>本卡每天早晚轮动更新，只显示当天内容；历史记录见下方「每日记录」。</p>
+</blockquote>
+<!-- DAILY-CARD:END -->
+
+<h2>一、规则</h2>
+<h3>1. 选股口径（第一层：筛选器）</h3>
+<ul>
+<li>股票池为沪深 300 成分股，用 boxreg 引擎（180 日稳健箱体 + 回归通道，前复权）逐只打适配度分：趋势适配 30 分、箱体位置 30 分、箱体质量 20 分、通道贴合 10 分、流动性 10 分，满分 100 分。</li>
+<li>分档：A 档 = 总分不低于 70 分、Box 位置不高于 0.30、且非下降弱箱体；B 档为观察；C 档为不适合。</li>
+<li>观察名单取 A 档前 20 只。首期名单来自 2026-12-01 收盘的筛选结果（全榜见《DrX-沪深300箱体回归适配筛选与回测校准》）；名单每月随筛选器重跑刷新一次，刷新时已持仓的股票即使掉出名单，也按建仓时锁定的箱体走完本轮再退出，不中途换仓。</li>
+<li>名单说明：首期前 19 只即筛选总榜第 1–19 名；总榜第 20–22 名（巨人网络、山东黄金、昆仑万维，适配度同为 92.00 分）因 Box 位置分别为 0.31、0.39、0.33、高于 A 档 0.30 的位置上限，被分档规则划入 B 档，故第 20 个名额由总榜第 23 名长安汽车（位置 0.21）递补。</li>
+</ul>
+<h3>2. 单只买卖（第二层：数字规程，与单股模拟盘完全一致）</h3>
+<ul>
+<li>每日收盘后对名单内股票逐只重算箱体与回归通道（180 日窗口，前复权）。Box 位置 =（收盘价 − 箱体下沿）/ 箱高。</li>
+<li>买入信号：Box 位置不高于 0.25 且趋势过滤允许（下降弱箱体或脱离 -2σ 通道者计划仓位为 0，不开仓）。次日挂下沿限价单，分 T0 试探仓 60% + T1 确认仓 40% 两档；T1 档以 T0 成交日收盘是否守住硬止损线为确认条件，跌破则次日开盘止损退出。</li>
+<li>成交判定：次日最低价不高于限价 − 0.01 元才成交；次日开盘低于限价 ×（1 − 1.50%）触发跳空保护，买单取消。</li>
+<li>硬止损：止损距离 = min(1 倍 ATR20, 箱高 × 20%)，且不小于下沿的 2.50%；止损价 = 下沿 − 止损距离。建仓时连同箱体一并锁定，持仓期间不随每日重算漂移。止损按预设价格盘中执行：持仓可卖后盘中最低价触及止损价即以止损价卖出，跳空低开跌破按开盘价；买入当日触发不可卖，次日开盘无条件止损。不按收盘价结算。</li>
+<li>三阶止盈 3:4:3：TP1 卖 30%，价取箱体中轴与回归中轨末端的较高者且不低于限价 × 1.02；TP2 卖 40%，价为下沿 + 0.80 × 箱高；TP3 卖剩余 30%，价取箱体上沿与通道 +2σ 末端的较低者；阶梯严格递增。止盈按预设价格盘中执行（最高价不低于限价 + 0.01 元判定成交）。</li>
+<li>费用：佣金 0.03%（最低 5 元）双边，卖出另加印花税 0.10%。</li>
+</ul>
+<h3>3. 组合层约束（本仓新增，共四条）</h3>
+<ul>
+<li><strong>目标仓位分档</strong>：单只目标仓位按趋势占组合权益——上升趋势 15.00%、横向 12.50%、下降强支撑 6.25%（即单股规程计划总仓 60% / 50% / 25% 按四分之一缩放，近似箱体按规程降档口径同步缩放）。</li>
+<li><strong>持仓上限</strong>：同时持仓（含已挂买单）最多 8 只。</li>
+<li><strong>同日新开上限</strong>：每个交易日最多新开 2 只，候选按观察名单排名（适配度）优先。</li>
+<li><strong>单笔风险上限</strong>：每笔交易的最大亏损（股数 × 止损距离 + 双边费用）在下单时即锁定为常数，且不得超过组合权益的 1.00%（启动时为 10,000.00 元）；按目标仓位算出的股数若使最大亏损超限，按止损距离反推缩减股数（100 股整数手）。另有总敞口约束：持仓市值 + 挂单金额 + 新单金额不超过组合权益。</li>
+</ul>
+<h3>4. 与本站其他模拟仓的关系</h3>
+<ul>
+<li>新金路、滨江集团两个 30 万单股盘：同一套数字规程，只交易一只股票，本仓与之共享第二层规则，差异只在第一层选股与组合层约束。</li>
+<li>100 万组合模拟仓：同为 100 万，但走的是箱体池 + 价值池 + 趋势池的三池人工选股与 v2 规则，与本仓的筛选器选股路线互为对照，两仓独立记账、互不调拨。</li>
+<li>本仓的看点：把「选股是否有效」与「规则是否有效」拆开检验——若本仓显著跑赢单股盘，说明筛选器的适配度排序有信息含量；若同样反复止损，则问题在规则本身。</li>
+</ul>
+<h2>二、当前状态</h2>
+<!-- STATUS:START -->
+
+<p>截至 <strong>2026-12-03 启动</strong>：组合权益 <strong>1,000,000.00 元</strong>（累计 +0.00%），现金 1,000,000.00 元，持仓 0 只。首日信号将于 2026-12-03 盘前按 2026-12-02 收盘数据生成。</p>
+<p>首期观察名单（筛选日 2026-12-01，下表箱体与位置为筛选日口径，每日信号以当日重算为准）：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>代码</th>
+<th>名称</th>
+<th>适配度</th>
+<th>筛选箱体（下沿–上沿）</th>
+<th>筛选日 Box 位置</th>
+<th>趋势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>002594.SZ</td>
+<td>比亚迪</td>
+<td>100.00</td>
+<td>75.52–85.35</td>
+<td>0.13</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>2</td>
+<td>002602.SZ</td>
+<td>世纪华通</td>
+<td>100.00</td>
+<td>10.42–12.98</td>
+<td>0.19</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>3</td>
+<td>300251.SZ</td>
+<td>光线传媒</td>
+<td>100.00</td>
+<td>10.46–12.97</td>
+<td>0.23</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>4</td>
+<td>002532.SZ</td>
+<td>天山铝业</td>
+<td>98.00</td>
+<td>9.95–12.28</td>
+<td>0.12</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>5</td>
+<td>000807.SZ</td>
+<td>云铝股份</td>
+<td>98.00</td>
+<td>20.01–25.60</td>
+<td>0.21</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>6</td>
+<td>000768.SZ</td>
+<td>中航西飞</td>
+<td>98.00</td>
+<td>19.59–23.79</td>
+<td>0.17</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>7</td>
+<td>300896.SZ</td>
+<td>爱美客</td>
+<td>96.00</td>
+<td>80.51–89.49</td>
+<td>0.21</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>8</td>
+<td>603260.SH</td>
+<td>合盛硅业</td>
+<td>96.00</td>
+<td>24.61–29.74</td>
+<td>0.13</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>9</td>
+<td>002294.SZ</td>
+<td>信立泰</td>
+<td>96.00</td>
+<td>25.58–31.24</td>
+<td>0.20</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>10</td>
+<td>300832.SZ</td>
+<td>新产业</td>
+<td>96.00</td>
+<td>56.67–64.00</td>
+<td>0.23</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>11</td>
+<td>600660.SH</td>
+<td>福耀玻璃</td>
+<td>95.00</td>
+<td>55.04–58.36</td>
+<td>0.06</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>12</td>
+<td>601888.SH</td>
+<td>中国中免</td>
+<td>95.00</td>
+<td>49.10–54.00</td>
+<td>0.12</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>13</td>
+<td>300014.SZ</td>
+<td>亿纬锂能</td>
+<td>94.00</td>
+<td>41.66–54.50</td>
+<td>0.24</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>14</td>
+<td>002027.SZ</td>
+<td>分众传媒</td>
+<td>94.00</td>
+<td>5.26–5.71</td>
+<td>0.09</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>15</td>
+<td>002415.SZ</td>
+<td>海康威视</td>
+<td>94.00</td>
+<td>33.83–35.59</td>
+<td>0.18</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>16</td>
+<td>600372.SH</td>
+<td>中航机载</td>
+<td>93.00</td>
+<td>10.51–11.54</td>
+<td>0.18</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>17</td>
+<td>600436.SH</td>
+<td>片仔癀</td>
+<td>93.00</td>
+<td>126.03–135.49</td>
+<td>0.16</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>18</td>
+<td>600741.SH</td>
+<td>华域汽车</td>
+<td>93.00</td>
+<td>15.45–16.81</td>
+<td>0.18</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>19</td>
+<td>603369.SH</td>
+<td>今世缘</td>
+<td>93.00</td>
+<td>31.78–34.79</td>
+<td>0.22</td>
+<td>横向</td>
+</tr>
+<tr>
+<td>20</td>
+<td>000625.SZ</td>
+<td>长安汽车</td>
+<td>92.00</td>
+<td>6.22–7.26</td>
+<td>0.21</td>
+<td>横向</td>
+</tr>
+</tbody>
+</table>
+<!-- STATUS:END -->
+
+<h2>三、每日记录</h2>
+<h3>2026-12-03</h3>
+<ul>
+<li>模拟仓启动：100 万元虚拟资金全现金，观察名单 20 只（沪深 300 筛选 A 档前 20 名）就位。</li>
+<li>首日信号将于今日盘前按 2026-12-02 收盘数据逐只重算生成：命中买入区（Box 位置不高于 0.25 且趋势过滤允许）的股票，经组合层裁决（目标仓位分档、持仓上限 8 只、同日新开上限 2 只、单笔风险上限 1.00%）后挂下沿限价单，明日盘中判定成交。</li>
+<li>本条目之后的每日记录由盘后更新自动追加：成交、挂单、信号扫描与组合权益逐日记档。</li>
+</ul>
+<section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
+<p class="meta"><span class="lz">2026-12-03 发布 · 类型：数据掘金</span><span class="le">Published 2026-12-03 · Data Mining</span></p>
+<footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
+<p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
+<script>
+(function(){
+  if(!window.fetch)return;
+  var key=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/\//g,'-')||'index';
+  function fill(cls,v){document.querySelectorAll('.'+cls).forEach(function(e){e.textContent=v.toLocaleString('en-US');});}
+  function show(){var b=document.getElementById('pv-line');if(b)b.hidden=false;}
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/'+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-num',d.value);show();}}).catch(function(){});
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/site-total').then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-total',d.value);show();}}).catch(function(){});
+})();
+</script>
+</div>
+<div id="donatefloat">
+  <button id="donatefloat-open" type="button" hidden><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></button>
+  <div id="donatefloat-panel">
+    <button id="donatefloat-close" type="button" aria-label="关闭打赏窗口">&times;</button>
+    <div class="donate-title"><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></div>
+    <img class="donate-coffee" src="../../assets/donate-coffee.jpg" alt="Buy me a coffee">
+    <img class="donate-qr" src="../../assets/donate-wechat2.png" alt="微信支付收款码">
+    <div class="donate-label"><span class="lz">微信</span><span class="le">WeChat</span></div>
+    <img class="donate-qr" src="../../assets/donate-alipay2.png" alt="支付宝收款码">
+    <div class="donate-label"><span class="lz">支付宝</span><span class="le">Alipay</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('donatefloat-panel'),
+      openBtn=document.getElementById('donatefloat-open'),
+      closeBtn=document.getElementById('donatefloat-close');
+  function setClosed(closed,save){
+    panel.hidden=closed;
+    openBtn.hidden=!closed;
+    if(save){try{localStorage.setItem('drx_donate_closed',closed?'1':'0');}catch(e){}}
+  }
+  var wasClosed=false;
+  try{wasClosed=localStorage.getItem('drx_donate_closed')==='1';}catch(e){}
+  if(window.matchMedia&&matchMedia('(max-width:600px)').matches){wasClosed=true;}
+  setClosed(wasClosed,false);
+  closeBtn.addEventListener('click',function(){setClosed(true,true);});
+  openBtn.addEventListener('click',function(){setClosed(false,true);});
+})();
+</script><script>
+(function(){
+  function effective(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark'||t==='light') return t;
+    return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    var label=effective()==='dark'?(en?'Light Mode':'浅色模式'):(en?'Dark Mode':'深色模式');
+    document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){b.textContent=label;});
+  }
+  window.drxPaintTheme=paint;
+  document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nxt=effective()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',nxt);
+      try{localStorage.setItem('drx_theme',nxt);}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script><script>
+(function(){
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    document.querySelectorAll('.lang-toggle').forEach(function(b){b.textContent=en?'中文':'EN';});
+    if(window.drxPaintTheme)window.drxPaintTheme();
+  }
+  document.querySelectorAll('.lang-toggle').forEach(function(b){
+    b.addEventListener('click',function(){
+      var en=document.documentElement.getAttribute('data-lang')==='en';
+      if(en){document.documentElement.removeAttribute('data-lang');document.documentElement.lang='zh-CN';try{localStorage.setItem('drx_lang','zh');}catch(e){}}
+      else{document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';try{localStorage.setItem('drx_lang','en');}catch(e){}}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<script src="../../assets/community.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1b6ae6c4d5044050b11d2fb881fff0f6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
