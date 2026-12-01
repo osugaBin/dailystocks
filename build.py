@@ -182,6 +182,7 @@ details.series-fold summary{cursor:pointer;font-weight:700;font-size:1.02rem;col
   font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .msg h2{border:none;padding:0;margin:0 0 8px;font-size:1.15rem}
 footer.site-foot{border-top:1px solid var(--line);margin-top:40px;padding-top:14px;color:var(--muted);font-size:.8rem}
+.pv-line{text-align:center;font-size:12.5px;color:#8a93a6;margin:12px 0 0}
 .actions{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 0 6px}
 .actions button{border:1px solid var(--line);background:#fff;border-radius:8px;
   padding:6px 14px;font-size:.85rem;cursor:pointer;color:var(--accent)}
@@ -306,7 +307,7 @@ footer.site-foot{border-top:1px solid var(--line);margin-top:40px;padding-top:14
 :root[data-theme="dark"] .cmt-like:hover, :root[data-theme="dark"] .cmt-replybtn:hover{background:#1e293b}
 @page{size:A4;margin:18mm 15mm}
 @media print{
-  .back,.actions,footer.site-foot,#msgfloat,#donatefloat,#drx-comments{display:none!important}
+  .back,.actions,footer.site-foot,.pv-line,#msgfloat,#donatefloat,#drx-comments{display:none!important}
   :root[data-theme="dark"],:root:not([data-theme="light"]){--ink:#222;--muted:#666;--accent:#2a6cb6;--line:#e5e7eb;--card:#f8fafc;--bg:#fff}
   [data-theme="dark"] h1,:root:not([data-theme="light"]) h1{color:#111;border-bottom-color:#333}
   [data-theme="dark"] h2,:root:not([data-theme="light"]) h2{color:#1a1a1a}
@@ -336,7 +337,7 @@ INDEX_TMPL = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DrX Daily · 每日市场洞察</title>
-<link rel="stylesheet" href="assets/style.css?v=20261125a">
+<link rel="stylesheet" href="assets/style.css?v=20261201a">
 {themeinit}
 </head>
 <body>
@@ -350,6 +351,18 @@ INDEX_TMPL = """<!DOCTYPE html>
 </header>
 {content}
 <footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
+<p class="pv-line" id="pv-line" hidden><span class="lz">本站累计访问 <b class="pv-total">…</b> 次</span><span class="le"><b class="pv-total">…</b> total site visits</span></p>
+<script>
+(function(){
+  if(!window.fetch)return;
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/site-total').then(function(r){return r.json();}).then(function(d){
+    if(d&&typeof d.value==='number'){
+      document.querySelectorAll('.pv-total').forEach(function(e){e.textContent=d.value.toLocaleString('en-US');});
+      var b=document.getElementById('pv-line');if(b)b.hidden=false;
+    }
+  }).catch(function(){});
+})();
+</script>
 </div>
 <script>
 (function(){
@@ -392,7 +405,7 @@ PAGE_TMPL = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · DrX Daily</title>
-<link rel="stylesheet" href="{root}assets/style.css?v=20261125a">
+<link rel="stylesheet" href="{root}assets/style.css?v=20261201a">
 {mathjax}
 {mermaid}
 {themeinit}
@@ -405,6 +418,17 @@ PAGE_TMPL = """<!DOCTYPE html>
 {comments}
 <p class="meta">{meta_line}</p>
 <footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
+<p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
+<script>
+(function(){{
+  if(!window.fetch)return;
+  var key=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/\//g,'-')||'index';
+  function fill(cls,v){{document.querySelectorAll('.'+cls).forEach(function(e){{e.textContent=v.toLocaleString('en-US');}});}}
+  function show(){{var b=document.getElementById('pv-line');if(b)b.hidden=false;}}
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/'+encodeURIComponent(key)).then(function(r){{return r.json();}}).then(function(d){{if(d&&typeof d.value==='number'){{fill('pv-num',d.value);show();}}}}).catch(function(){{}});
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/site-total').then(function(r){{return r.json();}}).then(function(d){{if(d&&typeof d.value==='number'){{fill('pv-total',d.value);show();}}}}).catch(function(){{}});
+}})();
+</script>
 </div>
 {donatefloat}
 <script src="{root}assets/community.js" defer></script>
