@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrX-沪深300箱体回归适配筛选与回测校准 · DrX Daily</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261201a">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<script>(function(){try{var t=localStorage.getItem('drx_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script><script>(function(){try{var l=localStorage.getItem('drx_lang');if(l==='en'){document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';}}catch(e){}})();</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top-row"><p class="back"><a href="../../index.html#data">← <span class="lz">全部报告</span><span class="le">All Reports</span></a></p><span class="top-btns"><a class="msg-btn drx-account-link" href="../../account.html"><span class="lz">账号</span><span class="le">Account</span></a><button type="button" class="theme-toggle lang-toggle">EN</button></span></div>
+<p class="actions"><button type="button" onclick="window.print()"><span class="lz">下载 PDF / 打印</span><span class="le">Download PDF / Print</span></button> <button type="button" class="theme-toggle">深色模式</button><span class="prevnext"><a href="../../custom/数据掘金/2026-12-03-DrX-沪深300箱体筛选模拟仓.html" title="DrX-沪深300箱体筛选模拟仓"><span class="lz">后一篇 ↑</span><span class="le">Next ↑</span></a><a href="../../custom/数据掘金/2026-11-16-DrX-Transformer实操第四篇-Phase3技术报告.html" title="DrX-Transformer 实操 · 第四篇：Phase 3 技术报告——数据源核查、诊断试点与付费数据准入"><span class="lz">前一篇 ↓</span><span class="le">Prev ↓</span></a></span></p>
+<h1><span class="lz">DrX-沪深300箱体回归适配筛选与回测校准</span><span class="le">DrX-CSI 300 Box-Regression Fitness Screen and Backtest Calibration</span></h1><div class="abstract"><h3><span class="lz">英文摘要</span><span class="le">Abstract</span></h3><p>This article documents a box-regression fitness screen for CSI 300 constituents and its backtest calibration. From a 180-day robust price box and an OLS regression channel, each of the 300 constituents receives a fitness score out of 100 covering trend fit (30), box position (30), box quality (20), channel fit (10) and liquidity (10). On the 1 December 2026 close, 78 names grade A, 130 grade B and 92 grade C; the top three, BYD, Century Huatong and Enlight Media, all score 100.00. The backtest rolls the same scoring across 36 month-end signal days from June 2023 to May 2026 with a 60-trading-day forward window, producing 10,659 signals and 1,792 filled limit-buy trades. The score shows no monotone discrimination: grade A wins 26.25% versus 31.62% for grade B, and its 60-day forward return of 1.78% is the lowest of the three grades. Quality and liquidity scores correlate significantly and negatively with outcomes, while the channel score is uninformative. It closes with numeric revision proposals for the weights and grade cutoffs, pending approval.</p></div>
+<p><strong>DrX Quantitative Research</strong> · 2026年12月2日 · 数据掘金</p>
+<blockquote>
+<p>把新金路、滨江集团两只单股模拟盘里跑通的箱体回归数字规程，推广到整个沪深 300
+成分股，需要先回答两个问题：第一，哪些股票的箱体形态适合这套「下沿买、上沿卖」
+的打法；第二，用来挑股票的打分本身，在历史上到底有没有区分度。本篇先讲清楚
+原理与程序，再给出 2026-12-01 收盘的选股名单，最后用 36 个月度信号日、
+10,659 条信号的前向回测校准这套打分，并给出权重与分档线的数值级修订建议。
+本篇为模拟研究，名单与信号不构成投资建议。</p>
+</blockquote>
+<h2>开头要点</h2>
+<ul>
+<li>
+<p>筛选结论（2026-12-01 收盘，300 只成分股全量）：A 档可挂单观察 78 只、B 档观察
+  130 只、C 档不适合 92 只；适配度均值 74.76 分、中位 74.00 分、最高 100.00 分、
+  最低 36.00 分。前三名均为满分 100.00 分：比亚迪、世纪华通、光线传媒。</p>
+</li>
+<li>
+<p>回测一句话结论（2023-06 至 2026-05，36 个月度信号日，前向 60 个交易日）：
+  现行评分没有单调区分度——A 档胜率 26.25% 反而低于 B 档 31.62%，60 日前向收益
+  A 档 1.78% 为三档最低；适配度总分与交易收益、前向收益的相关系数分别为
+  -0.0235 与 -0.0425；质量分与流动性分显著反向，通道分基本无效。
+  修订建议：质量分 20.00 分减半至 10.00 分，流动性分 10.00 分降至 8.00 分并封顶，
+  位置分 30.00 分升至 38.00 分且满分带收窄为 0.05–0.15，A 档线由 70.00 分提至
+  80.00 分。修订只写建议、尚未改代码，等用户拍板后再改、再重跑验证。</p>
+</li>
+<li>
+<p>同时必须明说：本窗口内下沿限价买入的单笔期望本身为负——1,792 笔成交胜率
+  27.23%、平均收益 -0.87%，77.01% 以触发锁定止损出场。评分修订解决的是
+  「挑股有没有区分度」，不掩盖执行方式本身的期望问题。</p>
+</li>
+</ul>
+<h2>一、原理</h2>
+<h3>1. 箱体：价格反复测试形成的支撑与压力区间</h3>
+<p>箱体不是回归通道，也不是布林带。箱体是价格在一段横向区间内反复测试形成的
+支撑位与压力位：下沿是多次守住的支撑，上沿是多次受阻的压力。识别时同时算
+三种候选箱体，再按「边缘被收盘价多次触碰的次数」择优：</p>
+<ul>
+<li>原始箱体：窗口内最高价与最低价直接构成上下沿，作为退化兜底；</li>
+<li>枢轴箱体：对窗口内枢轴高点与枢轴低点聚类，取最密集的顶部承压簇与底部支撑簇；</li>
+<li>稳健箱体：用价格分位数近似，以 P20 为下沿、P80 为上沿，更能抵抗极端跳变。</li>
+</ul>
+<p>箱体识别窗口参数为 20 个交易日，枢轴左右各取 3 根 K 线，边缘至少被测试 2 次才算有效。
+三种候选都无法可靠识别重复测试时，退化使用原始箱体并标记为算法近似边界。
+记箱体上沿为 $U$、下沿为 $L$、箱高为 $H = U - L$，现价为 $P$，则 Box 位置定义为：</p>
+<p>$$Pos = \frac{P - L}{U - L}$$</p>
+<p>$Pos$ 在 0.00–1.00 之间：0.00 表示现价正好在下沿，1.00 表示正好在上沿。
+数字规程的买入区是 $Pos \leq 0.25$，卖出区是 $Pos \geq 0.75$，中间为持有观望区。
+箱体每天收盘用最近 180 个交易日重算，参考箱体会台阶式移动；但已成交持仓
+锁定的箱体、止损价与止盈阶梯在持仓期间一律不动，重算只影响下一轮信号。</p>
+<h3>2. 回归通道：对收盘价做最小二乘直线拟合</h3>
+<p>对最近 180 个交易日的收盘价做线性回归：</p>
+<p>$$P_{t} = \alpha + \beta t + \epsilon_{t}$$</p>
+<p>最小二乘估计为 $\hat{\beta} = \frac{\sum (t - \bar{t})(P - \bar{P})}{\sum (t - \bar{t})^{2}}$，
+$\hat{\alpha} = \bar{P} - \hat{\beta}\bar{t}$，拟合值 $\hat{P}(t) = \hat{\alpha} + \hat{\beta}t$。
+残差标准差取回归标准误（自由度 $n - 2$，不是价格标准差，也不是布林带）：</p>
+<p>$$\sigma = \sqrt{\frac{\sum e_{t}^{2}}{n - 2}}$$</p>
+<p>通道为与回归线平行的 $\hat{P}(t) \pm k\sigma$（$k = 1, 2$），决定系数
+$R^{2} = 1 - \frac{\sum e_{t}^{2}}{\sum (P - \bar{P})^{2}}$ 衡量拟合优度。
+现价偏离回归中轨的程度用 z 值度量：</p>
+<p>$$z = \frac{P - \hat{P}(n - 1)}{\sigma}$$</p>
+<p>趋势方向由斜率判定：$\hat{\beta} &gt; 0.05\sigma$ 为上升，$\hat{\beta} &lt; -0.05\sigma$
+为下降，其余为横向。$|z| &gt; 2$ 视为脱离通道——向下脱离 -2σ 者计划仓位为 0，
+不开仓。</p>
+<h3>3. 数字规程：仓位分档、锁定止损与三阶止盈</h3>
+<p>计划总仓按趋势给（占模拟池比例，执行时拆 T0 试探仓 60% + T1 确认仓 40%，
+均挂下沿限价）：上升 60.00%、横向 50.00%、下降强支撑 25.00%、下降弱箱体
+或脱离 -2σ 为 0.00%。买入只在 $Pos \leq 0.25$ 时挂单，卖出只在
+$Pos \geq 0.75$ 时触发。</p>
+<p>成交判定：挂单次日最低价不高于限价 - 0.01 元才成交；次日开盘低于限价 ×
+（1 - 1.50%）触发跳空保护，买单取消。</p>
+<p>硬止损在建仓时与箱体一并锁定，持仓期间不随每日重算漂移。止损距离取
+20 日平均真实波幅 ATR20 与箱高的较小者，并设下限：</p>
+<p>$$d_{stop} = \max(\min(ATR20, 0.20 \times H), 0.025 \times L)$$</p>
+<p>止损价 $P_{stop} = L - d_{stop}$。模拟成交一律按预设价格盘中执行，
+不按收盘价结算：持仓可卖后盘中最低价触及止损价即以止损价卖出，跳空低开
+跌破按开盘价；买入当日触发不可卖，次日开盘无条件止损；止损后全现金等
+下个信号，绝不补仓。</p>
+<p>三阶止盈按 3:4:3 比例执行，阶梯严格递增：</p>
+<p>$$TP1 = \max\left(\frac{U + L}{2}, \hat{P}(n - 1)\right)，卖 30.00\%$$</p>
+<p>$$TP2 = L + 0.80 \times H，卖 40.00\%$$</p>
+<p>$$TP3 = \min(U, \hat{P}(n - 1) + 2\sigma)，卖 30.00\%$$</p>
+<p>其中 TP1 不低于限价 × 1.02。费用按佣金 0.03%（最低 5.00 元）双边、
+卖出另加印花税 0.10% 计。</p>
+<h3>4. 评分五项：满分 100 分的适配度</h3>
+<table>
+<thead>
+<tr>
+<th>分项</th>
+<th>满分</th>
+<th>构成</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>趋势适配</td>
+<td>30.00</td>
+<td>横向 30.00 分、上升 24.00 分、下降强支撑 12.00 分、下降弱箱体 4.00 分</td>
+<td>横向箱体最适合下沿买、上沿卖的区间打法；上升趋势箱体上沿易被突破，次之；下降趋势只在支撑经多次测试时给分</td>
+</tr>
+<tr>
+<td>箱体位置</td>
+<td>30.00</td>
+<td>位置 0.05–0.25 满分 30.00 分；0.00–0.05 为 26.00 分；0.25–0.40 为 22.00 分；0.40–0.55 为 14.00 分；0.55–0.75 为 7.00 分；高于 0.75 为 0.00 分；跌破下沿按通道偏离给 10.00 或 3.00 分</td>
+<td>越靠近下沿，下沿限价单的安全边际与止损距离越可控；靠近上沿者无买入价值</td>
+</tr>
+<tr>
+<td>箱体质量</td>
+<td>20.00</td>
+<td>边缘测试次数 10.00 分（6 次及以上满分）+ 箱高占现价比例 10.00 分（10.00%–40.00% 满分）</td>
+<td>边缘被多次测试说明支撑压力真实存在；箱高过窄无操作空间、过宽则止损距离过大</td>
+</tr>
+<tr>
+<td>通道贴合</td>
+<td>10.00</td>
+<td>现价偏离回归中轨的 z 值绝对值：≤ 1 为 10.00 分、≤ 1.50 为 7.00 分、≤ 2 为 4.00 分、&gt; 2 为 1.00 分</td>
+<td>价格贴合回归中轨说明箱体与趋势中枢一致，脱离通道者箱体可信度下降</td>
+</tr>
+<tr>
+<td>流动性</td>
+<td>10.00</td>
+<td>近 20 日日均成交额：10.00 亿元以上 10.00 分、5.00 亿元以上 8.00 分、2.00 亿元以上 6.00 分、1.00 亿元以上 4.00 分、0.50 亿元以上 2.00 分、以下 0.00 分</td>
+<td>限价单需要足够的成交承接，成交额过小的股票滑点与冲击成本不可控</td>
+</tr>
+</tbody>
+</table>
+<p>分档线：A 档可挂单观察（适配度 ≥ 70.00 分且 Box 位置 ≤ 0.30 且非下降弱箱体）、
+B 档观察（55.00–70.00 分，或 A 分但位置未到）、C 档不适合（&lt; 55.00 分或位置
+≥ 0.75 或下降弱箱体）。注意分档不是单纯按总分切：总分 92.00 分的股票也可能
+因 Box 位置 0.31–0.39 而落入 B 档（见第三节名单说明）。</p>
+<h2>二、程序说明</h2>
+<p>两个程序共用同一套箱体回归引擎与数字规程，分工是一筛一验：筛选器负责
+「今天谁值得看」，回测器负责「这套打分历史上管不管用」。回测器直接调用
+筛选器的打分逻辑，保证筛选用什么标准、回测就按什么标准检验，不存在
+两套口径。</p>
+<h3>1. 筛选器 screen_csi300.py：两段式，先快筛、再复核</h3>
+<p>数据流分四步：</p>
+<ol>
+<li>成分股名单：取中证指数口径的当前沪深 300 成分，共 300 只。</li>
+<li>
+<p>面板快筛：按交易日拉全市场近 185 个交易日的日线，本地缓存面板；
+   口径为不复权（与箱体回归引擎在前复权拉取失败时的官方回退口径相同）。
+   每只股票取最近 180 个交易日算箱体与回归通道，按第一节的五项打分、
+   分档，全量排序。</p>
+</li>
+<li>
+<p>前复权复核：对快筛前 30 名逐只走前复权路径复核，最终排名以复核值为准。
+   复核失败的个股保留快筛值，并在「数据口径」列注明。本次 30 名中有 7 只
+   因 Tushare IP 数量超限复核失败而保留快筛值（天山铝业、爱美客、中国中免、
+   中航机载、巨人网络、渝农商行、洋河股份）。</p>
+</li>
+<li>
+<p>输出全量明细表：每只股票一行，含收盘价、箱体下沿/上沿、箱高%、Box 位置、
+   趋势、R²、通道 z 值、MA20/MA60、ATR20、止损距离%、日均成交额、边缘测试
+   次数、五项分、适配度、计划总仓%、分档、数据口径。</p>
+</li>
+</ol>
+<p>运行命令（无参数即全量快筛 + 复核前 30 名）：<code>python screen_csi300.py</code>。
+只快筛不复核加 <code>--verify 0</code>，只跑前 10 只试跑加 <code>--limit 10</code>，
+强制重拉行情面板加 <code>--refresh-panel</code>。Tushare 偶发 IP 数量超限时程序
+自带 25 秒退避重试，最多 4 次，不要换数据源、不要中断。</p>
+<h3>2. 回测器 backtest_calibrate.py：36 个月度信号日滚动打分并模拟交易</h3>
+<p>数据流分四步：</p>
+<ol>
+<li>
+<p>历史面板：逐只拉 2022-09-01 至 2026-12-01 的不复权日线，本地缓存；
+   缓存中股票数达到总数减 5 只即直接复用。个别股票最终拉取失败时跳过该股，
+   用已缓存部分继续，并在汇总报告中注明缺失只数。本次 300 只全部拉取成功，
+   无缺失（拉取过程 111 次 IP 数量超限均经退避重试后恢复）。</p>
+</li>
+<li>
+<p>逐信号日滚动打分：信号日为 2023-06 至 2026-05 每月最后一个交易日，
+   共 36 个。每个信号日用此前 180 个交易日调用筛选器的同一套打分逻辑
+   （只用信号日及之前的数据，无未来函数），记录适配度、五项分、Box 位置、
+   趋势、计划总仓，以及信号日后 60 个交易日的收益、期间最大涨幅与最大回撤。</p>
+</li>
+<li>
+<p>交易模拟：仅对可交易信号（Box 位置 ≤ 0.30 且计划总仓 &gt; 0）模拟一笔
+   下沿限价单交易——次日最低价 ≤ 限价 - 0.01 元成交，次日开盘低于限价 ×
+   （1 - 1.50%）则跳空取消；建仓即锁定止损（止损距离 = min(ATR20, 箱高 ×
+   20%)，且不小于限价的 2.50%）；三阶止盈按 3:4:3 比例执行（首档取箱体中轴
+   与回归中轨末端之较大者、二档为下沿 + 0.80 × 箱高、三档为上沿）；
+   买入当日不可卖，60 个交易日到期按收盘平仓；费用按买入佣金 0.03%、
+   卖出佣金 0.03% 加印花税 0.10% 计。模拟为单笔简化，未分 T0/T1 两档。</p>
+</li>
+<li>
+<p>汇总统计：按 A/B/C 分档与适配度五分位统计已成交交易的笔数、胜率、
+   平均/中位收益、止损占比；计算每个分项分与交易收益、与 60 日前向收益的
+   Spearman 相关系数。</p>
+</li>
+</ol>
+<p>运行命令（无参数，全量 300 只、36 个信号日）：<code>python backtest_calibrate.py</code>。
+输出两份文件：逐信号明细（信号日、代码、名称、适配度、分档、五项分、
+Box 位置、趋势、计划总仓、60 日前向收益、期间最大涨幅/回撤、是否成交、
+交易收益、出场原因），以及汇总报告（含分档统计表、五分位表、分项相关表，
+文末「校准结论」由执行者依据上表填写）。</p>
+<h3>3. 关键参数一览</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>箱体与通道窗口</td>
+<td>180 个交易日</td>
+<td>筛选与回测共用，信号日之前的数据</td>
+</tr>
+<tr>
+<td>快筛面板</td>
+<td>近 185 个交易日</td>
+<td>多取 5 日是为留出指标预热</td>
+</tr>
+<tr>
+<td>信号日</td>
+<td>36 个（2023-06 至 2026-05，每月最后一个交易日）</td>
+<td>滚动打分，无未来函数</td>
+</tr>
+<tr>
+<td>前向评估窗口</td>
+<td>信号日后 60 个交易日</td>
+<td>约 3 个月</td>
+</tr>
+<tr>
+<td>可交易条件</td>
+<td>Box 位置 ≤ 0.30 且计划总仓 &gt; 0</td>
+<td>其余信号只计前向收益，不模拟交易</td>
+</tr>
+<tr>
+<td>成交判定</td>
+<td>次日最低价 ≤ 限价 - 0.01 元</td>
+<td>开盘低于限价 ×（1 - 1.50%）取消</td>
+</tr>
+<tr>
+<td>止损距离</td>
+<td>min(ATR20, 箱高 × 20%)，下限为限价的 2.50%</td>
+<td>建仓即锁定</td>
+</tr>
+<tr>
+<td>止盈</td>
+<td>3:4:3 三阶</td>
+<td>首档箱体中轴/回归中轨末端较高者、二档下沿 + 0.80 × 箱高、三档上沿</td>
+</tr>
+<tr>
+<td>费用</td>
+<td>买入佣金 0.03%、卖出佣金 0.03% + 印花税 0.10%</td>
+<td>回测忽略 5 元保底，影响可忽略</td>
+</tr>
+<tr>
+<td>数据口径</td>
+<td>不复权日线</td>
+<td>Top 名单以前复权复核为准</td>
+</tr>
+</tbody>
+</table>
+<h2>三、选股名单（2026-12-01 收盘）</h2>
+<p>全量 300 只：A 档 78 只、B 档 130 只、C 档 92 只。适配度均值 74.76 分、
+中位 74.00 分、最高 100.00 分、最低 36.00 分。趋势分布：横向 287 只、
+下降 13 只、上升 0 只——当日全市场没有一只成分股的回归斜率越过上升阈值，
+A 档 78 只中 74 只横向、4 只下降强支撑。A 档适配度 70.00–100.00 分，
+B 档 58.00–92.00 分，C 档 36.00–70.00 分。</p>
+<h3>A 档前 20 只明细</h3>
+<table>
+<thead>
+<tr>
+<th>排名</th>
+<th>代码</th>
+<th>名称</th>
+<th>收盘价</th>
+<th>箱体下沿</th>
+<th>箱体上沿</th>
+<th>Box 位置</th>
+<th>趋势</th>
+<th>适配度</th>
+<th>数据口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>002594.SZ</td>
+<td>比亚迪</td>
+<td>76.82</td>
+<td>75.52</td>
+<td>85.35</td>
+<td>0.13</td>
+<td>横向</td>
+<td>100.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>2</td>
+<td>002602.SZ</td>
+<td>世纪华通</td>
+<td>10.90</td>
+<td>10.42</td>
+<td>12.98</td>
+<td>0.19</td>
+<td>横向</td>
+<td>100.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>3</td>
+<td>300251.SZ</td>
+<td>光线传媒</td>
+<td>11.03</td>
+<td>10.46</td>
+<td>12.97</td>
+<td>0.23</td>
+<td>横向</td>
+<td>100.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>4</td>
+<td>002532.SZ</td>
+<td>天山铝业</td>
+<td>10.22</td>
+<td>9.95</td>
+<td>12.28</td>
+<td>0.12</td>
+<td>横向</td>
+<td>98.00</td>
+<td>不复权快筛</td>
+</tr>
+<tr>
+<td>5</td>
+<td>000807.SZ</td>
+<td>云铝股份</td>
+<td>21.17</td>
+<td>20.01</td>
+<td>25.60</td>
+<td>0.21</td>
+<td>横向</td>
+<td>98.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>6</td>
+<td>000768.SZ</td>
+<td>中航西飞</td>
+<td>20.29</td>
+<td>19.59</td>
+<td>23.79</td>
+<td>0.17</td>
+<td>横向</td>
+<td>98.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>7</td>
+<td>300896.SZ</td>
+<td>爱美客</td>
+<td>82.40</td>
+<td>80.51</td>
+<td>89.49</td>
+<td>0.21</td>
+<td>横向</td>
+<td>96.00</td>
+<td>不复权快筛</td>
+</tr>
+<tr>
+<td>8</td>
+<td>603260.SH</td>
+<td>合盛硅业</td>
+<td>25.29</td>
+<td>24.61</td>
+<td>29.74</td>
+<td>0.13</td>
+<td>横向</td>
+<td>96.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>9</td>
+<td>002294.SZ</td>
+<td>信立泰</td>
+<td>26.70</td>
+<td>25.58</td>
+<td>31.24</td>
+<td>0.20</td>
+<td>横向</td>
+<td>96.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>10</td>
+<td>300832.SZ</td>
+<td>新产业</td>
+<td>58.35</td>
+<td>56.67</td>
+<td>64.00</td>
+<td>0.23</td>
+<td>横向</td>
+<td>96.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>11</td>
+<td>600660.SH</td>
+<td>福耀玻璃</td>
+<td>55.24</td>
+<td>55.04</td>
+<td>58.36</td>
+<td>0.06</td>
+<td>横向</td>
+<td>95.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>12</td>
+<td>601888.SH</td>
+<td>中国中免</td>
+<td>49.70</td>
+<td>49.10</td>
+<td>54.00</td>
+<td>0.12</td>
+<td>横向</td>
+<td>95.00</td>
+<td>不复权快筛</td>
+</tr>
+<tr>
+<td>13</td>
+<td>300014.SZ</td>
+<td>亿纬锂能</td>
+<td>44.70</td>
+<td>41.66</td>
+<td>54.50</td>
+<td>0.24</td>
+<td>横向</td>
+<td>94.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>14</td>
+<td>002027.SZ</td>
+<td>分众传媒</td>
+<td>5.30</td>
+<td>5.26</td>
+<td>5.71</td>
+<td>0.09</td>
+<td>横向</td>
+<td>94.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>15</td>
+<td>002415.SZ</td>
+<td>海康威视</td>
+<td>34.15</td>
+<td>33.83</td>
+<td>35.59</td>
+<td>0.18</td>
+<td>横向</td>
+<td>94.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>16</td>
+<td>600372.SH</td>
+<td>中航机载</td>
+<td>10.70</td>
+<td>10.51</td>
+<td>11.54</td>
+<td>0.18</td>
+<td>横向</td>
+<td>93.00</td>
+<td>不复权快筛</td>
+</tr>
+<tr>
+<td>17</td>
+<td>600436.SH</td>
+<td>片仔癀</td>
+<td>127.50</td>
+<td>126.03</td>
+<td>135.49</td>
+<td>0.16</td>
+<td>横向</td>
+<td>93.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>18</td>
+<td>600741.SH</td>
+<td>华域汽车</td>
+<td>15.70</td>
+<td>15.45</td>
+<td>16.81</td>
+<td>0.18</td>
+<td>横向</td>
+<td>93.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>19</td>
+<td>603369.SH</td>
+<td>今世缘</td>
+<td>32.45</td>
+<td>31.78</td>
+<td>34.79</td>
+<td>0.22</td>
+<td>横向</td>
+<td>93.00</td>
+<td>前复权复核</td>
+</tr>
+<tr>
+<td>23</td>
+<td>000625.SZ</td>
+<td>长安汽车</td>
+<td>6.44</td>
+<td>6.22</td>
+<td>7.26</td>
+<td>0.21</td>
+<td>横向</td>
+<td>92.00</td>
+<td>前复权复核</td>
+</tr>
+</tbody>
+</table>
+<p>名单说明：总榜第 20–22 名巨人网络、山东黄金、昆仑万维适配度同为 92.00 分，
+但 Box 位置分别为 0.31、0.39、0.33，高于 A 档 0.30 的位置上限，按分档规则
+划入 B 档，故第 20 个名额由总榜第 23 名长安汽车（位置 0.21）递补。
+前 20 名中 4 只（天山铝业、爱美客、中国中免、中航机载）为不复权快筛值，
+前复权复核因 IP 数量超限未完成，其余 16 只为前复权复核值。
+本表即沪深 300 箱体筛选模拟仓（100 万元虚拟资金，2026-12-03 启动）的首期
+观察名单，名单每月随筛选器重跑刷新一次。</p>
+<h3>其余 A 档 58 只（按适配度降序）</h3>
+<p>渝农商行 601077.SH（92.00 分）、兖矿能源 600188.SH（92.00 分）、中金黄金
+600489.SH（92.00 分）、洋河股份 002304.SZ（92.00 分）、兴业银行 601166.SH
+（91.00 分）、中航成飞 302132.SZ（90.00 分）、中国铝业 601600.SH（90.00 分）、
+上海医药 601607.SH（90.00 分）、中国铁建 601186.SH（90.00 分）、万泰生物
+603392.SH（90.00 分）、小商品城 600415.SH（90.00 分）、宝信软件 600845.SH
+（90.00 分）、华电国际 600027.SH（90.00 分）、五粮液 000858.SZ（89.00 分）、
+顺丰控股 002352.SZ（89.00 分）、建设银行 601939.SH（89.00 分）、爱尔眼科
+300015.SZ（89.00 分）、紫金矿业 601899.SH（89.00 分）、上海银行 601229.SH
+（89.00 分）、隆基绿能 601012.SH（89.00 分）、国联民生 601456.SH（88.00 分）、
+海大集团 002311.SZ（87.00 分）、温氏股份 300498.SZ（86.00 分）、金龙鱼
+300999.SZ（86.00 分）、中国海油 600938.SH（86.00 分）、南山铝业 600219.SH
+（85.00 分）、华鲁恒升 600426.SH（85.00 分）、晶科能源 688223.SH（85.00 分）、
+中煤能源 601898.SH（85.00 分）、广汽集团 601238.SH（84.00 分）、中信特钢
+000708.SZ（83.00 分）、南方航空 600029.SH（82.00 分）、荣盛石化 002493.SZ
+（82.00 分）、宁德时代 300750.SZ（81.00 分）、徐工机械 000425.SZ（80.00 分）、
+中国交建 601800.SH（80.00 分）、海螺水泥 600585.SH（79.00 分）、云南白药
+000538.SZ（79.00 分）、东方盛虹 000301.SZ（79.00 分）、巨化股份 600160.SH
+（78.00 分）、牧原股份 002714.SZ（77.00 分）、中国中铁 601390.SH（77.00 分）、
+长城汽车 601633.SH（76.00 分）、华东医药 000963.SZ（76.00 分）、阿特斯
+688472.SH（76.00 分）、三峡能源 600905.SH（75.00 分）、海南机场 600515.SH
+（74.00 分）、豪威集团 603501.SH（74.00 分）、招商银行 600036.SH（74.00 分）、
+海航控股 600221.SH（73.00 分）、恒力石化 600346.SH（73.00 分）、大秦铁路
+601006.SH（72.00 分）、东鹏饮料 605499.SH（72.00 分）、正泰电器 601877.SH
+（71.00 分）、同仁堂 600085.SH（71.00 分）、四川路桥 600039.SH（70.00 分）、
+中国国航 601111.SH（70.00 分）、上汽集团 600104.SH（70.00 分）。</p>
+<p>A 档的含义是「可挂单观察」，不是「推荐买入」：挂单价是箱体下沿，是否成交
+看次日最低价，成交后仍有 77.01% 的概率触发锁定止损（见第四节回测结果）。</p>
+<h2>四、回测校准</h2>
+<h3>设计</h3>
+<p>信号日为 2023-06 至 2026-05 每月最后一个交易日，共 36 个；股票池为当前
+沪深 300 成分（300 只全部拉取成功，无缺失）；每信号日用此前 180 个交易日
+打分，无未来函数。共产生 10,659 条信号，覆盖 299 只股票——001280.SZ 未产生
+信号，该股 2025-12-03 上市，面板中仅 241 行，在最后一个信号日 20260529 时
+历史不足 180 个交易日。可交易信号（Box 位置 ≤ 0.30 且计划总仓 &gt; 0）4,511 个，
+实际成交 1,792 笔（39.73%），其余 2,719 个（60.27%）次日未触及下沿限价而取消。</p>
+<h3>按分档统计（已成交交易）</h3>
+<table>
+<thead>
+<tr>
+<th>分组</th>
+<th>交易笔数</th>
+<th>胜率%</th>
+<th>平均收益%</th>
+<th>中位收益%</th>
+<th>止损占比%</th>
+<th>全部信号60日前向收益%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 可挂单观察</td>
+<td>1379</td>
+<td>26.25</td>
+<td>-0.81</td>
+<td>-2.66</td>
+<td>77.96</td>
+<td>1.78</td>
+</tr>
+<tr>
+<td>B 观察</td>
+<td>389</td>
+<td>31.62</td>
+<td>-1.01</td>
+<td>-2.66</td>
+<td>72.75</td>
+<td>3.89</td>
+</tr>
+<tr>
+<td>C 不适合</td>
+<td>24</td>
+<td>12.50</td>
+<td>-2.31</td>
+<td>-2.66</td>
+<td>91.67</td>
+<td>3.65</td>
+</tr>
+</tbody>
+</table>
+<p>A 档胜率与止损占比反而差于 B 档，只有平均收益略好 0.20 个百分点；全部信号的
+60 日前向收益更是倒挂，A 档 1.78% 为三档最低，且分年度看 A 档前向收益每年都
+低于全部信号均值（2023 年 -2.41% 对 -2.31%、2024 年 2.67% 对 4.06%、2025 年
+5.39% 对 7.36%、2026 年 -2.02% 对 -1.83%）。C 档仅 24 笔成交，其胜率与平均
+收益数字不可靠。</p>
+<h3>按分数五分位统计（已成交交易）</h3>
+<table>
+<thead>
+<tr>
+<th>分数区间</th>
+<th>交易笔数</th>
+<th>胜率%</th>
+<th>平均收益%</th>
+<th>中位收益%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(48.999, 68.0]</td>
+<td>375</td>
+<td>30.67</td>
+<td>-1.00</td>
+<td>-2.66</td>
+</tr>
+<tr>
+<td>(68.0, 74.0]</td>
+<td>358</td>
+<td>26.26</td>
+<td>-1.07</td>
+<td>-2.66</td>
+</tr>
+<tr>
+<td>(74.0, 84.0]</td>
+<td>354</td>
+<td>25.14</td>
+<td>-1.01</td>
+<td>-2.66</td>
+</tr>
+<tr>
+<td>(84.0, 91.0]</td>
+<td>376</td>
+<td>29.26</td>
+<td>-0.50</td>
+<td>-2.66</td>
+</tr>
+<tr>
+<td>(91.0, 100.0]</td>
+<td>329</td>
+<td>24.32</td>
+<td>-0.78</td>
+<td>-2.66</td>
+</tr>
+</tbody>
+</table>
+<p>五分位同样无单调关系：最高分组胜率 24.32% 为五组最低，平均收益最好的是
+（84.00, 91.00] 组 -0.50%。适配度 ≥ 90 分子集（457 笔）胜率 26.26%、
+平均收益 -0.60%，与 &lt; 70 分子集（406 笔）胜率 30.79%、平均收益 -1.06%
+相比，胜率更低、均值略高。</p>
+<h3>分项分与结果的 Spearman 相关</h3>
+<table>
+<thead>
+<tr>
+<th>分项</th>
+<th>与交易收益（已成交，1,792 笔）</th>
+<th>与60日前向收益（全部信号，10,659 条）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>趋势分</td>
+<td>0.0204</td>
+<td>0.0350</td>
+</tr>
+<tr>
+<td>位置分</td>
+<td>0.0252</td>
+<td>-0.0186</td>
+</tr>
+<tr>
+<td>质量分</td>
+<td>-0.1169</td>
+<td>-0.0743</td>
+</tr>
+<tr>
+<td>通道分</td>
+<td>0.0149</td>
+<td>-0.0152</td>
+</tr>
+<tr>
+<td>流动性分</td>
+<td>-0.0874</td>
+<td>-0.0747</td>
+</tr>
+<tr>
+<td>适配度</td>
+<td>-0.0235</td>
+<td>-0.0425</td>
+</tr>
+</tbody>
+</table>
+<h3>校准结论</h3>
+<p>第一，分档没有单调区分度。现行总分与分档线不能把「更值得挂单的信号」挑出来，
+A 档在胜率、止损占比、前向收益三项上都不优于 B 档。</p>
+<p>第二，总体交易结果：本窗口内期望为负。1,792 笔成交胜率 27.23%、平均收益
+-0.87%、中位收益 -2.66%。出场原因：止损 1,380 笔（77.01%）、止盈阶梯 410 笔
+（22.88%）、到期平仓 2 笔（0.11%）。中位收益 -2.66% 恰好落在锁定止损位附近
+（止损距离下限为限价的 2.50%，加上约 0.16% 的买卖费用），即最常见的结局就是
+触发锁定止损。本次校准回答的是「打分有没有区分度」，不是「策略赚不赚钱」；
+但实测结果同时表明，在 2023-06 至 2026-05 的 36 个信号日、60 日前向窗口内，
+下沿限价买入这一执行方式本身的单笔期望为负，评分修订不能掩盖这一点。</p>
+<p>第三，分项分：两项显著反向，两项基本无效，一项方向对但证据弱。</p>
+<ul>
+<li>
+<p>质量分（20 分）反向最强：与交易收益 rho = -0.1169（p &lt; 0.001），与前向收益
+  rho = -0.0743（p &lt; 0.001）。分段看，质量分 18.00–20.00 组胜率 19.67% 为最低，
+  10.00–14.00 组胜率 32.33% 最高。「边缘测试越多越可靠」的假设在本样本中
+  不成立——反复触碰下沿的箱体更可能是支撑渐弱的箱体。</p>
+</li>
+<li>
+<p>流动性分（10 分）反向次强：与交易收益 rho = -0.0874（p &lt; 0.001），与前向收益
+  rho = -0.0747（p &lt; 0.001）。分段呈倒 U 形：6.00–7.00 组平均收益 -0.72%、
+  胜率 30.17% 最好，8.00–10.00 组平均收益 -0.90%、胜率 25.99% 反而更差。
+  「越活跃越好」的单调梯度在顶端是错的。</p>
+</li>
+<li>
+<p>趋势分（30 分）方向大体正确，但统计证据弱：与交易收益 rho = 0.0204
+  （p = 0.3885，不显著），与前向收益 rho = 0.0350（p = 0.0003，显著但微弱）。
+  趋势方向的排序本身成立（全部信号前向收益：横向 3.24%、上升 1.74%、下降
+  -1.44%），但上升、下降成交样本分别只有 26 笔、19 笔，横向占 1,747 笔，
+  横向 30 分对上升 24 分的 6 分差距缺乏强支撑。</p>
+</li>
+<li>
+<p>位置分（30 分）两端结论打架：与交易收益 rho = 0.0252（p = 0.2870，不显著），
+  与前向收益 rho = -0.0186（p = 0.0546，边缘显著、方向为负）。分段看，
+  Box 位置 0.05–0.15 段平均收益 -0.51%、胜率 29.12% 最好，0.15–0.25 段平均收益
+  -1.14%、胜率 19.62% 最差，0.25–0.30 段胜率 37.70% 最高（但仅 61 笔）。
+  现行满分带 0.05–0.25 把最好与最差两段混在同一个 30 分档里，是位置分失效
+  的主因。</p>
+</li>
+<li>
+<p>通道分（10 分）基本无效：与交易收益 rho = 0.0149（p = 0.5284），与前向收益
+  rho = -0.0152（p = 0.1171），两端均接近零且不显著。</p>
+</li>
+<li>
+<p>适配度总分与交易收益 rho = -0.0235（p = 0.3196，不显著），与前向收益
+  rho = -0.0425（p &lt; 0.001，显著为负）。总分整体不构成正向筛选。</p>
+</li>
+</ul>
+<h3>修订建议（数值级，仅建议，不改代码，等用户拍板）</h3>
+<p>权重修订（总分仍为 100 分）：趋势分 30.00 → 34.00，位置分 30.00 → 38.00，
+质量分 20.00 → 10.00，通道分 10.00 → 10.00（不动，留作风控项），流动性分
+10.00 → 8.00。反向最强的质量分直接减半，反向次强的流动性分小幅下调并改结构，
+腾出的 12 分加给方向大体正确的位置分（+8.00）与趋势分（+4.00）。</p>
+<p>分项结构修订：</p>
+<ul>
+<li>
+<p>位置分：满分带由 0.05–0.25 收窄为 0.05–0.15（该段在新权重下为 38.00 分）；
+  0.15–0.25 段由 30.00 分降为 25.33 分；0.25–0.30 段由 22.00 分降为 20.27 分
+  （该段胜率虽高但仅 61 笔，先保守降分，待更多样本验证后再定）；其余档位
+  按新权重 38.00/30.00 的比例折算。</p>
+</li>
+<li>
+<p>质量分：边缘测试次数封顶——触碰 4 次即拿满该项 5.00 分（现行为 6 次及以上
+  10.00 分），超过 4 次不再加分，3 次 3.00 分、2 次 2.00 分、1 次及以下 1.00 分；
+  箱高占比项由 10.00 分降为 5.00 分，适中区间 10.00%–40.00% 不变，其余档位
+  按比例折算。</p>
+</li>
+<li>
+<p>流动性分：顶格档封顶——日均成交额 2.00 亿元以上即给满 8.00 分，不再按
+  5.00/10.00 亿元加档；1.00–2.00 亿元 5.33 分，0.50–1.00 亿元 2.67 分，
+  0.50 亿元以下 0.00 分（现行为 5.00 亿元以上 8.00 分、10.00 亿元以上 10.00 分）。</p>
+</li>
+<li>
+<p>趋势分：新权重下横向 34.00 分、上升 29.47 分、下降强支撑 13.60 分、下降弱箱体
+  4.53 分（上升与横向的差距由 6.00 分收窄为 4.53 分）。</p>
+</li>
+</ul>
+<p>分档线修订：A 档由适配度 ≥ 70.00 分提高到 ≥ 80.00 分（Box 位置 ≤ 0.30、
+非下降弱箱体的附加条件不变），B 档下限由 55.00 分提高到 60.00 分。依据：
+平均收益最好的两个五分组是（84.00, 91.00] 与（91.00, 100.00]，
+70.00–80.00 分段并无优势；收窄 A 档后 A 档约占信号的 15.00% 左右。
+权重与分档线改动后须用同一回测重跑一遍验证，不得直接上线。</p>
+<h2>五、口径与风险说明</h2>
+<ul>
+<li>
+<p>幸存者偏差：股票池取当前沪深 300 成分，历史信号日上的名单与当时实际成分
+  不完全相同，回测结论仅用于校准评分，不代表策略的历史收益，更不构成
+  投资建议。</p>
+</li>
+<li>
+<p>不复权口径：快筛与回测均用不复权日线（与引擎回退口径一致），除权跳空可能
+  影响个别股票的箱体与通道；Top 名单以前复权复核为准，其中 4 只因复核失败
+  保留快筛值，已在第三节注明。</p>
+</li>
+<li>
+<p>相邻信号日的前向窗口重叠：信号日为每月最后一个交易日，前向 60 个交易日
+  约 3 个月，相邻信号日的评估窗口高度重叠，10,659 条信号并非独立样本，
+  上述 Spearman 显著性需打折理解。</p>
+</li>
+<li>
+<p>交易模拟为单笔简化：回测按一笔下沿限价单模拟，未分 T0 试探仓 60% +
+  T1 确认仓 40% 两档；实盘模拟仓（含沪深 300 箱体筛选模拟仓）按两档执行，
+  结果会与本回测有出入。</p>
+</li>
+<li>
+<p>样本局限：C 档仅 24 笔成交，C 档数字不可靠；上升、下降趋势成交样本
+  分别只有 26 笔、19 笔，趋势分的结论以横向为主；位置分 0.25–0.30 段
+  仅 61 笔。</p>
+</li>
+<li>
+<p>修订未落地：第四节的权重与分档线修订只是建议，筛选器代码未改。
+  改动须经用户拍板后实施，并用同一回测重跑验证。</p>
+</li>
+<li>
+<p>本篇全部数字均来自 2026-12-01 收盘的筛选结果与本次回测的产出文件，
+  小数点后保留 2 位（相关系数 4 位）。</p>
+</li>
+</ul>
+<section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
+<p class="meta"><span class="lz">2026-12-02 发布 · 类型：数据掘金</span><span class="le">Published 2026-12-02 · Data Mining</span></p>
+<footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
+<p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
+<script>
+(function(){
+  if(!window.fetch)return;
+  var key=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/\//g,'-')||'index';
+  function fill(cls,v){document.querySelectorAll('.'+cls).forEach(function(e){e.textContent=v.toLocaleString('en-US');});}
+  function show(){var b=document.getElementById('pv-line');if(b)b.hidden=false;}
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/'+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-num',d.value);show();}}).catch(function(){});
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/site-total').then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-total',d.value);show();}}).catch(function(){});
+})();
+</script>
+</div>
+<div id="donatefloat">
+  <button id="donatefloat-open" type="button" hidden><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></button>
+  <div id="donatefloat-panel">
+    <button id="donatefloat-close" type="button" aria-label="关闭打赏窗口">&times;</button>
+    <div class="donate-title"><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></div>
+    <img class="donate-coffee" src="../../assets/donate-coffee.jpg" alt="Buy me a coffee">
+    <img class="donate-qr" src="../../assets/donate-wechat2.png" alt="微信支付收款码">
+    <div class="donate-label"><span class="lz">微信</span><span class="le">WeChat</span></div>
+    <img class="donate-qr" src="../../assets/donate-alipay2.png" alt="支付宝收款码">
+    <div class="donate-label"><span class="lz">支付宝</span><span class="le">Alipay</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('donatefloat-panel'),
+      openBtn=document.getElementById('donatefloat-open'),
+      closeBtn=document.getElementById('donatefloat-close');
+  function setClosed(closed,save){
+    panel.hidden=closed;
+    openBtn.hidden=!closed;
+    if(save){try{localStorage.setItem('drx_donate_closed',closed?'1':'0');}catch(e){}}
+  }
+  var wasClosed=false;
+  try{wasClosed=localStorage.getItem('drx_donate_closed')==='1';}catch(e){}
+  if(window.matchMedia&&matchMedia('(max-width:600px)').matches){wasClosed=true;}
+  setClosed(wasClosed,false);
+  closeBtn.addEventListener('click',function(){setClosed(true,true);});
+  openBtn.addEventListener('click',function(){setClosed(false,true);});
+})();
+</script><script>
+(function(){
+  function effective(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark'||t==='light') return t;
+    return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    var label=effective()==='dark'?(en?'Light Mode':'浅色模式'):(en?'Dark Mode':'深色模式');
+    document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){b.textContent=label;});
+  }
+  window.drxPaintTheme=paint;
+  document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nxt=effective()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',nxt);
+      try{localStorage.setItem('drx_theme',nxt);}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script><script>
+(function(){
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    document.querySelectorAll('.lang-toggle').forEach(function(b){b.textContent=en?'中文':'EN';});
+    if(window.drxPaintTheme)window.drxPaintTheme();
+  }
+  document.querySelectorAll('.lang-toggle').forEach(function(b){
+    b.addEventListener('click',function(){
+      var en=document.documentElement.getAttribute('data-lang')==='en';
+      if(en){document.documentElement.removeAttribute('data-lang');document.documentElement.lang='zh-CN';try{localStorage.setItem('drx_lang','zh');}catch(e){}}
+      else{document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';try{localStorage.setItem('drx_lang','en');}catch(e){}}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<script src="../../assets/community.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1b6ae6c4d5044050b11d2fb881fff0f6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
