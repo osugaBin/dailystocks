@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股收盘技术分析报告— 新闻版 · DrX Daily</title>
+<link rel="stylesheet" href="../assets/style.css?v=20261201a">
+
+
+<script>(function(){try{var t=localStorage.getItem('drx_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script><script>(function(){try{var l=localStorage.getItem('drx_lang');if(l==='en'){document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';}}catch(e){}})();</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top-row"><p class="back"><a href="../index.html#daily">← <span class="lz">全部报告</span><span class="le">All Reports</span></a></p><span class="top-btns"><a class="msg-btn drx-account-link" href="../account.html"><span class="lz">账号</span><span class="le">Account</span></a><button type="button" class="theme-toggle lang-toggle">EN</button></span></div>
+<p class="actions"><button type="button" onclick="window.print()"><span class="lz">下载 PDF / 打印</span><span class="le">Download PDF / Print</span></button> <button type="button" class="theme-toggle">深色模式</button><span class="prevnext"><a href="../reports/2026-12-05-morning.html" title="美股A股对标映射分析"><span class="lz">前一篇 ↓</span><span class="le">Prev ↓</span></a></span></p>
+<h1>A股收盘技术分析报告— 新闻版</h1>
+<blockquote>
+<p>本报告于 2026-12-05（周六）晚间生成。<strong>A股休市，本期为新闻版</strong>：今日为周六，沪深交易所休市，三脚本未刷新数据、一切技术指标计算暂停，数据表格全部省略；报告以当日重要新闻汇总与板块/个股新闻点评为核心。数据截至上一交易日 2026年12月4日（周五）收盘。Tushare trade_cal 接口当日额度耗尽（5次/天），按星期六直接判定休市。今日早盘操作指南快讯（08:57）已定调"周一低开、守3600.00点与量能定去留"，本报告与之口径一致。</p>
+</blockquote>
+<h2>一、休市说明与上一交易日回顾</h2>
+<p>今日周六，A股休市，下周一 12月7日开市。上一交易日 12月4日（周五）收盘：上证跌 1.24% 收 3618.69 点，守住 3600.00 点（盘中最低 3607.62 点）；深成跌 3.03% 收 10701.06 点；创业板跌 4.48% 收 2354.09 点，跌破 2400.00 点；科创50 跌 1.60% 收 1361.08 点；沪深300 跌 1.33% 收 4005.79 点，盘中一度跌破 4000.00 点、收盘收回；中证500 跌 2.72% 收 6415.04 点。沪深两市合计成交 20232.61 亿元，较 12月3日放量 3949.91 亿元、约 24.26%，重回 2.00 万亿上方，但方向是放量下跌、不是放量承接；全市场 460 只上涨、5096 只下跌，37 只涨停、57 只跌停。深成、创业板、科创50 与中证500 单日跌幅均超 1.50%，暴跌四铁律第一条触发，晚间报告已定性触发降仓判断。</p>
+<p>结构上，通信领跌 6.14%，CPO 板块集体大跌；家用电器、食品饮料、银行领涨；白酒板块逆势爆发，贵州茅台收复 1500.00 元、创近 10 个月新高；网络安全与量子科技概念表现活跃，神州信息 2 连板，电科网安 5 天 3 板；贵金属板块走弱，兴业银锡、晓程科技大跌超 8.00%；AI 漫剧概念持续走低，文投控股、慈文传媒跌停。</p>
+<h2>二、隔夜美股与全球市场</h2>
+<p>美股 12月4日（周五）收盘全线下跌，科技领跌：道指跌 0.77% 收 50760.79 点；标普500 跌 1.47% 收 7297.07 点，收于 200 日均线（约 7357.00 点）下方；纳指跌 2.37% 收 24186.78 点；纳指100 跌 2.59% 收 26895.39 点；罗素2000 跌 0.21% 收 2772.91 点。周线看，标普500 基本持平（跌 0.01%）、道指基本持平（跌 0.03%）、纳指涨 0.24%、罗素2000 涨 0.82%，周五一日回吐全周涨幅。VIX 升至 21.67，涨 17.39%。费城半导体指数跌 6.40% 收 9362.48 点。</p>
+<p>大宗商品与利率：黄金涨 1.22% 收 3817.00 美元；WTI 原油跌 1.43% 收 83.15 美元，布伦特跌 1.41% 收 91.63 美元；10 年期美债收益率报 5.02%（12月3日报 5.08%）；美元处 21 个月高位。</p>
+<p>定性：三重冲击共振——11 月非农意外负增长、AI 基础设施盈利可持续性首次被公开质疑、英伟达财报延迟。美股与 A股周五同步放量下跌，内外共振的冲击尚未释放完毕，周一看 A股低开后的量能与 3600.00 点得失。</p>
+<h2>三、美国11月非农就业报告：意外转负</h2>
+<p>美国劳工统计局于北京时间 12月4日 21:30（美东 08:30 EST）公布 11 月非农就业报告：11 月非农新增就业减少 6000 人，预期新增约 8.60 万至 9.00 万人，为 2026年7月以来首次月度负增长；失业率 4.00%（预期 4.10%，前值 4.10%），为 2025年1月以来最低，但主要因劳动力人口减少 17.80 万人、劳动参与率降至 61.80%，并非劳动力市场转强；平均时薪环比增 0.20%、同比增 3.00%，至 38.10 美元；9 月由 6.00 万人大幅下修至 0.30 万人，10 月由 16.50 万人下修至 14.40 万人，两月合计下修 7.80 万人；过去 12 个月月均新增 6.70 万人。分项看，私人部门新增 6000 人、政府部门减少 12000 人；长期失业者（失业 27 周以上）占失业总人数的 28.00%。</p>
+<p>解读：就业动能明显放缓，但失业率下行由参与率下降驱动；路透社引述分析称，报告令市场开始质疑美联储明年是否继续加息。先行指标此前已显疲态：11 月 ADP 就业新增 7.60 万人（预期约 8.00 万人），但初请失业金 18.10 万人为 1969 年以来最低，两组信号一度指向"就业韧性"，非农终值打破了这一判断。</p>
+<p>对 FOMC 的影响：12月8日至9日议息会议，12 月加息 25 个基点仍是主流定价（CME FedWatch：25 个基点约 91.80%、50 个基点约 8.20%；路透调查 93 位经济学家全部预计 12 月加息）；但 2027 年继续加息的节奏与幅度成为新变量。美联储 9月16日已加息至 3.75% 至 4.00%；摩根士丹利衍生品部门称，市场定价未来 12 个月累计加息约 3.50 次（87.50 个基点）。</p>
+<p>映射 A股：加息预期未因一份非农证伪，但"加息周期延长"的定价对成长股估值仍是压制；周一算力链与成长股承压看分化，不抄底。</p>
+<h2>四、英伟达错过 10-Q 截止日与 OpenAI 营收失速：AI 主线信任危机</h2>
+<p>英伟达 12月4日跌 7.81% 收 138.81 美元，11 月累计跌 25.00%，为 2022 年以来最差单月。Semafor 援引知情人士称，公司可能错过 12月4日的 10-Q 提交截止日；公司随后向 SEC 提交 12b-25 迟交申报，申请延期 5 天，为 2006年9月以来首次错过该截止日。此前公司多年惯例为财报电话会当日提交 10-Q（本季度电话会为 11月17日），本季度因 CEO 黄仁勋相关争议的风险披露措辞审查而推迟；CFO 本周早些时候曾称按计划提交。黄仁勋 12月3日出席参议院银行委员会听证，首次公开承认英伟达芯片经走私流入中国，称"我应该更加小心"，并承诺四项合规措施；两党议员继续追问，商务部长 Lutnick 定于 12月10日作证。华尔街日报称，英伟达已回吐黄仁勋复任 CEO 后大部涨幅。</p>
+<p>OpenAI 方面，据华尔街日报 12月3日晚报道，截至 11 月底年化营收约 500 亿美元，与两个月前基本持平，较公司四季度内部目标低近 20%；GPT-6.2 发布反响平平，企业与消费者支出增长均不及预期。金融时报称，其本轮融资目标由 300 亿美元下调至 200 亿美元，估值目标下调至 1.25 万亿美元。OpenAI 已承诺至 2030 年约 7500 亿美元算力支出，营收失速令算力资本开支回报首次被公开质疑。</p>
+<p>连锁反应：博通跌 7.82%、Marvell 跌 5.91%、费城半导体指数跌 6.40%；AI 基础设施链全线承压。</p>
+<p>映射 A股：算力链周五已先跌（中际旭创跌 9.12%、亨通光电跌 6.13%、阳光电源跌 5.30%），周一低开承压、分化是主线；存储涨价逻辑仍在但股价已透支，看分化、不抄底；国产算力有规划与转单逻辑支撑，但本土 AI 芯片同样回调，看分化、不抄底；海外 AI 芯片龙头财报延迟与 AI 大模型收入失速，是链上的双重压制变量。</p>
+<h2>五、比特币量子恐慌：两日暴跌</h2>
+<p>比特币 12月3日跌约 11.80% 至 51680 美元，12月4日盘中一度跌至约 42000 美元，12月5日凌晨约 43700 美元；较 2025年10月约 126080 美元的历史高点回落约三分之二；以太币约 1370 美元；加密恐惧与贪婪指数降至 9（极度恐惧）。</p>
+<p>导火索：11月30日 Anthropic 发布四篇关于格密码问题的论文；12月2日美国国家安全局（NSA）、网络安全与基础设施安全局（CISA）与国家网络总监办公室（ONCD）联合声明，敦促加速向后量子密码过渡；声明同时明确"不构成直接且广泛的威胁"，官方未点名比特币，尚无针对比特币椭圆曲线签名的实际攻击被公开证实；比特币核心开发者称将于 2027年1月底前提出抗量子路线图。杠杆清算放大跌幅：12月3日约 20 亿至 30 亿美元杠杆头寸被强制平仓，48 小时内期货强制平仓超 64 亿美元（市场统计口径）。</p>
+<p>映射 A股：比特币暴跌本身不直接冲击 A股，但与"量子安全"主题联动——A股量子科技与网络安全概念周五分化领涨，周一看持续性、不追高；同时提示风险资产情绪极度脆弱，成长股波动放大。</p>
+<h2>六、国内周末消息与机构观点</h2>
+<p>国常会 11月27日稳市部署（延续）：首次在国常会通稿中点名"加力发挥'国家队'稳市作用"、"进一步优化中央汇金公司的类'平准基金'功能"、"提供充足流动性保障"、"加强输入性风险防范应对"；证监会党委 11月27日会议称抓紧研究出台增量政策、完善稳市机制。融资保证金比例由 100% 调低至 80%，自 11月30日起施行，理论上可带来增量资金近 4000 亿元。</p>
+<p>八大券商周末看市（金融投资报，12月5日 14:32）：政策底进一步显性化，估值已回落至中长期配置区间，12 月修复窗口可期；配置主线重合度最高的是"哑铃型"策略——一端超跌科技成长、一端红利底仓；国泰海通称具备做多持续性；东吴称科创50 指数 11 月走出"双底"、自高点最大回撤近 50%；银河称中央经济工作会议预计 12 月召开，是 12 月最重要的国内政策变量，稳增长、扩内需的定调值得跟踪。</p>
+<p>指数调样：沪深300、中证500、中证1000 等指数样本调整自 12月14日（或 12月11日收市后）生效。恒生科技指数成份股由 30 只扩至 50 只，12月7日（周一）起生效，新增成份股合计权重约 10.40%，背后超千亿港元被动资金跟踪。</p>
+<h2>七、板块与个股新闻点评</h2>
+<p>算力链与半导体：海外三重冲击直接压制，周一低开承压、分化是主线；不追跌杀跌、不抄底；看承接力度与分化。存储涨价逻辑仍在、股价已透支，看分化。国产算力有规划与转单逻辑支撑，但本土 AI 芯片同样回调，看分化。</p>
+<p>红利防御：银行、白酒、家电周五逆势领涨，是资金抱团防御、不是主线切换；周一若低开回落，防御是减仓后的停放方向、不是追高方向。</p>
+<p>医药：海外医疗保健板块领涨，国内创新药与大盘仿创药相对强势，但追高风险仍大，按纪律分批止盈、不加仓。</p>
+<p>量子科技与网络安全：周五分化领涨（神州信息 2 连板，电科网安 5 天 3 板），周一看持续性、不追高；比特币量子恐慌是情绪催化、非基本面变化。</p>
+<p>贵金属：海外金银全周分别涨 4.19% 与 7.40%，但 A股贵金属板块周五走弱（兴业银锡、晓程科技大跌超 8.00%），看分化、不抄底。</p>
+<p>油气：布伦特约跌 2.13%，美国库存上升与创纪录产量压过地缘溢价；霍尔木兹海峡水雷事件未停，看海峡通航数据。</p>
+<p>跟踪口径三只（截至 12月4日收盘，休市无更新）：汇川技术涨 0.77% 收 55.05 元，仍在 MA20 与 MA60 上方；阳光电源跌 5.30% 收 69.50 元，仍在 MA20 与 MA60 下方，距 S4 硬止损 62.00 元仅 10.79%，趋势走坏、离场观望；长江电力涨 0.48% 收 31.15 元，MACD 死叉维持、KDJ-J 8.74 仍处超卖区，防御方向跑赢成长。</p>
+<p>模拟盘与组合状态（截至 12月4日收盘，休市无更新）：新金路收 8.47 元、HOLD 信号，空仓，权益 282,424.78 元；滨江集团收 8.35 元、BUY 信号，T0 买单 6500 股、限价 8.29 元待 12月7日执行，止损 8.08 元，权益 300,000.00 元；100 万组合权益 982,424.78 元，三池全现金；SGu 组合权益 984,816.53 元（累计 -1.52%），12月5日无新净值。</p>
+<p>三信号定性：信号一量能，周五放量下跌、成交重回 2.00 万亿，是资金真正大规模出逃的形态，触发降仓、也不构成加仓条件；量能周一能否缩量企稳是第一验证点。信号二主线，半导体 / AI 硬件 / 算力今日重挫，主线修复中断；白酒与银行领涨是资金抱团防御、不是主线切换。信号三资金流向，北向数据待周一核对；外资回补加主线主力资金重新净流入同时出现之前，不谈全面加仓。</p>
+<h2>当日重要新闻汇总</h2>
+<ol>
+<li><strong>美国 11 月非农意外转负，新增就业减少 6000 人</strong>：预期新增约 8.60 万至 9.00 万人，失业率 4.00%（预期 4.10%）；9 月与 10 月合计下修 7.80 万人；12 月 FOMC 加息 25 个基点仍是主流定价，2027 年加息节奏成新变量。（BLS，北京时间 12月4日 21:30）</li>
+<li><strong>美股 12月4日科技领跌，纳指跌 2.37%、标普500 跌破 200 日均线</strong>：道指跌 0.77% 收 50760.79 点，标普500 跌 1.47% 收 7297.07 点，纳指跌 2.37% 收 24186.78 点；VIX 升至 21.67，涨 17.39%；费城半导体指数跌 6.40%。（纳斯达克、TradingView，12月4日收盘）</li>
+<li><strong>英伟达错过 10-Q 截止日，跌 7.81% 收 138.81 美元</strong>：已向 SEC 提交 12b-25 迟交申报、申请延期 5 天，为 2006年9月以来首次；11 月累计跌 25.00%。（Semafor、SEC，12月4日）</li>
+<li><strong>OpenAI 年化营收约 500 亿美元，较四季度内部目标低近 20%</strong>：营收两个月基本持平，GPT-6.2 发布反响平平；融资目标由 300 亿美元下调至 200 亿美元。（华尔街日报，12月3日晚；金融时报）</li>
+<li><strong>比特币两日暴跌，12月4日一度跌至约 42000 美元</strong>：导火索为 NSA 等机构 12月2日敦促加速向后量子密码过渡；官方称不构成直接且广泛的威胁，尚无实际攻击被证实；48 小时期货强制平仓超 64 亿美元。（12月3日至4日）</li>
+<li><strong>国常会稳市部署延续，八大券商看 12 月修复窗口</strong>："国家队"、中央汇金类"平准基金"、充足流动性保障首次写入国常会通稿；券商配置主线重合度最高的是"哑铃型"策略（超跌科技成长加红利底仓）；中央经济工作会议预计 12 月召开。（金融投资报，12月5日 14:32）</li>
+<li><strong>恒生科技指数成份股由 30 只扩至 50 只，12月7日起生效</strong>：新增成份股合计权重约 10.40%，背后超千亿港元被动资金跟踪。（恒生指数公司，12月4日收市后实施）</li>
+<li><strong>12月8日至9日 FOMC 议息会议，12 月加息 25 个基点定价约 91.80%</strong>：路透调查 93 位经济学家全部预计 12 月加息；12月10日美国商务部长 Lutnick 将出席参议院作证。（CME FedWatch、路透）</li>
+<li><strong>12月4日 A股放量长阴，创业板跌 4.48%、跌破 2400.00 点</strong>：两市成交 20232.61 亿元，放量约 24.26%；全市场 460 只上涨、5096 只下跌，37 只涨停、57 只跌停；深成、创业板、科创50 与中证500 单日跌幅均超 1.50%，暴跌四铁律第一条触发。（12月4日收盘）</li>
+</ol>
+<h2>八、周一（12月7日）关注</h2>
+<ul>
+<li>□ 上证能否守住 3600.00 点与 3550.00 点一线；跌破 3500.00 点或单日再跌超 1.50%，按纪律继续降仓</li>
+<li>□ 创业板能否守住 2300.00 点、收回 2400.00 点，科创50 能否守住 1350.00 点、收回 1400.00 点，中证500 能否守住 6400.00 点</li>
+<li>□ 两市成交能否缩量企稳（回落至 1.70 万亿以下为冲击释放的第一步，继续放量下跌则是趋势性减仓）</li>
+<li>□ 半导体、存储与光模块低开后的承接与分化，不追跌杀跌、不抄底</li>
+<li>□ 恒生科技指数扩容 12月7日生效，被动资金调仓对港股科技的影响</li>
+<li>□ 12月8日至9日 FOMC 决议前的加息定价变化；12月10日 Lutnick 参议院作证</li>
+<li>□ 量子科技与网络安全板块的持续性；比特币与海外 AI 链情绪是否继续恶化</li>
+<li>□ 中央经济工作会议召开时间与稳增长、扩内需定调</li>
+<li>□ 新金路 HOLD 信号后空仓观望；滨江集团 T0 买单执行情况（限价 8.29 元、6500 股、12月7日执行）；SGu 净值更新（21:40 主更新）</li>
+</ul>
+<p><em>报告生成时间 2026-12-05 晚间 | 数据截至 2026年12月4日收盘 | A股休市，本期为新闻版 | 基于公开新闻与 12月4日已验证收盘数据分析</em></p>
+<section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
+<p class="meta"><span class="lz">发布日期：2026-12-05 · 数据基准：2026-12-05 · 类型：晚间</span><span class="le">Published 2026-12-05 · Data as of 2026-12-05 · Evening</span></p>
+<footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
+<p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
+<script>
+(function(){
+  if(!window.fetch)return;
+  var key=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/\//g,'-')||'index';
+  function fill(cls,v){document.querySelectorAll('.'+cls).forEach(function(e){e.textContent=v.toLocaleString('en-US');});}
+  function show(){var b=document.getElementById('pv-line');if(b)b.hidden=false;}
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/'+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-num',d.value);show();}}).catch(function(){});
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/site-total').then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-total',d.value);show();}}).catch(function(){});
+})();
+</script>
+</div>
+<div id="donatefloat">
+  <button id="donatefloat-open" type="button" hidden><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></button>
+  <div id="donatefloat-panel">
+    <button id="donatefloat-close" type="button" aria-label="关闭打赏窗口">&times;</button>
+    <div class="donate-title"><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></div>
+    <img class="donate-coffee" src="../assets/donate-coffee.jpg" alt="Buy me a coffee">
+    <img class="donate-qr" src="../assets/donate-wechat2.png" alt="微信支付收款码">
+    <div class="donate-label"><span class="lz">微信</span><span class="le">WeChat</span></div>
+    <img class="donate-qr" src="../assets/donate-alipay2.png" alt="支付宝收款码">
+    <div class="donate-label"><span class="lz">支付宝</span><span class="le">Alipay</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('donatefloat-panel'),
+      openBtn=document.getElementById('donatefloat-open'),
+      closeBtn=document.getElementById('donatefloat-close');
+  function setClosed(closed,save){
+    panel.hidden=closed;
+    openBtn.hidden=!closed;
+    if(save){try{localStorage.setItem('drx_donate_closed',closed?'1':'0');}catch(e){}}
+  }
+  var wasClosed=false;
+  try{wasClosed=localStorage.getItem('drx_donate_closed')==='1';}catch(e){}
+  if(window.matchMedia&&matchMedia('(max-width:600px)').matches){wasClosed=true;}
+  setClosed(wasClosed,false);
+  closeBtn.addEventListener('click',function(){setClosed(true,true);});
+  openBtn.addEventListener('click',function(){setClosed(false,true);});
+})();
+</script><script>
+(function(){
+  function effective(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark'||t==='light') return t;
+    return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    var label=effective()==='dark'?(en?'Light Mode':'浅色模式'):(en?'Dark Mode':'深色模式');
+    document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){b.textContent=label;});
+  }
+  window.drxPaintTheme=paint;
+  document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nxt=effective()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',nxt);
+      try{localStorage.setItem('drx_theme',nxt);}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script><script>
+(function(){
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    document.querySelectorAll('.lang-toggle').forEach(function(b){b.textContent=en?'中文':'EN';});
+    if(window.drxPaintTheme)window.drxPaintTheme();
+  }
+  document.querySelectorAll('.lang-toggle').forEach(function(b){
+    b.addEventListener('click',function(){
+      var en=document.documentElement.getAttribute('data-lang')==='en';
+      if(en){document.documentElement.removeAttribute('data-lang');document.documentElement.lang='zh-CN';try{localStorage.setItem('drx_lang','zh');}catch(e){}}
+      else{document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';try{localStorage.setItem('drx_lang','en');}catch(e){}}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<script src="../assets/community.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1b6ae6c4d5044050b11d2fb881fff0f6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
