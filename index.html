@@ -17,12 +17,19 @@
 </div>
 </header>
 <div class="tabs" role="tablist">
-<button class="tab active" data-tab="daily" role="tab"><span class="t"><span class="lz">每日报告</span><span class="le">Daily Reports</span></span><span class="count"><span class="lz">120 篇</span><span class="le">120 posts</span></span></button>
+<button class="tab active" data-tab="daily" role="tab"><span class="t"><span class="lz">每日报告</span><span class="le">Daily Reports</span></span><span class="count"><span class="lz">121 篇</span><span class="le">121 posts</span></span></button>
 <button class="tab" data-tab="data" role="tab"><span class="t"><span class="lz">数据掘金</span><span class="le">Data Mining</span></span><span class="count"><span class="lz">16 篇</span><span class="le">16 posts</span></span></button>
 <button class="tab" data-tab="model" role="tab"><span class="t"><span class="lz">金融建模</span><span class="le">Financial Modeling</span></span><span class="count"><span class="lz">38 篇</span><span class="le">38 posts</span></span></button>
 </div>
 <section id="tab-daily">
 <p class="section-hint"><span class="lz">早盘 · 美股A股对标映射分析 ／ 晚间 · A股收盘技术分析 — 定时任务自动更新</span><span class="le">Morning · US-China cross-market mapping / Evening · A-share close technical analysis - updated automatically on schedule</span></p>
+<a class="card" href="reports/2026-12-08-morning.html">
+<div class="badges"><span class="badge morning"><span class="lz">早盘</span><span class="le">Morning</span></span><span class="badge date"><span class="lz">2026-12-08 发布</span><span class="le">Published 2026-12-08</span></span></div>
+<h2><span class="lz">美股A股对标映射分析</span><span class="le">US-China Cross-Market Mapping Analysis</span></h2>
+<p class="excerpt">2026年12月8日（周二）早盘 ｜ 数据基准：美股 12 月 7 日（周一）收盘（Yahoo v8 实测）；大宗商品期货、美元指数、离岸人民币与比特币为周二凌晨实时；A股 12 月 7 日（周一）收盘（晚间收盘报告核验）</p>
+<div class="meta"><span class="lz">数据基准 2026-12-08</span><span class="le">Data as of 2026-12-08</span></div>
+</a>
+
 <a class="card" href="reports/2026-12-07-evening.html">
 <div class="badges"><span class="badge evening"><span class="lz">晚间</span><span class="le">Evening</span></span><span class="badge date"><span class="lz">2026-12-07 发布</span><span class="le">Published 2026-12-07</span></span></div>
 <h2><span class="lz">A股收盘技术分析报告</span><span class="le">A-Share Close Technical Analysis Report</span></h2>
@@ -85,14 +92,7 @@
 <p class="excerpt">定性：低开震荡、午后回落、尾盘拉升收窄跌幅，六大指数一涨五跌、仅中证500 收红。上证指数低开 3657.99 点（低开 0.26%），盘中最低 3649.47 点后震荡走高，最高 3673.76 点，收 3664.02 点，跌 0.10%…</p>
 <div class="meta"><span class="lz">数据基准 2026-12-03</span><span class="le">Data as of 2026-12-03</span></div>
 </a>
-
-<a class="card" href="reports/2026-12-03-morning.html">
-<div class="badges"><span class="badge morning"><span class="lz">早盘</span><span class="le">Morning</span></span><span class="badge date"><span class="lz">2026-12-03 发布</span><span class="le">Published 2026-12-03</span></span></div>
-<h2><span class="lz">美股A股对标映射分析</span><span class="le">US-China Cross-Market Mapping Analysis</span></h2>
-<p class="excerpt">2026年12月3日（周四）早盘 ｜ 数据基准：美股 12 月 2 日（周三）收盘（Yahoo v8 核验）；大宗商品期货、美元指数与离岸人民币为 12 月 2 日晚间至 12 月 3 日早间电子盘口径；A股 12 月 2 日（周三）收盘（…</p>
-<div class="meta"><span class="lz">数据基准 2026-12-03</span><span class="le">Data as of 2026-12-03</span></div>
-</a>
-<p class="more"><a href="archive-2026-12.html"><span class="lz">查看全部 120 篇 →</span><span class="le">View all 120 →</span></a></p>
+<p class="more"><a href="archive-2026-12.html"><span class="lz">查看全部 121 篇 →</span><span class="le">View all 121 →</span></a></p>
 </section>
 <section id="tab-data" hidden>
 <p class="section-hint"><span class="lz">量化分析与数据挖掘 — 把 .md / .html 按 <code>YYYY-MM-DD-标题</code> 命名放入 custom/数据掘金/ 重新构建</span><span class="le">Quantitative analysis and data mining - research notes and reproducible strategy studies</span></p>
@@ -417,7 +417,7 @@
   <button id="msgfloat-btn" type="button"><span><span class="lz">及时快讯</span><span class="le">Market Alerts</span></span><span class="msgfloat-dot" id="msgfloat-dot"></span></button>
   <div id="msgfloat-panel" hidden>
     <div class="msgfloat-head"><b><span class="lz">及时快讯</span><span class="le">Market Alerts</span></b><a href="messages.html"><span class="lz">全部存档 →</span><span class="le">All Alerts →</span></a></div>
-    <div class="msgfloat-list"><a href="messages.html#m-2026-12-07-0900"><span class="t">早盘操作指南-周一低开守3600点与量能定去留</span><span class="s">周一（12 月 7 日）早盘，常规版。周五 A 股已先跌一步：上证跌 1.24% 收 3618.69 点、盘中最低 3607.62 点 距 3600 点仅 7.62 点，创业板跌 4.48%、两市成交 2.04 万亿元 放量约 24.26%，460 只上涨、5096 只下跌，跌停 57 只首次超过涨…</span><span class="d">2026-12-07 09:00</span></a></div>
+    <div class="msgfloat-list"><a href="messages.html#m-2026-12-08-0900"><span class="t">早盘操作指南-周二低开承压守3600点与量能定去留</span><span class="s">周二（12 月 8 日）早盘，常规版。周一 A 股已先跌一步：上证跌 0.50% 收 3600.62 点、盘中最低 3578.00 点 一度跌破 3600 点、午后受政治局会议稳市机制表述提振跌幅收窄，创业板跌 2.25%、科创 50 跌 2.40% 失守 1350 点、沪深 300 跌 0.29%…</span><span class="d">2026-12-08 09:00</span></a></div>
   </div>
 </div>
 <script>
@@ -425,7 +425,7 @@
   var btn=document.getElementById('msgfloat-btn'),
       panel=document.getElementById('msgfloat-panel'),
       dot=document.getElementById('msgfloat-dot'),
-      latest='m-2026-12-07-0900';
+      latest='m-2026-12-08-0900';
   function seen(){try{return localStorage.getItem('drx_msg_seen')===latest;}catch(e){return true;}}
   dot.style.display=seen()?'none':'block';
   btn.addEventListener('click',function(){
