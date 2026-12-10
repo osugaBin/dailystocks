@@ -61,6 +61,8 @@ $$</p>
 <blockquote>
 <p><strong>补充讲解：过剩函数的几何意义（原书图 4.1）。</strong> 固定 $(t, u)$，把 $L$ 看成斜率变量的函数 $f(p) = L(t, u, p)$。则 $\mathfrak{E}_{L}(t, u, p, q) = f(q) - \lbrace f(p) + f'(p)(q - p) \rbrace$：<strong>曲线在 $q$ 处的值，减去它在 $p$ 处的切线在 $q$ 处的值</strong>。"过剩"即曲线高出切线的量。于是条件 $\mathfrak{E}_{L}(t, u, p, q) \ge 0$ 对一切 $q$ 成立，等价于 $f$ 的图像整体位于其在 $p$ 点切线的上方——这是凸函数的支撑线性质。因此 (4.1) 的实质是：<strong>强极小要求 $L$ 关于斜率变量在沿轨道取到的每个 $p = \dot{u}(t)$ 处"切线在下"，即逐点（沿轨道）的凸性</strong>。它比 Legendre 条件 $L_{pp} \ge 0$ 强得多：后者只看 $q \to p$ 的局部二阶行为，前者管一切有限远的 $q$。若 $L_{pp}(t, u, \cdot) &gt; 0$ 处处成立（$L$ 关于 $p$ 严格凸），用带余项的 Taylor 公式立刻得 $\mathfrak{E} &gt; 0$；反之如例 4.1 的 $p^{2} + p^{3}$，$L_{pp}(0) = 2 &gt; 0$ 只保证局部凸，$q$ 跑到 $-2$ 时 $\mathfrak{E} = q^{2}(1 + q) = -4.00 &lt; 0$，强极小当场被否决。注意 (4.1) 对 $q$ 的要求不对称：$p$ 只需取轨道上的斜率，$q$ 要跑遍一切方向——这正是充分条件一侧（§4.5）要把 $\mathfrak{E} \ge 0$ 设在整个场上的原因。</p>
 </blockquote>
+<p><img alt="图 4.1" src="fig-4.1.png" /></p>
+<p><strong>图 4.1。</strong> Weierstrass 过剩函数：曲线 $f_{t_{0}}(p)$ 在 $p_{0}$ 处的切线与 $p = q$ 处的纵线段之差 $\mathfrak{E}_{L}(t_{0}, u_{0}, p_{0}, q)$。</p>
 <h2>三、极值场与核心恒等式</h2>
 <p>充分性走另一条路：不跟单个扰动斗，而是把候选极值曲线 $u_{0}$ 嵌进一族极值曲线里，用这族曲线定义一个"参考斜率场"，再证明任何比较曲线的 $I$ 值与 $I(u_{0})$ 之差恰好是过剩函数沿比较曲线的积分。称 E-L 方程解 $u_{0}$ 的图像 $\gamma_{0} = \lbrace (t, u_{0}(t)) \mid t \in J \rbrace$ 为一条<strong>极值曲线</strong>。设 $u_{0}$ 可延拓到更大的区间 $J_{1} = (a, b) \supset J$，且有一族足够光滑的极值曲线 $\lbrace u(t, \alpha) \mid t \in J_{1}, \alpha \in B_{\varepsilon_{1}}(\theta) \subset \mathbb{R}^{N} \rbrace$ [1，§4.3]。</p>
 <p><strong>定义 4.2（极值场）</strong> 设 $\Omega$ 是这族曲线在 $J$ 上扫过的集合的一个单连通开邻域，$\psi \in C^{1}(\Omega, \mathbb{R}^{N})$。若</p>
@@ -71,8 +73,14 @@ $$</p>
 <li>$u(t, 0) = u_{0}(t)$，</li>
 </ol>
 <p>则称 $\Omega$ 为一个<strong>极值场</strong>，$\psi$ 为其<strong>方向场</strong>（流）[1，§4.3，定义 4.2]。四条各管一件事：(1) 场里的曲线全是极值曲线；(2) 参数化非退化，曲线族真正"张满"而不塌缩；(3) 每点恰有一条场曲线穿过——$\Omega$ 被单叶覆盖，于是"$(t, u)$ 处的场斜率"$\psi(t, u)$ 良定义；(4) 候选曲线 $u_{0}$ 本身是场的一员。三条例先看：</p>
+<p><img alt="图 4.2" src="fig-4.2.png" /></p>
+<p><strong>图 4.2。</strong> 极值场 $(\Omega, \psi)$：$\Omega$ 中由方向场 $\psi(t, u)$ 的箭头填充的一族极值曲线。</p>
 <p><strong>例 4.2</strong> $L = \frac{1}{2} p^{2}$，E-L 方程 $\ddot{u} = 0$，解族 $u_{\lambda} = mt + \lambda$（$m$ 固定）。平行直线族填满平面，$\psi(t, u) = m$ 是极值场 [1，§4.3，例 4.2]。</p>
+<p><img alt="图 4.3" src="fig-4.3.png" /></p>
+<p><strong>图 4.3。</strong> 例 4.2：平行直线族 $u_{\lambda} = mt + \lambda$，$\psi(t, u) = m$。</p>
 <p><strong>例 4.3</strong> $L = \sqrt{1 + p^{2}}$，解族 $u_{\lambda} = \lambda t$（过原点的射线）。在 $t &gt; t_{0} &gt; 0$ 的半平面上 $\psi(t, u) = \frac{u}{t}$ 是极值场；但若区域跨过 $t = 0$，全体射线在原点相交，条件 3 在原点失败——原点是这族射线的焦点，场必须避开它 [1，§4.3，例 4.3]。这与第三讲的共轭点是同一回事：测地线族在共轭点重新汇聚之处，场不存在。</p>
+<p><img alt="图 4.4" src="fig-4.4.png" /></p>
+<p><strong>图 4.4。</strong> 例 4.3：过原点的射线族 $u_{\lambda} = \lambda t$，$\psi(t, u) = \frac{u}{t}$。</p>
 <p><strong>例 4.4</strong> $L = \frac{1}{2}(p^{2} - u^{2})$，E-L 方程 $\ddot{u} = -u$，解族 $u_{\lambda} = \sin(t + \lambda)$。这族曲线充满条带 $\Omega$，但 $\Omega$ 中每点都有<strong>两条</strong>场曲线穿过，条件 3 失败，不是极值场。换一族：$u_{\lambda} = \lambda \sin t$ 在 $(\varepsilon, \pi - \varepsilon) \times \mathbb{R}^{1}$（$0 &lt; \varepsilon &lt; \frac{\pi}{2}$）上给出 $\psi(t, u) = u \cot t$，是极值场 [1，§4.3，例 4.4]。</p>
 <blockquote>
 <p><strong>补充讲解："充满 $\ne$ 场"。</strong> 例 4.4 的教训是场论的门槛所在：极值曲线撒满区域还不够，必须单叶——每点只过一条。$\sin(t + \lambda)$ 族失败是因为相位平移让曲线彼此横穿；$\lambda \sin t$ 族成功是因为它在 $(0, \pi)$ 内只在端点 $\sin t = 0$ 处汇聚，把端点挖掉后每点唯一。场存在的区域边界，正是由共轭点（汇聚点）画出来的：引理 4.2 将证明无共轭点恰好保证能把 $\gamma_{0}$ 周围造成单叶覆盖。</p>
@@ -98,7 +106,11 @@ $$</p>
 \frac{d}{dt} \Big( L_{pp}(\tau)\, \dot{\xi}(t) + L_{pu}(\tau)\, \xi(t) \Big) = L_{pu}(\tau)\, \dot{\xi}(t) + L_{uu}(\tau)\, \xi(t),
 $$</p>
 <p>右端与左端展开正是第三讲 Jacobi 算子 $J_{u_{0}}(\xi) = 0$ 的定义式。$\square$ 一句话：<strong>Jacobi 方程是 E-L 方程的线性化，Jacobi 场是极值曲线族的无穷小位移</strong>——这也解释了 Jacobi 场的几何身份（原书图 4.5）：它度量相邻极值曲线离开 $u_{0}$ 的速率，而它在某点重新为零，正是相邻曲线与 $u_{0}$ 重新相交、场要塌缩的信号。</p>
+<p><img alt="图 4.5" src="fig-4.5.png" /></p>
+<p><strong>图 4.5。</strong> Jacobi 场：$\xi(t)$ 度量极值曲线族 $u(t, \alpha)$ 在 $u_{0} = u(t, 0)$ 处的无穷小偏离。</p>
 <p><strong>引理 4.2（嵌入引理，$N = 1$）</strong> 设 $L \in C^{3}$，$u_{0} \in C^{2}$ 是 E-L 方程的解，沿 $u_{0}$ 严格 Legendre-Hadamard 条件 $L_{pp}(t, u_{0}(t), \dot{u}_{0}(t)) &gt; 0$ 成立，且 $(t_{0}, u(t_{0}))$ 在 $(t_{0}, t_{1}]$ 上没有共轭点。则 $\gamma_{0}$ 可嵌入一族极值曲线，使其扫过的单连通区域 $\Omega$ 成为极值场 [1，§4.3，引理 4.2]。</p>
+<p><img alt="图 4.6" src="fig-4.6.png" /></p>
+<p><strong>图 4.6。</strong> 把 $\gamma_{0}$ 嵌入到极值场：由点 $a$ 处出发、初斜率 $\dot{u}_{0}(a)$ 附近的极值曲线族 $\varphi(t, \alpha)$ 覆盖 $\gamma_{0}$ 的邻域。</p>
 <p>证明四步：<strong>第一步（延拓）</strong>，由 $L_{pp} &gt; 0$，E-L 方程是正则的二阶 ODE，$u_{0}$ 可延拓到更大的开区间 $J_{1} = (a, b) \supset J$；特意把左端点取到 $t_{0}$ 左侧的 $a$，是为下一步留出余量。<strong>第二步（造一族）</strong>，对小 $|\alpha| &lt; \varepsilon_{0}$ 解初值问题：极值曲线 $\varphi(t, \alpha)$ 满足 $\varphi(a, \alpha) = u_{0}(a)$、$\dot{\varphi}(a, \alpha) = \dot{u}_{0}(a) + \alpha$——从 $a$ 点同一点出发、初斜率在 $\dot{u}_{0}(a)$ 附近张开的一束（铅笔束）；$\varphi(t, 0) = u_{0}(t)$ 给出条件 4。<strong>第三步（单叶性）</strong>，由引理 4.1，$\xi(t) = \partial_{\alpha} \varphi(t, \alpha) \big|_{\alpha = 0}$ 是 Jacobi 场，满足 $\xi(a) = 0$、$\dot{\xi}(a) = 1$；假设无共轭点（注意共轭性是相对于出发点 $a$ 与区间 $(a, t_{1}]$ 的，这正是把 $a$ 左移的用意），且由第三讲的讨论可取 $\xi(t) &gt; 0$ 于 $[a, t_{1}]$；由解对参数的连续依赖，$\partial_{\alpha} \varphi(t, \alpha) &gt; 0$ 对 $|\alpha| &lt; \varepsilon_{1}$ 一致成立——这是条件 2；再由隐函数定理，对 $\Omega_{\varepsilon_{2}}$ 中的 $(t, u)$，方程 $u = \varphi(t, \alpha)$ 有唯一解 $\alpha = w(t, u)$——这是条件 3。<strong>第四步（方向场）</strong>，$\Omega = \Omega_{\varepsilon_{2}}$ 同胚于曲边矩形故单连通；定义 $\psi(t, u) = \partial_{t} \varphi(t, w(t, u))$，即"穿过 $(t, u)$ 的那条场曲线在此点的斜率"，则场曲线都是 $\dot{u} = \psi(t, u)$ 的解——条件 1。$\square$</p>
 <p>注 4.1 说 $N &gt; 1$ 时同一结论成立：把标量参数换成向量 $\alpha \in \mathbb{R}^{N}$，初值条件改为 $\partial_{\alpha_{i}} \varphi_{j}(a, \alpha) = 0$、$\partial_{\alpha_{i}} \partial_{t} \varphi_{j}(a, \alpha) = \delta_{ij}$；$N$ 个 Jacobi 场 $w_{i}(t) = \partial_{\alpha_{i}} \varphi(t, \alpha) \big|_{\alpha = 0}$ 满足 $w_{i}(a) = 0$、$\dot{w}_{i}(a) = e_{i}$，无共轭点等价于 $\det (\partial_{\alpha_{i}} \varphi_{j}(t, \alpha)) \ne 0$ 处处成立 [1，§4.3，注 4.1]。第三讲留下的"无共轭点"假设在这里兑现成场的存在性——这是它真正的用途。</p>
 <h2>五、Mayer 场与 Hilbert 不变积分</h2>
@@ -187,7 +199,7 @@ $$</p>
 <p>[2] Øksendal, B. Stochastic Differential Equations: An Introduction with Applications. 5th edition. Berlin: Springer, 1998.（§11.2，定理 11.2.2）</p>
 <p>[3] Nualart, D. The Malliavin Calculus and Related Topics. 2nd edition. Berlin: Springer, 2006.（§1.3，定义 1.3.1）</p>
 <section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
-<p class="meta"><span class="lz">2026-11-07 发布 · 类型：金融建模</span><span class="le">Published 2026-11-07 · Financial Modeling</span></p>
+<p class="meta"><span class="lz">2026-11-07 发布 · 2026-12-10 更新 · 类型：金融建模</span><span class="le">Published 2026-11-07 · Updated 2026-12-10 · Financial Modeling</span></p>
 <footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
 <p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
 <script>

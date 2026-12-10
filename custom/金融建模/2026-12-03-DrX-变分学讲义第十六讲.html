@@ -22,6 +22,8 @@ window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},options:{
 <p>第十四讲给出临界点理论的开局——对偶作用原理与 Ekeland 变分原理加 Palais-Smale 条件；第十五讲把这条开局发展成完整的极小极大方法，以山路定理为代表，专门寻找鞍点型临界点。本讲是前两讲的第一个大型应用：把对偶作用原理、直接方法与山路引理同时用于一类具体的动力学方程，证明三类轨道的存在性——周期解、异宿轨与同宿轨。本讲按张恭庆《变分学讲义》第十六讲（[1]，pp. 235–250）逐节展开：§16.1 从单摆出发，在相图上同时看到三类轨道；§16.2 用直接方法证明周期解的存在性，分凸位势、周期位势、环面三种情形；§16.3 用约束极小化证明异宿轨的存在性；§16.4 用山路引理加周期逼近证明同宿轨的存在性。最后一节是两本英文书的对应物：Øksendal 的 SDE 解的存在唯一性与 Kolmogorov 后向方程，Nualart 的随机流 Jacobi 矩阵与 Wiener 混沌展开。</p>
 <h2>一、单摆、相图与三类轨道</h2>
 <h3>1.1 单摆方程与能量</h3>
+<p><img alt="图 16.1" src="fig-16.1.png" /></p>
+<p><strong>图 16.1。</strong> 单摆的运动：悬挂点下垂一根长为 $l$ 的摆杆，末端为质量 $m$ 的小球，小球受竖直向下的重力 $mg$；摆杆与竖直方向的夹角记为 $\varphi$，小球的运动轨迹为一段圆弧。</p>
 <p>§16.1 从一个最具体的力学系统出发：质量为 $m$、摆长为 $l$ 的单摆，摆角记为 $\varphi$。动能是 $\frac{1}{2}ml^{2}\dot{\varphi}^{2}$，位能是 $mgl(1 - \cos\varphi)$，Lagrange 函数是两者的差，动力学方程是 [1，§16.1]</p>
 <p>$$
 \ddot{\varphi} + \alpha \sin\varphi = 0, \qquad \alpha = \omega_{0}^{2} = g / l.
@@ -36,6 +38,8 @@ $$</p>
 E = \frac{m}{2}l^{2}y^{2} + mgl(1 - \cos x).
 $$</p>
 <p>能量守恒是第八讲 Hamilton 量守恒的实例：系统自治，$E$ 沿轨道不变，于是每条轨道都落在一条能量等高线上，相图就是能量函数的等高线图。平衡点是 $E$ 的临界点：$(0, 0)$ 是极小点（稳定平衡，摆垂在下方），$(\pm\pi, 0)$ 是鞍点（不稳定平衡，摆倒立在上方）。</p>
+<p><img alt="图 16.2" src="fig-16.2.png" /></p>
+<p><strong>图 16.2。</strong> 单摆的相图：横轴为 $x$，纵轴为 $y$；原点 $O$ 周围是一族闭合椭圆轨道；$x = \pm\pi$ 处为鞍点 $A$ 与 $(-\pi, 0)$；过 $(0, \pm 2\omega_{0})$ 的曲线连接 $(-\pi, 0)$ 与 $(\pi, 0)$。</p>
 <h3>1.2 周期解：摆动</h3>
 <p>取 $A \in (0, \pi)$，过初始点 $(x, y) = (A, 0)$ 的轨道能量为 $E = mgl(1 - \cos A)$，轨道方程是 [1，§16.1]</p>
 <p>$$
@@ -59,6 +63,8 @@ x(t + \tau(B)) = x(t) + 2\pi, \qquad y(t + \tau(B)) = y(t).
 $$</p>
 <p>$x$ 本身不是周期函数（每周期平移 $2\pi$），但 $y = \dot{x}$ 是周期函数——这样的解称为第二类周期解。原书此处把 $p(x) = t(x) - \tau(B)x / (2\pi)$ 印作 $p(x) = t(x) - \tau(B) / (2\pi)$，漏了 $x$ 因子；没有 $x$ 时 $p(x + 2\pi) - p(x) = \tau(B) \ne 0$，$p$ 不可能是 $2\pi$ 周期函数，而补上 $x$ 后由 $t(x + 2\pi) = t(x) + \tau(B)$ 立得 $p(x + 2\pi) = p(x)$。转写稿已加按语。§16.2 之 IV 将把这个概念一般化为环面上的 $(q, p)$ 型周期解。</p>
 <p>最后是同宿轨的定义：在动力系统中，连接鞍点平衡点 $p$ 到自身的轨道，即 $x(t) \to p$（$t \to \pm\infty$），称为同宿轨 [1，§16.1]。与异宿轨的区别只在两端趋向的是同一个平衡点还是两个不同的平衡点。单摆的相图里没有同宿轨（它的鞍点在柱面上连成异宿环），同宿轨的例子要到 §16.4 才出现。</p>
+<p><img alt="图 16.3" src="fig-16.3.png" /></p>
+<p><strong>图 16.3。</strong> 同宿轨：一条从坐标原点处的点 $p$ 出发、绕行一周后又回到 $p$ 的闭合环路，箭头标明环绕方向。</p>
 <h2>二、周期解之一：凸位势情形</h2>
 <h3>2.1 问题与泛函</h3>
 <p>§16.2 关心非线性振动方程的周期解 [1，§16.2，式 (16.1)]：</p>
@@ -214,7 +220,7 @@ $$</p>
 <p>[2] Øksendal, B. Stochastic Differential Equations: An Introduction with Applications. 5th edition. Berlin: Springer, 1998.（§5.2、§8.1、§8.6、§11.2）</p>
 <p>[3] Nualart, D. The Malliavin Calculus and Related Topics. 2nd edition. Berlin: Springer, 2006.（§1.1、§1.2、§2.1、§2.3.1）</p>
 <section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
-<p class="meta"><span class="lz">2026-12-03 发布 · 类型：金融建模</span><span class="le">Published 2026-12-03 · Financial Modeling</span></p>
+<p class="meta"><span class="lz">2026-12-03 发布 · 2026-12-10 更新 · 类型：金融建模</span><span class="le">Published 2026-12-03 · Updated 2026-12-10 · Financial Modeling</span></p>
 <footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
 <p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
 <script>

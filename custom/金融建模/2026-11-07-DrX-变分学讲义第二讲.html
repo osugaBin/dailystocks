@@ -96,6 +96,8 @@ $$</p>
 </blockquote>
 <h2>四、变分导数：E-L 算子的局部性</h2>
 <p>§2.2 的推导在整个区间 $J$ 上进行，但点 $c \in \mathrm{int}(J)$ 处的 E-L 方程实际上只依赖 $L$ 在 $c$ 附近的行为：取支集含于小邻域 $(c - h, c + h)$ 内的试验函数 $\varphi$，它们同样是合法的 $C_{0}^{1}$ 函数，其任意性已经给出该邻域上的 E-L 方程。把这一局部性推向极限，就得到<strong>变分导数</strong>的定义。以 $N = 1$、$L \in C^{2}$、$u \in C^{2}$ 为例，取 $\varphi$ 支集在 $(c - h, c + h)$ 内，记 $\Delta \sigma = \int_{c-h}^{c+h} \varphi(t)\, dt$（曲线 $u + \varphi$ 与 $u$ 之间所夹的面积），则 [1，§2.2，变分导数]：</p>
+<p><img alt="图 2.1" src="fig-2.1.png" /></p>
+<p><strong>图 2.1。</strong> Euler-Lagrange 方程的局部性：$c$ 的小邻域 $(c - h, c + h)$ 内的扰动 $\varphi$ 与曲线 $u + \varphi$、$u$ 之间所夹的面积 $\Delta \sigma$。</p>
 <p>$$
 \lim \frac{I(u + \varphi) - I(u)}{\Delta \sigma} = E_{L}(u)(c),
 $$</p>
@@ -212,7 +214,7 @@ $$</p>
 <p>[2] Øksendal, B. Stochastic Differential Equations: An Introduction with Applications. 5th edition. Berlin: Springer, 1998.（§11.2，定理 11.2.1–11.2.2）</p>
 <p>[3] Nualart, D. The Malliavin Calculus and Related Topics. 2nd edition. Berlin: Springer, 2006.（§1.2–§1.3，定义 1.3.1）</p>
 <section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
-<p class="meta"><span class="lz">2026-11-07 发布 · 类型：金融建模</span><span class="le">Published 2026-11-07 · Financial Modeling</span></p>
+<p class="meta"><span class="lz">2026-11-07 发布 · 2026-12-10 更新 · 类型：金融建模</span><span class="le">Published 2026-11-07 · Updated 2026-12-10 · Financial Modeling</span></p>
 <footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
 <p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
 <script>

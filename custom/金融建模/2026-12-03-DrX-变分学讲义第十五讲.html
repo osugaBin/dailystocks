@@ -23,6 +23,8 @@ window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},options:{
 <h2>一、山路几何：从盆地到极小极大值</h2>
 <h3>1.1 盆地的故事与三个量</h3>
 <p>一个几何上非常直观的例子提供了研究鞍点型临界点的基本思想 [1，§15.1]：在一个四面环山的盆地，从山外地面上一点 $p_{1}$ 出发要想进入盆地中的一点 $p_{0}$，人们希望走的山路是这样一条连接 $p_{0}$ 与 $p_{1}$ 的道路，其最高点不高于任何邻近道路的最高点。这条山路上的最高点就可能是一个鞍点——既非极大也非极小的临界点（见原书图 15.1，等高线地形图，鞍点处等高线呈交叉状）。</p>
+<p><img alt="图 15.1" src="fig-15.1.png" /></p>
+<p><strong>图 15.1。</strong> 等高线地形图：盆地内一点 $p_{0}$ 与盆地外一点 $p_{1}$，实线道路与虚线道路 $l$ 均连接两点，鞍点处等高线呈交叉状。</p>
 <p>用数学语言描述如下：设空间 $X = \mathbb{R}^{n}$，$\Omega \subset X$ 是一个开集，有两点 $p_{0} \in \Omega$ 和 $p_{1} \notin \bar{\Omega}$。假设有一个函数 $f \in C^{1}(X, \mathbb{R}^{1})$ 满足 [1，§15.1，式 (15.1)]：</p>
 <p>$$
 \alpha = \inf_{x \in \partial\Omega} f(x) &gt; \max \lbrace f(p_{0}), f(p_{1}) \rbrace.
@@ -112,6 +114,8 @@ $$</p>
 <p><strong>例 15.1</strong> 在山路定理中，$Q = \lbrace tx_{0} + (1 - t)x_{1} \mid t \in \lbrack 0, 1 \rbrack \rbrace$，$S = \partial\Omega$，而 $\partial Q = \lbrace x_{0}, x_{1} \rbrace$，则 $\partial Q$ 与 $S$ 环绕 [1，§15.1，例 15.1]。验证是介值定理的一句话：任何连续 $\varphi: Q \to X$ 在端点固定时，$\varphi(Q)$ 仍是连接 $x_{0}$ 与 $x_{1}$ 的连续曲线，必穿出 $\Omega$，从而与 $\partial\Omega = S$ 相交。</p>
 <h3>4.2 例 15.2 与 Brouwer 拓扑度</h3>
 <p><strong>例 15.2</strong> 设 $X$ 是一个 Banach 空间，$X_{1}$ 是它的一个有限维线性子空间，$X_{2}$ 是它的补空间，即 $X = X_{1} \oplus X_{2}$。令 $S = X_{2}$，$Q = B_{R} \cap X_{1}$，其中 $B_{R}$ 是 $X$ 以 $\theta$ 为中心、$R &gt; 0$ 为半径的闭球，于是 $\partial Q = \lbrace x \in X_{1} \mid |x| = R \rbrace$（见原书图 15.2）[1，§15.1，例 15.2]。我们要证明 $S$ 与 $\partial Q$ 环绕。正如前面所说的，环绕是一个拓扑概念，我们不得不使用拓扑工具。一个比较简单的拓扑工具是 Brouwer 拓扑度。</p>
+<p><img alt="图 15.2" src="fig-15.2.png" /></p>
+<p><strong>图 15.2。</strong> 环绕之例 15.2 的示意图：椭圆表示球面 $\partial Q$，竖直线为 $X_{2} = S$，斜直线为 $X_{1}$，$Q$ 为椭圆内区域。</p>
 <p>在 $\mathbb{R}^{n}$ 上给定一个到自身的连续映射 $f$，给定一个有界开集 $\Omega \subset \mathbb{R}^{n}$，再给定一点 $p \notin f(\partial\Omega)$。Brouwer 拓扑度 $\mathrm{deg}(f, \Omega, p)$ 是依赖于这三个变元 $(f, \Omega, p)$ 的取整数值的函数。它具有如下重要性质 [1，§15.1]：1.（Kronecker 存在性）若 $p \notin f(\partial\Omega)$，且 $\mathrm{deg}(f, \Omega, p) \ne 0$，则 $f^{-1}(p) \cap \Omega \ne \varnothing$。2.（同伦不变性）若 $F \in C(\lbrack 0, 1 \rbrack \times \bar{\Omega}, \mathbb{R}^{n})$，$p \notin F(\lbrack 0, 1 \rbrack \times \partial\Omega)$，则 $\mathrm{deg}(F(t, \cdot), \Omega, p) = \mathrm{const}$。3.（区域可加性）设 $\Omega_{1}, \Omega_{2} \subset \Omega$ 都是有界开集，$\Omega_{1} \cap \Omega_{2} = \varnothing$，$p \notin f(\bar{\Omega} \backslash (\Omega_{1} \cup \Omega_{2}))$，则 $\mathrm{deg}(f, \Omega, p) = \mathrm{deg}(f, \Omega_{1}, p) + \mathrm{deg}(f, \Omega_{2}, p)$。4.（规范性）$\mathrm{deg}(id, \Omega, p) = 1$，当 $p \in \Omega$；$\mathrm{deg}(id, \Omega, p) = 0$，当 $p \notin \Omega$。（转写稿注：原文此处未注明 $f = id$，径直写 $\mathrm{deg}(f, \Omega, p)$ 的取值；规范性只对恒同映射成立，对一般的 $f$ 不成立。）5.（零点的代数和）如果再设 $f \in C^{1}(\Omega, \mathbb{R}^{n})$，以及 $p \notin f(\partial\Omega)$ 是 $f$ 的一个正则值，即 $\det(\partial_{x_{i}} f_{j}(x)) \ne 0$，对一切 $x \in f^{-1}(p)$，则</p>
 <p>$$
 \mathrm{deg}(f, \Omega, p) = \sum_{x_{k} \in f^{-1}(p) \cap \Omega} \mathrm{sgn}\, \det(\partial_{x_{i}} f_{j}(x_{k})).
@@ -123,6 +127,8 @@ $$</p>
 F(t, x_{1} + se) = \lbrack (1 - t)x_{1} + tP \circ \varphi(x_{1} + se) \rbrack + \lbrack (1 - t)s + t|(I - P) \circ \varphi(x_{1} + se)| - \rho \rbrack e.
 $$</p>
 <p>则 $F(1, x_{1} + se) = P \circ \varphi(x_{1} + se) + \lbrack |(I - P) \circ \varphi(x_{1} + se)| - \rho \rbrack e$，$F(0, x_{1} + se) = x_{1} + (s - \rho)e$；并且当 $x_{1} + se \in \partial Q$ 时，$F(t, x_{1} + se) = x_{1} + (s - \rho)e \ne \theta$。由同伦不变性，$\mathrm{deg}(F(1, \cdot), Q, \theta) = \mathrm{deg}(F(0, \cdot), Q, \theta)$；后者可以通过性质 5（零点的代数和）求出来：$F(0, \cdot)^{-1}(\theta, 0) = (\theta, \rho)$，行列式为 $1.00$，即得 $\mathrm{deg}(F(1, \cdot), Q, \theta) = 1.00$。再由 Kronecker 存在性，可知 $F(1, x_{1} + se) = (\theta, 0)$ 有解，即 $P \circ \varphi(x_{0}) = \theta$ 且 $|\varphi(x_{0})| = \rho$。我们证明了 $S$ 与 $\partial Q$ 环绕。这个例子是下一节例 15.5 的几何模板：$S$ 取在高频子空间 $X_{2}$ 的球面上，$Q$ 取在低频子空间 $X_{1}$ 加一个方向 $e$ 张成的半球体上，环绕结构把泛函在 $S$ 上的下界 $\beta$ 与在 $\partial Q$ 上的上界 $0.00$ 隔开。</p>
+<p><img alt="图 15.3" src="fig-15.3.png" /></p>
+<p><strong>图 15.3。</strong> 环绕之例 15.3 的示意图：$X_{1}$ 为竖直轴、$X_{2}$ 为水平轴，椭圆为 $S$，半圆区域为 $Q$，$\partial Q$ 为其边界。</p>
 <h2>五、环绕定理（定理 15.2）</h2>
 <p>用与证明山路定理同样的步骤可以证明以下定理 [1，§15.1，定理 15.2]：设 $X$ 是一个 Banach 空间，$Q \subset X$ 是一个有边界 $\partial Q$ 的紧流形，$\partial Q$ 与一个闭子集 $S \subset X$ 环绕，$f \in C^{1}(X, \mathbb{R}^{1})$。若存在 $\alpha &lt; \beta$ 使得</p>
 <p>$$
@@ -216,7 +222,7 @@ $$</p>
 <p>[2] Øksendal, B. Stochastic Differential Equations: An Introduction with Applications. 5th edition. Berlin: Springer, 1998.（§3.1、§8.6、第 10 章、§11.2）</p>
 <p>[3] Nualart, D. The Malliavin Calculus and Related Topics. 2nd edition. Berlin: Springer, 2006.（§1.2、§2.1、§2.3.1）</p>
 <section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
-<p class="meta"><span class="lz">2026-12-03 发布 · 类型：金融建模</span><span class="le">Published 2026-12-03 · Financial Modeling</span></p>
+<p class="meta"><span class="lz">2026-12-03 发布 · 2026-12-10 更新 · 类型：金融建模</span><span class="le">Published 2026-12-03 · Updated 2026-12-10 · Financial Modeling</span></p>
 <footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
 <p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
 <script>

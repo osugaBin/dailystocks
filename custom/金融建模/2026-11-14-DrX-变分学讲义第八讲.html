@@ -33,6 +33,8 @@ $$</p>
 <p>$$
 \left.\frac{\partial v_{\varepsilon}(x)}{\partial \varepsilon}\right|_{\varepsilon=0} = \varphi(x).
 $$</p>
+<p><img alt="图 8.1" src="fig-8.1.png" /></p>
+<p><strong>图 8.1。</strong> $\Omega$ 与 $\Omega_{\varepsilon}$ 的形变：$\eta_{\varepsilon}(x)$ 与无穷小生成元 $\bar{X}(x)$。</p>
 <p>注意这里同时动了两样东西：定义域 $\Omega$ 被 $\eta_{\varepsilon}$ 拖动，函数值也被 $v$ 拖动。泛函在这族"函数加区域"上的取值是</p>
 <p>$$
 \Phi(\varepsilon) = I(v_{\varepsilon}, \Omega_{\varepsilon}) = \int_{\Omega_{\varepsilon}} L(y, v_{\varepsilon}(y), \nabla v_{\varepsilon}(y))\, dy.
@@ -208,6 +210,8 @@ $$</p>
 <p>$$
 \left.\frac{d}{d\varepsilon} I(v_{\varepsilon}, \Omega_{\varepsilon})\right|_{\varepsilon=0} = \int_{\Omega} \mathrm{div}\left[\left(\frac{1}{2}|\nabla u|^{2} - G(u)\right) x - \nabla u (x \cdot \nabla u)\right] dx.
 $$</p>
+<p><img alt="图 8.2" src="fig-8.2.png" /></p>
+<p><strong>图 8.2。</strong> $\Omega$ 与 $\Omega_{\varepsilon} = (1 + \varepsilon)\Omega$ 的伸缩，中心为原点 $0$。</p>
 <p>一方面用方程 (8.9) 直接计算（用到 $-\Delta u = g(u)$ 与 $\nabla G(u) = g(u) \nabla u$ 的抵消），它等于 $\int_{\Omega} \big[\frac{n-2}{2} |\nabla u|^{2} - n G(u)\big] dx$；另一方面对 (8.11) 用 Green 公式、并注意 $u|_{\partial\Omega} = 0$（边界上 $\nabla u$ 只有法向分量），它等于 $-\frac{1}{2} \int_{\partial\Omega} |\partial u/\partial\nu|^{2} (x \cdot \nu)\, d\sigma$。两式相等即 (8.10)。</p>
 <p>恒等式的威力在临界指数情形：取 $\Omega \subset \mathbb{R}^{n}$（$n \geqslant 3$）为星形区域（从原点出发的任一射线与 $\partial\Omega$ 恰交于一点），$g(u) = u^{(n+2)/(n-2)}$，则方程 (8.12) $-\Delta u = u^{(n+2)/(n-2)}$、$u|_{\partial\Omega} = 0$ 没有非零解。证明：取 $G(u) = \frac{n-2}{2n} u^{2n/(n-2)}$，由 (8.10)，前两项恰好抵消（$\frac{n-2}{2} \int |\nabla u|^{2} = n \int G(u)$ 可由方程乘 $u$ 积分得到），剩下 $\int_{\partial\Omega} |\partial u/\partial\nu|^{2} (x \cdot \nu)\, d\sigma = 0$。星形区域上 $x \cdot \nu &gt; 0$，故 $\partial u/\partial\nu|_{\partial\Omega} = 0$；连同 $u|_{\partial\Omega} = 0$，由 Laplace 方程 Cauchy 问题（初值问题）的唯一性得 $u \equiv 0$。</p>
 <p>这里的指数 $\frac{n+2}{n-2}$ 是 Sobolev 临界指数：伸缩变换 $u_{\lambda}(x) = \lambda^{(n-2)/2} u(\lambda x)$ 恰好保持 Dirichlet 能量 $\int |\nabla u|^{2}$ 不变——伸缩对称性在临界指数处"恰好"成立，Pohozaev 恒等式正是这一临界伸缩的 Noether 恒等式。它告诉我们：临界指数方程在星形区域上没有非零解，不是因为方程太难，而是因为伸缩对称性与边界几何（$x \cdot \nu &gt; 0$）联手排除了非零解。这是变分法与非线性 PDE 交界处最著名的不存在性结果之一，也是第六讲（多重积分）里 Sobolev 嵌入临界情形的先声。</p>
@@ -237,7 +241,7 @@ $$</p>
 <p>[2] Øksendal, B. Stochastic Differential Equations: An Introduction with Applications. 5th edition. Berlin: Springer, 1998.（§8.6、§11.2、§12.1）</p>
 <p>[3] Nualart, D. The Malliavin Calculus and Related Topics. 2nd edition. Berlin: Springer, 2006.（§2.2.1，定理 2.2.1；§2.3.1，式 (2.56)、(2.57)）</p>
 <section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
-<p class="meta"><span class="lz">2026-11-14 发布 · 类型：金融建模</span><span class="le">Published 2026-11-14 · Financial Modeling</span></p>
+<p class="meta"><span class="lz">2026-11-14 发布 · 2026-12-10 更新 · 类型：金融建模</span><span class="le">Published 2026-11-14 · Updated 2026-12-10 · Financial Modeling</span></p>
 <footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
 <p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
 <script>

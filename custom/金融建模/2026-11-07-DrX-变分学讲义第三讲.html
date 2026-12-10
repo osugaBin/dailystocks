@@ -103,6 +103,8 @@ $$</p>
 <h2>五、共轭点</h2>
 <h3>5.1 定义与必要性</h3>
 <p><strong>定义 3.1（共轭点）</strong> 轨道 $(t, u_{0}(t))$ 上的两点 $(a, u_{0}(a))$ 与 $(b, u_{0}(b))$ 称为一对共轭点，若存在沿 $u_{0}$ 的非零 Jacobi 场 $\varphi \in C_{0}^{1}([a, b], \mathbb{R}^{N})$，即 $\varphi$ 在 $[a, b]$ 上满足 Jacobi 方程、$\varphi \not\equiv 0$ 而 $\varphi(a) = \varphi(b) = 0$ [1，§3.5，定义 3.1]。若 $(t_{0}, u_{0}(t_{0}))$ 在 $(t_{0}, t_{1}]$ 上没有共轭点，简称 $u_{0}$ 没有共轭点。书中的图 3.1 用球面解释几何来源：从北极出发的测地线（大圆）全体在南极重新汇聚，南极就是北极的共轭点——过了共轭点，大圆弧不再是两点间的最短线。</p>
+<p><img alt="图 3.1" src="fig-3.1.png" /></p>
+<p><strong>图 3.1。</strong> 共轭点：球面 $S^{n}$ 上两点 $p = (a, u_{0}(a))$ 与 $q = (b, u_{0}(b))$ 之间测地线的示意图。</p>
 <p><strong>定理 3.3</strong> 设 $u_{0}$ 是 E-L 方程的解，$A_{u_{0}}$ 正定。若 $\delta^{2} I(u_{0}, \varphi) \ge 0$ 对一切 $\varphi \in C_{0}^{1}(J, \mathbb{R}^{N})$ 成立，则不存在 $a \in (t_{0}, t_{1})$ 使 $(a, u_{0}(a))$ 与 $(t_{0}, u_{0}(t_{0}))$ 共轭 [1，§3.5，定理 3.3]。</p>
 <p>证明梗概：否则有非零 Jacobi 场 $\xi$ 在 $[t_{0}, a]$ 上满足 $\xi(t_{0}) = \xi(a) = 0$。把它在 $a$ 之后恒置为零，得 $\tilde{\xi} \in \mathrm{Lip}(J)$ 且端点为零，直接计算 $Q_{u_{0}}(\tilde{\xi}) = \int_{t_{0}}^{a} \Phi_{u_{0}}(t, \xi, \dot{\xi})\, dt = 0$。由定理 3.2，$\tilde{\xi}$ 应是 $C^{2}$ 的 Jacobi 场；但它在 $[a, t_{1}]$ 上恒零，按二阶 ODE 初值问题唯一性 $\tilde{\xi} \equiv 0$，与 $\xi$ 非零矛盾。所以：<strong>内部共轭点的存在直接否决极小性</strong>（在二阶变分半正定的前提下）。</p>
 <h3>5.2 例 3.3：曲面测地线与 Gauss 曲率</h3>
@@ -164,7 +166,7 @@ $$</p>
 <p>[2] Øksendal, B. Stochastic Differential Equations: An Introduction with Applications. 5th edition. Berlin: Springer, 1998.（§11.2，定理 11.2.2、例 11.2.4）</p>
 <p>[3] Nualart, D. The Malliavin Calculus and Related Topics. 2nd edition. Berlin: Springer, 2006.（§1.4.2）</p>
 <section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
-<p class="meta"><span class="lz">2026-11-07 发布 · 类型：金融建模</span><span class="le">Published 2026-11-07 · Financial Modeling</span></p>
+<p class="meta"><span class="lz">2026-11-07 发布 · 2026-12-10 更新 · 类型：金融建模</span><span class="le">Published 2026-11-07 · Updated 2026-12-10 · Financial Modeling</span></p>
 <footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
 <p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
 <script>
