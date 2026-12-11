@@ -62,7 +62,7 @@
 <p><strong>费用</strong>：佣金万三（最低 5 元）双边；印花税 0.1% 仅卖出。</p>
 <h2>二、启动分析（2026-10-14）</h2>
 <p>基于 2026-10-13 收盘数据的 boxreg 分析（已修复箱体破位自适应下移漏洞）：</p>
-<p><img alt="新金路箱体回归分析" src="xinjinlu_boxreg_20261014.png" /></p>
+<p><img alt="新金路箱体回归分析" src="xinjinlu_boxreg_latest.png" /></p>
 <table>
 <thead>
 <tr>
@@ -97,7 +97,7 @@
 <p><strong>首日信号</strong>：HOLD（破位观望）。等待价格重回箱体或形成新箱体后再行动。</p>
 <h2>最新 boxreg 图（每日更新）</h2>
 <p>截至 <strong>2026-12-10 收盘</strong>重算：当前价 8.70，MA20 8.11，MA60 11.93，回归中轨 7.95，箱体 6.86–9.43，+2σ 12.91 / -2σ 3.00。此图每日 17:00 用当日收盘数据重新计算（K线、MA20/MA60、回归通道、箱体全部更新），下方每日记录中另存当日图。</p>
-<p><img alt="新金路 boxreg 最新图（2026-12-10）" src="xinjinlu_boxreg_20261210.png" /></p>
+<p><img alt="新金路 boxreg 最新图（2026-12-10）" src="xinjinlu_boxreg_latest.png" /></p>
 <h2>三、每日记录</h2><details class="older-records"><summary>更早的记录（共 39 条 · 2026-10-14 至 2026-12-07，点击展开）</summary>
 
 <h3>2026-10-14（收盘）</h3>
@@ -205,7 +205,7 @@
 <li>资金：<strong>292,391.12 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-7,608.88 元（-2.54%）</strong></li>
 <li>当日 boxreg 图（截至 10-30 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-10-30）" src="xinjinlu_boxreg_20261030.png" /></p>
+<p><img alt="新金路 boxreg（2026-10-30）" src="xinjinlu_boxreg_latest.png" /></p>
 <ul>
 <li><strong>更正说明（10-31 / 11-01 两次更正）</strong>：本条目原记录把止损拖到下周一开盘，系脚本 bug——10-30 当天 T1 确认单被跳空取消时，该分支没有补挂止盈/止损单，当日止损检查被整段跳过。10-31 第一次更正先按当日收盘价 9.30 补记；11-01 经读者指出，模拟成交的既定口径是按预设价格盘中执行（限价买入按箱体下沿价、阶梯止盈按阶梯价成交，止损同理），止损单在盘中被最低价 9.22 触及后应按止损价 9.72 成交，而不是按收盘价结算——第二次更正按 9.72 成交，两口径相差 3,523.41 元（原权益 288,969.26 元为未扣卖出费用的持仓市值口径，收盘价口径为 288,867.71 元，最终全现金 <strong>292,391.12 元</strong>）。脚本已修复：T1 撤单后补挂三阶止盈单；止损改为盘中触发、按止损价成交（跳空低开跌破按开盘价），并加通用兜底检查。此前发出的「周一开盘止损（A）/ 保持脚本（B）」两个选项随之作废。</li>
 </ul>
@@ -218,7 +218,7 @@
 <li>资金：<strong>292,391.12 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-7,608.88 元（-2.54%）</strong></li>
 <li>当日 boxreg 图（截至 11-02 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-02）" src="xinjinlu_boxreg_20261102.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-02）" src="xinjinlu_boxreg_latest.png" /></p>
 <h3>2026-11-03（收盘）</h3>
 <ul>
 <li>今日行情：开 9.30 / 高 9.52 / 低 8.90 / <strong>收 8.99</strong>（-3.02%，昨日收 9.27）</li>
@@ -228,7 +228,7 @@
 <li>资金：权益 <strong>291,064.35 元</strong>（现金 239,821.35 元 + 持仓 5700 股 × 8.99），持仓 5700 股；累计收益 <strong>-8,935.65 元（-2.98%）</strong></li>
 <li>当日 boxreg 图（截至 11-03 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-03）" src="xinjinlu_boxreg_20261103.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-03）" src="xinjinlu_boxreg_latest.png" /></p>
 <h3>2026-11-04（收盘）</h3>
 <ul>
 <li>今日行情：开 9.00 / 高 9.66 / 低 8.40 / <strong>收 9.65</strong>（+7.34%，昨日收 8.99）</li>
@@ -239,7 +239,7 @@
 <li>资金：权益 <strong>294,826.35 元</strong>（现金 239,821.35 元 + 持仓 5700 股 × 9.65），持仓 5700 股；累计收益 <strong>-5,173.65 元（-1.72%）</strong></li>
 <li>当日 boxreg 图（截至 11-04 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-04）" src="xinjinlu_boxreg_20261104.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-04）" src="xinjinlu_boxreg_latest.png" /></p>
 <h3>2026-11-05（收盘）</h3>
 <ul>
 <li>今日行情：开 9.42 / 高 10.62 / 低 9.42 / <strong>收 10.25</strong>（+6.22%，昨日收 9.65）</li>
@@ -249,7 +249,7 @@
 <li>资金：权益 <strong>298,246.35 元</strong>（现金 239,821.35 元 + 持仓 5700 股 × 10.25），持仓 5700 股；累计收益 <strong>-1,753.65 元（-0.58%）</strong></li>
 <li>当日 boxreg 图（截至 11-05 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-05）" src="xinjinlu_boxreg_20261105.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-05）" src="xinjinlu_boxreg_latest.png" /></p>
 <h3>2026-11-06（收盘）</h3>
 <ul>
 <li>今日行情：开 9.90 / 高 9.97 / 低 9.48 / <strong>收 9.58</strong>（-6.54%，昨日收 10.25）</li>
@@ -259,7 +259,7 @@
 <li>资金：权益 <strong>294,427.35 元</strong>（现金 239,821.35 元 + 持仓 5700 股 × 9.58），持仓 5700 股；累计收益 <strong>-5,572.65 元（-1.86%）</strong></li>
 <li>当日 boxreg 图（截至 11-06 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-06）" src="xinjinlu_boxreg_20261106.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-06）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-09（收盘）</h3>
 <ul>
@@ -270,7 +270,7 @@
 <li>资金：权益 <strong>293,401.35 元</strong>（现金 239,821.35 元 + 持仓 5700 股 × 9.40），持仓 5700 股；累计收益 <strong>-6,598.65 元（-2.20%）</strong></li>
 <li>当日 boxreg 图（截至 11-09 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-09）" src="xinjinlu_boxreg_20261109.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-09）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-10（收盘）</h3>
 <ul>
@@ -281,7 +281,7 @@
 <li>资金：权益 <strong>295,282.35 元</strong>（现金 239,821.35 元 + 持仓 5700 股 × 9.73），持仓 5700 股；累计收益 <strong>-4,717.65 元（-1.57%）</strong></li>
 <li>当日 boxreg 图（截至 11-10 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-10）" src="xinjinlu_boxreg_20261110.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-10）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-11（收盘）</h3>
 <ul>
@@ -292,7 +292,7 @@
 <li>资金：权益 <strong>296,650.35 元</strong>（现金 239,821.35 元 + 持仓 5700 股 × 9.97），持仓 5700 股；累计收益 <strong>-3,349.65 元（-1.12%）</strong></li>
 <li>当日 boxreg 图（截至 11-11 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-11）" src="xinjinlu_boxreg_20261111.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-11）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-12（收盘）</h3>
 <ul>
@@ -303,7 +303,7 @@
 <li>资金：权益 <strong>295,282.35 元</strong>（现金 239,821.35 元 + 持仓 5700 股 × 9.73），持仓 5700 股；累计收益 <strong>-4,717.65 元（-1.57%）</strong></li>
 <li>当日 boxreg 图（截至 11-12 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-12）" src="xinjinlu_boxreg_20261112.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-12）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-13（收盘）</h3>
 <ul>
@@ -314,7 +314,7 @@
 <li>资金：权益 <strong>290,437.35 元</strong>（现金 239,821.35 元 + 持仓 5700 股 × 8.88），持仓 5700 股；累计收益 <strong>-9,562.65 元（-3.19%）</strong></li>
 <li>当日 boxreg 图（截至 11-13 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-13）" src="xinjinlu_boxreg_20261113.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-13）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-16（收盘）</h3>
 <ul>
@@ -325,7 +325,7 @@
 <li>资金：权益 <strong>287,525.26 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-12,474.74 元（-4.16%）</strong></li>
 <li>当日 boxreg 图（截至 11-16 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-16）" src="xinjinlu_boxreg_20261116.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-16）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-17（收盘）</h3>
 <ul>
@@ -336,7 +336,7 @@
 <li>资金：权益 <strong>287,525.26 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-12,474.74 元（-4.16%）</strong></li>
 <li>当日 boxreg 图（截至 11-17 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-17）" src="xinjinlu_boxreg_20261117.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-17）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-18（收盘）</h3>
 <ul>
@@ -347,7 +347,7 @@
 <li>资金：权益 <strong>287,525.26 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-12,474.74 元（-4.16%）</strong></li>
 <li>当日 boxreg 图（截至 11-18 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-18）" src="xinjinlu_boxreg_20261118.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-18）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-19（收盘）</h3>
 <ul>
@@ -358,7 +358,7 @@
 <li>资金：权益 <strong>288,246.88 元</strong>，持仓 6,700 股（均价 7.65 元），浮动盈亏 +721.62 元；现金 236,254.88 元；累计收益 <strong>-11,753.12 元（-3.92%）</strong></li>
 <li>当日 boxreg 图（截至 11-19 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-19）" src="xinjinlu_boxreg_20261119.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-19）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-20（收盘）</h3>
 <ul>
@@ -369,7 +369,7 @@
 <li>资金：权益 <strong>284,427.88 元</strong>，持仓 6,700 股（均价 7.65 元），浮动盈亏 -3,097.38 元；现金 236,254.88 元；累计收益 <strong>-15,572.12 元（-5.19%）</strong></li>
 <li>当日 boxreg 图（截至 11-20 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-20）" src="xinjinlu_boxreg_20261120.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-20）" src="xinjinlu_boxreg_latest.png" /></p>
 <h3>2026-11-23（收盘）</h3>
 <ul>
 <li>今日行情：开 7.06 / 高 7.60 / 低 6.88 / <strong>收 7.49</strong>（+4.17%，昨日收 7.19）</li>
@@ -379,7 +379,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 11-23 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-23）" src="xinjinlu_boxreg_20261123.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-23）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-24（收盘）</h3>
 <ul>
@@ -390,7 +390,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 11-24 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-24）" src="xinjinlu_boxreg_20261124.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-24）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-25（收盘）</h3>
 <ul>
@@ -401,7 +401,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 11-25 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-25）" src="xinjinlu_boxreg_20261125.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-25）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-26（收盘）</h3>
 <ul>
@@ -412,7 +412,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 11-26 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-26）" src="xinjinlu_boxreg_20261126.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-26）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-27（收盘）</h3>
 <ul>
@@ -423,7 +423,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 11-27 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-27）" src="xinjinlu_boxreg_20261127.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-27）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-11-30（收盘）</h3>
 <ul>
@@ -434,7 +434,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 11-30 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-11-30）" src="xinjinlu_boxreg_20261130.png" /></p>
+<p><img alt="新金路 boxreg（2026-11-30）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-12-01（收盘）</h3>
 <ul>
@@ -445,7 +445,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 12-01 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-12-01）" src="xinjinlu_boxreg_20261201.png" /></p>
+<p><img alt="新金路 boxreg（2026-12-01）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-12-02（收盘）</h3>
 <ul>
@@ -456,7 +456,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 12-02 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-12-02）" src="xinjinlu_boxreg_20261202.png" /></p>
+<p><img alt="新金路 boxreg（2026-12-02）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-12-03（收盘）</h3>
 <ul>
@@ -467,7 +467,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 12-03 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-12-03）" src="xinjinlu_boxreg_20261203.png" /></p>
+<p><img alt="新金路 boxreg（2026-12-03）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-12-04（收盘）</h3>
 <ul>
@@ -478,7 +478,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 12-04 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-12-04）" src="xinjinlu_boxreg_20261204.png" /></p>
+<p><img alt="新金路 boxreg（2026-12-04）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-12-07（收盘）</h3>
 <ul>
@@ -489,7 +489,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 12-07 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-12-07）" src="xinjinlu_boxreg_20261207.png" /></p>
+<p><img alt="新金路 boxreg（2026-12-07）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 </details>
 <h3>2026-12-08（收盘）</h3>
@@ -501,7 +501,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 12-08 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-12-08）" src="xinjinlu_boxreg_20261208.png" /></p>
+<p><img alt="新金路 boxreg（2026-12-08）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-12-09（收盘）</h3>
 <ul>
@@ -512,7 +512,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 12-09 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-12-09）" src="xinjinlu_boxreg_20261209.png" /></p>
+<p><img alt="新金路 boxreg（2026-12-09）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <h3>2026-12-10（收盘）</h3>
 <ul>
@@ -523,7 +523,7 @@
 <li>资金：<strong>282,424.78 元（全现金）</strong>，持仓 0 股；累计收益 <strong>-17,575.22 元（-5.86%）</strong></li>
 <li>当日 boxreg 图（截至 12-10 收盘重算）：</li>
 </ul>
-<p><img alt="新金路 boxreg（2026-12-10）" src="xinjinlu_boxreg_20261210.png" /></p>
+<p><img alt="新金路 boxreg（2026-12-10）" src="xinjinlu_boxreg_latest.png" /></p>
 <hr />
 <p><em>本模拟为量化研究记录，不构成投资建议。</em></p>
 <section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>

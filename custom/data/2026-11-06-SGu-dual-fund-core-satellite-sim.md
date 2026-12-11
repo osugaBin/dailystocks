@@ -41,11 +41,11 @@
 
 ## 最新图表（2026-12-09）
 
-![001917 均值回归通道与 Z-Score](gu_funds_001917_20261209.png)
+![001917 均值回归通道与 Z-Score](gu_funds_001917_latest.png)
 
-![022364 动量均线与回撤风控](gu_funds_022364_20261209.png)
+![022364 动量均线与回撤风控](gu_funds_022364_latest.png)
 
-![组合权益曲线](gu_funds_equity_20261209.png)
+![组合权益曲线](gu_funds_equity_latest.png)
 
 ## 三、每日记录
 
