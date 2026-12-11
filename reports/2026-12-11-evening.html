@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股收盘技术分析报告 · DrX Daily</title>
+<link rel="stylesheet" href="../assets/style.css?v=20261201a">
+
+
+<script>(function(){try{var t=localStorage.getItem('drx_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script><script>(function(){try{var l=localStorage.getItem('drx_lang');if(l==='en'){document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';}}catch(e){}})();</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top-row"><p class="back"><a href="../index.html#daily">← <span class="lz">全部报告</span><span class="le">All Reports</span></a></p><span class="top-btns"><a class="msg-btn drx-account-link" href="../account.html"><span class="lz">账号</span><span class="le">Account</span></a><button type="button" class="theme-toggle lang-toggle">EN</button></span></div>
+<p class="actions"><button type="button" onclick="window.print()"><span class="lz">下载 PDF / 打印</span><span class="le">Download PDF / Print</span></button> <button type="button" class="theme-toggle">深色模式</button><span class="prevnext"><a href="../reports/2026-12-11-morning.html" title="美股A股对标映射分析"><span class="lz">前一篇 ↓</span><span class="le">Prev ↓</span></a></span></p>
+<h1><span class="lz">A股收盘技术分析报告</span><span class="le">A-Share Close Technical Analysis Report</span></h1>
+<blockquote>
+<p>本报告于 2026-12-11（周五）晚间生成，数据截至 2026年12月11日收盘。股票池三脚本已串行刷新当日数据，最新日期 20261211，13 只全部拉取成功（泽璟制药一度触发 IP 数量超限，经退避重试后成功）；六大指数取新浪财经实时行情，f2（昨收）与 12月10日已验证报告收盘逐点核对一致。股票池自今日起以中科曙光（603019.SH）替换中际旭创，与昨日对比时已注明口径变化。</p>
+</blockquote>
+<h2>一、当日大盘概况</h2>
+<table>
+<thead>
+<tr>
+<th>指数</th>
+<th>收盘</th>
+<th>涨跌幅</th>
+<th>今开</th>
+<th>最高</th>
+<th>最低</th>
+<th>成交额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上证指数</td>
+<td>3629.10</td>
+<td>-0.65%</td>
+<td>3616.70</td>
+<td>3634.02</td>
+<td>3604.43</td>
+<td>8518.78亿</td>
+</tr>
+<tr>
+<td>深证成指</td>
+<td>10684.36</td>
+<td>-1.03%</td>
+<td>10571.95</td>
+<td>10741.99</td>
+<td>10530.46</td>
+<td>8623.35亿</td>
+</tr>
+<tr>
+<td>创业板指</td>
+<td>2316.96</td>
+<td>-0.96%</td>
+<td>2274.20</td>
+<td>2341.09</td>
+<td>2262.48</td>
+<td>3880.32亿</td>
+</tr>
+<tr>
+<td>科创50</td>
+<td>1347.97</td>
+<td>-2.82%</td>
+<td>1346.73</td>
+<td>1353.99</td>
+<td>1327.82</td>
+<td>1348.81亿</td>
+</tr>
+<tr>
+<td>沪深300</td>
+<td>3989.75</td>
+<td>-0.68%</td>
+<td>3976.23</td>
+<td>3995.91</td>
+<td>3952.37</td>
+<td>4699.12亿</td>
+</tr>
+<tr>
+<td>中证500</td>
+<td>6486.88</td>
+<td>-1.14%</td>
+<td>6428.73</td>
+<td>6515.10</td>
+<td>6405.75</td>
+<td>3366.51亿</td>
+</tr>
+</tbody>
+</table>
+<p><strong>定性</strong>：低开震荡、六大指数全线收跌，跌幅按科技含量梯度放大。科创50 跌 2.82% 报 1347.97 点领跌，跌破昨日低点 1378.23 点，昨日放量普涨被验证为高位派发而非企稳确认；中证500 跌 1.14%，深证成指跌 1.03%，创业板指跌 0.96% 报 2316.96 点（尾盘一度翻红），沪深300 跌 0.68% 报 3989.75 点、失守 4000.00 点，上证跌 0.65% 报 3629.10 点、失守 3650.00 点但守住 3600.00 点上方。沪深两市合计成交 17142.13 亿元（沪市 8518.78 亿加深市 8623.35 亿），较 12 月 10 日 16672.76 亿元放量 469.37 亿元、约 2.82%，放量下跌。个股层面涨多跌少（上涨约 2877 只、下跌约 2449 只，同花顺口径），小家电、厨卫电器、旅游酒店等大消费与防御方向领涨，半导体、贵金属、IT 服务领跌，是权重拖累指数、资金切向防御的背离日。主线半导体与算力硬件单日重挫，昨日冲高回落今日确认派发，企稳确认不成立。</p>
+<h2>二、股票池涨跌统计</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上涨</td>
+<td>3 只</td>
+</tr>
+<tr>
+<td>平盘</td>
+<td>0 只</td>
+</tr>
+<tr>
+<td>下跌</td>
+<td>10 只</td>
+</tr>
+</tbody>
+</table>
+<p><strong>涨幅榜</strong>：汇川技术 1.47%、长江电力 1.12%、药明康德 0.64%。</p>
+<p><strong>跌幅榜</strong>：中芯国际 -6.03%、中科曙光 -3.88%、兆易创新 -3.80%、佰维存储 -3.29%、澜起科技 -2.52%。</p>
+<p><strong>涨停</strong>：无。池内半导体与算力链全线下跌，中芯国际跌 6.03% 为全池最大跌幅，新入池的中科曙光跌 3.88% 收 82.20 元；仅工业自动化、公用事业与医药三只防御或低位品种收涨，与大盘资金切向防御一致。</p>
+<p><strong>量能</strong>：全池 8 只量比达到或超过 1.00，5 只低于 1.00：佰维存储 1.53、药明康德 1.22、长江电力 1.21、泽璟制药 1.13、百济神州 1.10、中芯国际 1.09、汇川技术 1.09、中科曙光 1.02；澜起科技 0.93、兆易创新 0.79、紫金矿业 0.78、阳光电源 0.76、亨通光电 0.62。中芯国际成交额 77.61 亿元居全池首位；兆易创新 60.81 亿元、药明康德 57.55 亿元、佰维存储 49.02 亿元、紫金矿业 48.84 亿元、长江电力 47.71 亿元、澜起科技 45.22 亿元、亨通光电 28.67 亿元、中科曙光 28.17 亿元、阳光电源 25.96 亿元、汇川技术 16.56 亿元、百济神州 9.92 亿元、泽璟制药 4.35 亿元。全池合计成交约 500.38 亿元；剔除换池影响（昨日中际旭创 161.73 亿元、今日中科曙光 28.17 亿元），续存 12 只合计约 472.21 亿元，较昨日 477.92 亿元缩量约 1.19%。佰维存储量比 1.53 居首且跌 3.29%，是放量下跌；中芯国际量比 1.09 跌 6.03%，抛压未衰减。</p>
+<h2>三、技术指标分析</h2>
+<h3>3.1 MACD</h3>
+<table>
+<thead>
+<tr>
+<th>股票</th>
+<th>DIF</th>
+<th>DEA</th>
+<th>MACD柱</th>
+<th>金叉/死叉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中芯国际</td>
+<td>3.795</td>
+<td>4.793</td>
+<td>-1.996</td>
+<td>无</td>
+</tr>
+<tr>
+<td>中科曙光</td>
+<td>1.730</td>
+<td>0.970</td>
+<td>1.520</td>
+<td>无</td>
+</tr>
+<tr>
+<td>阳光电源</td>
+<td>-2.526</td>
+<td>-1.938</td>
+<td>-1.175</td>
+<td>无</td>
+</tr>
+<tr>
+<td>亨通光电</td>
+<td>-1.420</td>
+<td>-1.896</td>
+<td>0.951</td>
+<td>无</td>
+</tr>
+<tr>
+<td>兆易创新</td>
+<td>-9.790</td>
+<td>-12.727</td>
+<td>5.873</td>
+<td>无</td>
+</tr>
+<tr>
+<td>佰维存储</td>
+<td>0.040</td>
+<td>-3.004</td>
+<td>6.088</td>
+<td>无</td>
+</tr>
+<tr>
+<td>澜起科技</td>
+<td>-3.328</td>
+<td>-5.093</td>
+<td>3.530</td>
+<td>无</td>
+</tr>
+<tr>
+<td>长江电力</td>
+<td>0.151</td>
+<td>0.312</td>
+<td>-0.321</td>
+<td>无</td>
+</tr>
+<tr>
+<td>百济神州</td>
+<td>7.901</td>
+<td>7.630</td>
+<td>0.540</td>
+<td>无</td>
+</tr>
+<tr>
+<td>药明康德</td>
+<td>0.651</td>
+<td>0.646</td>
+<td>0.010</td>
+<td>无</td>
+</tr>
+<tr>
+<td>泽璟制药</td>
+<td>-2.652</td>
+<td>-3.515</td>
+<td>1.724</td>
+<td>无</td>
+</tr>
+<tr>
+<td>紫金矿业</td>
+<td>-0.669</td>
+<td>-0.928</td>
+<td>0.518</td>
+<td>无</td>
+</tr>
+<tr>
+<td>汇川技术</td>
+<td>0.157</td>
+<td>0.097</td>
+<td>0.119</td>
+<td>无</td>
+</tr>
+</tbody>
+</table>
+<p>MACD 柱红 10 只、绿 3 只，与昨日同数，绿柱仍为中芯国际、阳光电源、长江电力。无新增金叉、无新增死叉。红柱走强仅汇川技术 1 只（0.061 走强至 0.119），中科曙光新入池红柱 1.520；其余 8 只红柱全部收窄：百济神州由 2.282 收至 0.540、兆易创新由 7.313 收至 5.873、澜起科技由 4.178 收至 3.530、佰维存储由 6.605 收至 6.088、药明康德由 0.471 收至 0.010（逼近零轴）、亨通光电由 1.118 收至 0.951、泽璟制药由 1.815 收至 1.724、紫金矿业由 0.534 收至 0.518。绿柱中中芯国际由 -0.510 扩大至 -1.996，死叉后加速下行；阳光电源由 -1.172 微扩至 -1.175，长江电力由 -0.348 收窄至 -0.321。DIF 为负值的 6 只（阳光电源、亨通光电、兆易创新、澜起科技、泽璟制药、紫金矿业），佰维存储 DIF 转正至 0.040。红柱数量未减但普遍收窄，动量全面转弱。</p>
+<h3>3.2 KDJ</h3>
+<table>
+<thead>
+<tr>
+<th>股票</th>
+<th>K</th>
+<th>D</th>
+<th>J</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中芯国际</td>
+<td>30.58</td>
+<td>47.63</td>
+<td>-3.53</td>
+</tr>
+<tr>
+<td>中科曙光</td>
+<td>69.90</td>
+<td>76.39</td>
+<td>56.92</td>
+</tr>
+<tr>
+<td>阳光电源</td>
+<td>12.44</td>
+<td>18.28</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>亨通光电</td>
+<td>36.22</td>
+<td>47.43</td>
+<td>13.79</td>
+</tr>
+<tr>
+<td>兆易创新</td>
+<td>32.78</td>
+<td>45.41</td>
+<td>7.52</td>
+</tr>
+<tr>
+<td>佰维存储</td>
+<td>67.42</td>
+<td>68.08</td>
+<td>66.08</td>
+</tr>
+<tr>
+<td>澜起科技</td>
+<td>46.72</td>
+<td>56.17</td>
+<td>27.81</td>
+</tr>
+<tr>
+<td>长江电力</td>
+<td>31.24</td>
+<td>28.98</td>
+<td>35.76</td>
+</tr>
+<tr>
+<td>百济神州</td>
+<td>52.57</td>
+<td>67.31</td>
+<td>23.08</td>
+</tr>
+<tr>
+<td>药明康德</td>
+<td>43.33</td>
+<td>57.50</td>
+<td>14.99</td>
+</tr>
+<tr>
+<td>泽璟制药</td>
+<td>34.90</td>
+<td>41.28</td>
+<td>22.14</td>
+</tr>
+<tr>
+<td>紫金矿业</td>
+<td>71.35</td>
+<td>72.77</td>
+<td>68.50</td>
+</tr>
+<tr>
+<td>汇川技术</td>
+<td>51.85</td>
+<td>51.59</td>
+<td>52.38</td>
+</tr>
+</tbody>
+</table>
+<p>超买区（J 高于 90）仍为 0 只，紫金矿业 J 由 89.17 回落至 68.50，仍为全池最高。超卖区（J 低于 10）由 2 只增至 3 只：中芯国际 J 由 22.82 回落至 -3.53、新入超卖区，阳光电源 J 由 -0.01 回升至 0.77，兆易创新 J 由 26.55 回落至 7.52、新入超卖区。J 回升 3 只：汇川技术回升 25.56 为全池最大回升（26.82 回升至 52.38），长江电力回升 24.21（11.55 回升至 35.76），阳光电源回升 0.78；J 回落 9 只：百济神州回落 32.86 为全池最大回落（55.94 回落至 23.08），中芯国际回落 26.35、紫金矿业回落 20.67、兆易创新回落 19.03、澜起科技回落 17.10、亨通光电回落 13.45、佰维存储回落 10.63、药明康德回落 7.77、泽璟制药回落 7.73。中科曙光新入池 J=56.92。防御两只 J 大幅回升、科技链 J 普遍下行，分化明确。</p>
+<h3>3.3 RSI(14)</h3>
+<table>
+<thead>
+<tr>
+<th>股票</th>
+<th>RSI(14)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中芯国际</td>
+<td>47.08</td>
+</tr>
+<tr>
+<td>中科曙光</td>
+<td>54.66</td>
+</tr>
+<tr>
+<td>阳光电源</td>
+<td>37.26</td>
+</tr>
+<tr>
+<td>亨通光电</td>
+<td>44.39</td>
+</tr>
+<tr>
+<td>兆易创新</td>
+<td>42.09</td>
+</tr>
+<tr>
+<td>佰维存储</td>
+<td>53.10</td>
+</tr>
+<tr>
+<td>澜起科技</td>
+<td>46.46</td>
+</tr>
+<tr>
+<td>长江电力</td>
+<td>50.40</td>
+</tr>
+<tr>
+<td>百济神州</td>
+<td>55.43</td>
+</tr>
+<tr>
+<td>药明康德</td>
+<td>48.45</td>
+</tr>
+<tr>
+<td>泽璟制药</td>
+<td>42.81</td>
+</tr>
+<tr>
+<td>紫金矿业</td>
+<td>44.42</td>
+</tr>
+<tr>
+<td>汇川技术</td>
+<td>53.08</td>
+</tr>
+</tbody>
+</table>
+<p>超买（高于 70）0 只，超卖（低于 30）0 只，与昨日相同。最高为百济神州 55.43、中科曙光 54.66；最低为阳光电源 37.26、兆易创新 42.09。RSI 回升 3 只：长江电力回升 5.19 为最大回升（45.21 回升至 50.40），汇川技术回升 3.19、药明康德回升 1.32；RSI 回落 9 只：中芯国际回落 8.40 为最大回落（55.48 回落至 47.08），百济神州回落 6.31、佰维存储回落 3.43、兆易创新回落 3.11、紫金矿业回落 2.80、澜起科技回落 2.29、泽璟制药回落 2.26、阳光电源回落 1.87、亨通光电回落 1.54。</p>
+<h3>3.4 均线排列</h3>
+<ul>
+<li><strong>多头排列</strong>：2 只（百济神州、中科曙光新入池即多头），较昨日 1 只增加 1 只</li>
+<li><strong>交叉/震荡</strong>：10 只</li>
+<li><strong>空头排列</strong>：1 只（阳光电源），与昨日相同</li>
+<li><strong>价格在 MA20 上方</strong>：7 只：中科曙光、佰维存储、澜起科技、百济神州、泽璟制药、紫金矿业、汇川技术；中芯国际、亨通光电、兆易创新今日跌破 MA20，阳光电源、长江电力、药明康德仍在 MA20 下方，MA20 下方共 6 只</li>
+<li><strong>价格在 MA60 上方</strong>：5 只：中芯国际、中科曙光、长江电力、百济神州、汇川技术；其余 8 只仍在 MA60 下方</li>
+</ul>
+<h2>四、距高点回撤筛选结果（价格位置小于 60% 为低吸池）</h2>
+<p>满足小于 60% 分位（9 只）：</p>
+<table>
+<thead>
+<tr>
+<th>股票</th>
+<th>回撤</th>
+<th>价格位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>亨通光电</td>
+<td>49.44%</td>
+<td>11.11%</td>
+</tr>
+<tr>
+<td>兆易创新</td>
+<td>47.16%</td>
+<td>11.14%</td>
+</tr>
+<tr>
+<td>阳光电源</td>
+<td>27.44%</td>
+<td>14.51%</td>
+</tr>
+<tr>
+<td>泽璟制药</td>
+<td>35.03%</td>
+<td>14.94%</td>
+</tr>
+<tr>
+<td>紫金矿业</td>
+<td>28.29%</td>
+<td>18.38%</td>
+</tr>
+<tr>
+<td>澜起科技</td>
+<td>38.38%</td>
+<td>18.78%</td>
+</tr>
+<tr>
+<td>佰维存储</td>
+<td>36.65%</td>
+<td>28.54%</td>
+</tr>
+<tr>
+<td>药明康德</td>
+<td>13.48%</td>
+<td>41.27%</td>
+</tr>
+<tr>
+<td>中芯国际</td>
+<td>14.74%</td>
+<td>54.32%</td>
+</tr>
+</tbody>
+</table>
+<p>不满足（4 只）：汇川技术（回撤 6.39%，价格位置 63.71%）、长江电力（回撤 4.99%，价格位置 65.15%）、中科曙光（回撤 6.59%，价格位置 73.50%）、百济神州（回撤 6.11%，价格位置 74.03%）。</p>
+<p><strong>说明</strong>：低吸池由昨日 11 只变为 9 只：中际旭创换出池外，中芯国际位置由 71.27% 回落至 54.32% 新入低吸池，长江电力（57.79% 抬升至 65.15%）与汇川技术（51.42% 抬升至 63.71%）位置抬升退出，中科曙光新入池位置 73.50% 不满足。位置回落最明显的是中芯国际（回落 16.95 个百分点），其余科技链位置同步下移；防御两只位置逆势抬升。池内 8 只仍在 MA60 下方，主线派发未止，低吸只看不追、不抄底。</p>
+<h2>五、卖出时机建议</h2>
+<h3>需关注的卖出/减仓信号</h3>
+<ul>
+<li><strong>MACD 死叉（中芯国际延续）</strong>：昨日死叉后今日绿柱扩大至 -1.996、跌 6.03% 并跌破 MA20，减仓信号强化，反抽减仓、不追跌杀跌。</li>
+<li><strong>KDJ 超卖信号（3 只）</strong>：中芯国际 J=-3.53、阳光电源 J=0.77、兆易创新 J=7.52，短线超跌、不追跌杀跌，但超卖不等于企稳。</li>
+<li><strong>跌破 MA20（6 只）</strong>：中芯国际、亨通光电、兆易创新今日新跌破，阳光电源、长江电力、药明康德延续，中线转弱、减仓。</li>
+<li><strong>跌破 MA60（8 只）</strong>：阳光电源、亨通光电、兆易创新、佰维存储、澜起科技、药明康德、泽璟制药、紫金矿业，趋势仍未修复，离场观望的品种不追回。</li>
+<li><strong>均线空头排列（1 只）</strong>：阳光电源，弱势、反弹减仓。</li>
+<li><strong>多头排列（2 只）</strong>：百济神州、中科曙光；中科曙光今日跌 3.88%、现价 82.20 元仍在 MA20 79.01 元上方，多头结构未破但短线转弱。</li>
+<li><strong>逼近硬止损（0 只进入 3% 临界区）</strong>：距 S4 最近的是阳光电源约 6.85%（S4 62.00 元）、紫金矿业约 9.75%、泽璟制药约 10.46%、长江电力约 10.89%，其余 9 只距 S4 均在 12.00% 以上；13 只 S4 全部守住。</li>
+</ul>
+<h3>止盈/止损参考表</h3>
+<table>
+<thead>
+<tr>
+<th>股票</th>
+<th>现价</th>
+<th>T1 短期</th>
+<th>T2 中期</th>
+<th>T3 波段</th>
+<th>T4 趋势</th>
+<th>S4 硬止损</th>
+<th>距 S4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中芯国际</td>
+<td>119.34</td>
+<td>124.74</td>
+<td>114.40</td>
+<td>122.72</td>
+<td>139.98</td>
+<td>94.80</td>
+<td>25.89%</td>
+</tr>
+<tr>
+<td>中科曙光</td>
+<td>82.20</td>
+<td>79.01</td>
+<td>78.19</td>
+<td>79.64</td>
+<td>88.00</td>
+<td>66.11</td>
+<td>24.34%</td>
+</tr>
+<tr>
+<td>阳光电源</td>
+<td>66.25</td>
+<td>71.59</td>
+<td>76.48</td>
+<td>80.11</td>
+<td>91.30</td>
+<td>62.00</td>
+<td>6.85%</td>
+</tr>
+<tr>
+<td>亨通光电</td>
+<td>38.60</td>
+<td>38.62</td>
+<td>48.03</td>
+<td>60.13</td>
+<td>76.35</td>
+<td>33.88</td>
+<td>13.93%</td>
+</tr>
+<tr>
+<td>兆易创新</td>
+<td>218.44</td>
+<td>221.74</td>
+<td>279.54</td>
+<td>329.61</td>
+<td>413.43</td>
+<td>194.00</td>
+<td>12.60%</td>
+</tr>
+<tr>
+<td>佰维存储</td>
+<td>144.80</td>
+<td>132.99</td>
+<td>157.16</td>
+<td>183.79</td>
+<td>228.56</td>
+<td>111.35</td>
+<td>30.04%</td>
+</tr>
+<tr>
+<td>澜起科技</td>
+<td>143.69</td>
+<td>140.90</td>
+<td>167.12</td>
+<td>191.10</td>
+<td>233.19</td>
+<td>123.00</td>
+<td>16.82%</td>
+</tr>
+<tr>
+<td>长江电力</td>
+<td>30.64</td>
+<td>31.03</td>
+<td>29.80</td>
+<td>30.49</td>
+<td>32.25</td>
+<td>27.63</td>
+<td>10.89%</td>
+</tr>
+<tr>
+<td>百济神州</td>
+<td>292.00</td>
+<td>286.00</td>
+<td>269.47</td>
+<td>283.05</td>
+<td>311.00</td>
+<td>237.84</td>
+<td>22.77%</td>
+</tr>
+<tr>
+<td>药明康德</td>
+<td>148.12</td>
+<td>148.34</td>
+<td>151.14</td>
+<td>156.19</td>
+<td>171.20</td>
+<td>131.90</td>
+<td>12.30%</td>
+</tr>
+<tr>
+<td>泽璟制药</td>
+<td>79.00</td>
+<td>78.53</td>
+<td>92.59</td>
+<td>102.46</td>
+<td>121.59</td>
+<td>71.52</td>
+<td>10.46%</td>
+</tr>
+<tr>
+<td>紫金矿业</td>
+<td>24.76</td>
+<td>24.48</td>
+<td>27.76</td>
+<td>29.96</td>
+<td>34.53</td>
+<td>22.56</td>
+<td>9.75%</td>
+</tr>
+<tr>
+<td>汇川技术</td>
+<td>55.10</td>
+<td>54.07</td>
+<td>53.41</td>
+<td>54.90</td>
+<td>58.86</td>
+<td>48.50</td>
+<td>13.61%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>说明</strong>：现价高于 T1 短期止盈的有 7 只（中科曙光、佰维存储、澜起科技、百济神州、泽璟制药、紫金矿业、汇川技术）；高于 T2 的有 5 只（中芯国际、中科曙光、长江电力、百济神州、汇川技术）；高于 T3 的有 4 只（中科曙光、长江电力、百济神州、汇川技术）。亨通光电收 38.60 元，距 T1 38.62 元仅 0.02 元；药明康德收 148.12 元，距 T1 148.34 元仅 0.22 元，均在 T1 下方。百济神州收 292.00 元，距 T4 趋势目标 311.00 元 19.00 元。中科曙光收 82.20 元，距 T4 88.00 元 5.80 元，现价高于 T1 至 T3 三档，按纪律持有观察、不追高。13 只 S4 参考线今日收盘全部守住。</p>
+<p><strong>纪律措辞</strong>：按暴跌四铁律，今日上证跌 0.65%、科创50 跌 2.82%，<strong>铁律一按大盘单日跌幅口径未触发，但主线派发确认</strong>：昨日科创50 冲高回落、今日跌破昨日低点，昨日放量定性为派发量，12 月 4 日触发的降仓纪律继续执行，不因个股涨多跌少而加仓。破位大跌之后、明确企稳之前不开新仓、不做短线反弹；持有仓的反抽是分批止盈的窗口，不是加仓信号；绝不越跌越补，不追暴跌中逆势上涨的冷门题材。周末消息面若无实质利好，下周一先看上证 3600.00 点与科创50 今日低点 1327.82 点能否守住，守不住继续降仓。</p>
+<h2>六、已退场/跟踪股票</h2>
+<p>跟踪口径三只（汇川技术、阳光电源、长江电力）今日分化：汇川技术涨 1.47% 收 55.10 元，仍在 MA20 54.07 元与 MA60 53.41 元上方，现价高于 T1 54.07 元（高出 1.03 元），KDJ-J 由 26.82 回升至 52.38，MACD 柱 0.119，RSI 53.08，距 S4 48.50 元 13.61%，中线未破、持有观察，继续跟踪；阳光电源跌 1.84% 收 66.25 元，仍在 MA20 71.59 元与 MA60 76.48 元下方，现价仍在 T1 71.59 元下方，KDJ-J 0.77 仍在超卖区，MACD 柱 -1.175，均线空头排列，RSI 37.26 为全池最低，距 S4 62.00 元 6.85% 为全池最近，趋势走坏、离场观望，继续跟踪；长江电力涨 1.12% 收 30.64 元，仍在 MA20 31.03 元下方、MA60 29.80 元上方，现价低于 T1 31.03 元（低 0.39 元），KDJ-J 由 11.55 回升至 35.76，MACD 柱 -0.321，RSI 50.40，距 S4 27.63 元 10.89%，量比 1.21，防御方向今日跑赢成长，持有观察、不追高。</p>
+<h2>七、当日关键变化总结</h2>
+<ol>
+<li><strong>大盘放量收跌、主线派发确认</strong>：上证跌 0.65% 收 3629.10 点、失守 3650.00 点；深成跌 1.03% 收 10684.36 点；创业板跌 0.96% 收 2316.96 点；科创50 跌 2.82% 收 1347.97 点领跌并跌破昨日低点 1378.23 点；沪深300 跌 0.68% 收 3989.75 点、失守 4000.00 点；中证500 跌 1.14% 收 6486.88 点。两市成交 17142.13 亿元、放量约 2.82%；个股上涨约 2877 只多于下跌约 2449 只，资金切向大消费与防御。</li>
+<li><strong>股票池 3 涨 10 跌、科技链全线下挫</strong>：中芯国际跌 6.03% 居首，中科曙光新入池跌 3.88%，兆易创新跌 3.80%、佰维存储跌 3.29%（量比 1.53 放量下跌）；仅汇川技术、长江电力、药明康德收涨。</li>
+<li><strong>MACD 红柱 10 只但普遍收窄</strong>：绿柱仍 3 只，中芯国际绿柱扩大至 -1.996；红柱走强仅汇川技术 1 只，药明康德红柱收至 0.010 逼近零轴；无新增金叉死叉。</li>
+<li><strong>KDJ 超卖增至 3 只、防御 J 大幅回升</strong>：中芯国际 J=-3.53、兆易创新 J=7.52 新入超卖区，阳光电源 J=0.77；汇川技术 J 回升 25.56、长江电力回升 24.21，百济神州 J 回落 32.86 为最大回落；超买仍清零。</li>
+<li><strong>均线转弱、MA20 下方增至 6 只</strong>：中芯国际、亨通光电、兆易创新今日跌破 MA20；MA60 上方 5 只（含新入池中科曙光），8 只仍在 MA60 下方；多头排列 2 只、空头排列 1 只。</li>
+<li><strong>低吸池变为 9 只</strong>：中芯国际新入低吸池（位置 54.32%），长江电力与汇川技术位置抬升退出，中科曙光位置 73.50% 不满足；低吸只看不追。</li>
+<li><strong>三信号定性</strong>：信号一量能，两市成交 17142.13 亿元放量约 2.82% 收跌，科创50 放量跌破昨日低点，量能是派发量而非进场量，缩量企稳未出现；信号二主线，半导体 / AI 硬件 / 算力全线重挫、科创50 领跌，主线高位派发确认，资金切向大消费、电力等防御，符合主线破位加防御独涨的降仓条件，仓位压到半仓以下、不抄底成长股；信号三资金流向，半导体板块单日大额净流出（不同口径约 44.79 亿至 49.18 亿元），北向数据未公布、不编造数值；外资回补加主线主力资金重新净流入同时出现之前，不谈加仓。</li>
+</ol>
+<h2>当日重要新闻汇总</h2>
+<ol>
+<li><strong>A股六大指数收跌、科创50 跌 2.82% 领跌，个股涨多跌少</strong>：12 月 11 日上证收跌 0.65% 报 3629.10 点，深证成指跌 1.03% 报 10684.36 点，创业板指跌 0.96% 报 2316.96 点，科创50 跌 2.82% 报 1347.97 点，北证50 跌 1.58%。小家电、厨卫电器、旅游酒店、航空机场等大消费方向领涨，贵金属、半导体、IT 服务领跌；半导体行业跌约 3.35%，中芯国际跌 6.03%。映射 A股：指数与个股背离，权重科技拖累指数、资金切向防御，主线派发确认，降仓纪律不变。（Longbridge / 智通财经，2026-12-11）</li>
+<li><strong>隔夜美股三大指数约跌 3.00%，英伟达跌 5.46%，AI 融资担忧发酵</strong>：美股周四三大指数均跌约 3.00%，道指跌 3.13% 报 49148.59 点，纳指跌 3.03%，费城半导体指数跌约 4.69%；英伟达跌 5.46%，CoreWeave 跌约 6.40%、Nebius 跌约 9.90%，AI 数据中心融资与电力、土地瓶颈担忧升温，Nscale 暂停西弗吉尼亚数据中心项目寻找融资。映射 A股：算力硬件链今日全线重挫的直接外因，AI 硬件估值与融资叙事松动，A股算力链反抽只减不加。（Longbridge、EastFrontier，2026-12-11）</li>
+<li><strong>美国 11 月 CPI 恰符预期：整体同比 3.70%、核心同比 2.90%</strong>：美国劳工统计局 12 月 10 日公布 11 月 CPI，整体环比跌 0.10%、同比涨 3.70%，核心环比涨 0.20%（此前连续三月涨 0.30%）、同比涨 2.90%，均与市场预期一致；能源环比跌 4.60%、汽油跌 8.60% 拉低整体，食品涨 0.50%、住房涨 0.40%。映射 A股：CPI 无软惊喜，美联储 2027 年再加息两次的点阵图路径未被数据挑战，成长股估值压制延续。（美国劳工统计局 / CNBC，经搜索摘要，2026-12-10）</li>
+<li><strong>美联储加息至 4.00% 至 4.25%，点阵图指向 2027 年再加息两次</strong>：美联储 12 月 9 日以 12 比 0 全票加息 25 个基点，为 2026 年第二次加息；2027 年底利率中位预测由 9 月的 4.10% 上调至 4.60%，2027 年核心 PCE 通胀预测由 2.50% 上调至 2.70%。香港金管局 12 月 10 日跟随上调基本利率 25 个基点至 4.50%。映射 A股：紧缩路径而非单次加息是定价核心，港股与 A股成长方向承压，防御与高股息相对占优。（美联储 / 路透，经搜索摘要，2026-12-09 至 2026-12-11）</li>
+<li><strong>美国国防法案拟收紧对华芯片设备出口，半导体国产替代与出口管制双向发酵</strong>：美国年度国防法案文本拟进一步限制中国获取 AI 芯片，并要求盟友收紧对华芯片制造设备出口，半导体设备出口管制担忧与 AI 融资担忧叠加，亚太科技股普跌，日经225 跌约 3.80%、韩国 KOSPI 跌约 5.36%。映射 A股：出口管制中期利好国产替代逻辑，但短线与全球 AI 硬件抛售同向，半导体链先看止跌信号、不左侧抄底。（Yonhap Infomax、HK Business Wire，2026-12-11）</li>
+</ol>
+<h2>八、明日（下一交易日）关注</h2>
+<ul>
+<li>□ 上证能否守住 3600.00 点与今日低点 3604.43 点；科创50 能否守住今日低点 1327.82 点并收回 1378.23 点，守不住继续降仓</li>
+<li>□ 创业板能否守住 2316.96 点；沪深300 能否收回 4000.00 点；两市成交缩量下跌还是继续放量下跌</li>
+<li>□ 半导体与算力链能否止跌：中芯国际 J=-3.53 超卖后能否收回 MA20 124.74 元，中科曙光能否守住 MA20 79.01 元与多头排列</li>
+<li>□ 佰维存储量比 1.53 放量下跌后抛压是否衰减；兆易创新 J=7.52 超卖、跌破 MA20 后能否企稳</li>
+<li>□ 防御方向持续性：长江电力、汇川技术位置抬升退出低吸池后能否站稳 MA20，资金切向防御是否延续</li>
+<li>□ 阳光电源距 S4 62.00 元 6.85%、J=0.77 超卖，空头排列下是否逼近硬止损</li>
+<li>□ 周末消息面：中央经济工作会议定调、美国 AI 融资与出口管制后续、美股周五收盘对下周一开盘的映射</li>
+</ul>
+<p><em>报告生成时间 2026-12-11 20:30 | 数据截至 2026年12月11日收盘 | 基于 Tushare Pro + 新浪财经数据分析</em></p>
+<section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
+<p class="meta"><span class="lz">发布日期：2026-12-11 · 数据基准：2026-12-11 · 类型：晚间</span><span class="le">Published 2026-12-11 · Data as of 2026-12-11 · Evening</span></p>
+<footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
+<p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
+<script>
+(function(){
+  if(!window.fetch)return;
+  var key=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/\//g,'-')||'index';
+  function fill(cls,v){document.querySelectorAll('.'+cls).forEach(function(e){e.textContent=v.toLocaleString('en-US');});}
+  function show(){var b=document.getElementById('pv-line');if(b)b.hidden=false;}
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/'+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-num',d.value);show();}}).catch(function(){});
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/site-total').then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-total',d.value);show();}}).catch(function(){});
+})();
+</script>
+</div>
+<div id="donatefloat">
+  <button id="donatefloat-open" type="button" hidden><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></button>
+  <div id="donatefloat-panel">
+    <button id="donatefloat-close" type="button" aria-label="关闭打赏窗口">&times;</button>
+    <div class="donate-title"><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></div>
+    <img class="donate-coffee" src="../assets/donate-coffee.jpg" alt="Buy me a coffee">
+    <img class="donate-qr" src="../assets/donate-wechat2.png" alt="微信支付收款码">
+    <div class="donate-label"><span class="lz">微信</span><span class="le">WeChat</span></div>
+    <img class="donate-qr" src="../assets/donate-alipay2.png" alt="支付宝收款码">
+    <div class="donate-label"><span class="lz">支付宝</span><span class="le">Alipay</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('donatefloat-panel'),
+      openBtn=document.getElementById('donatefloat-open'),
+      closeBtn=document.getElementById('donatefloat-close');
+  function setClosed(closed,save){
+    panel.hidden=closed;
+    openBtn.hidden=!closed;
+    if(save){try{localStorage.setItem('drx_donate_closed',closed?'1':'0');}catch(e){}}
+  }
+  var wasClosed=false;
+  try{wasClosed=localStorage.getItem('drx_donate_closed')==='1';}catch(e){}
+  if(window.matchMedia&&matchMedia('(max-width:600px)').matches){wasClosed=true;}
+  setClosed(wasClosed,false);
+  closeBtn.addEventListener('click',function(){setClosed(true,true);});
+  openBtn.addEventListener('click',function(){setClosed(false,true);});
+})();
+</script><script>
+(function(){
+  function effective(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark'||t==='light') return t;
+    return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    var label=effective()==='dark'?(en?'Light Mode':'浅色模式'):(en?'Dark Mode':'深色模式');
+    document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){b.textContent=label;});
+  }
+  window.drxPaintTheme=paint;
+  document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nxt=effective()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',nxt);
+      try{localStorage.setItem('drx_theme',nxt);}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script><script>
+(function(){
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    document.querySelectorAll('.lang-toggle').forEach(function(b){b.textContent=en?'中文':'EN';});
+    if(window.drxPaintTheme)window.drxPaintTheme();
+  }
+  document.querySelectorAll('.lang-toggle').forEach(function(b){
+    b.addEventListener('click',function(){
+      var en=document.documentElement.getAttribute('data-lang')==='en';
+      if(en){document.documentElement.removeAttribute('data-lang');document.documentElement.lang='zh-CN';try{localStorage.setItem('drx_lang','zh');}catch(e){}}
+      else{document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';try{localStorage.setItem('drx_lang','en');}catch(e){}}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<script src="../assets/community.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1b6ae6c4d5044050b11d2fb881fff0f6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
