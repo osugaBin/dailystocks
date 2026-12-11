@@ -650,7 +650,7 @@ def extract_html_title(text):
     return ""
 
 
-CUSTOM_DIRS = {"数据掘金": "data", "金融建模": "model"}  # custom/ 子目录 -> tab id
+CUSTOM_DIRS = {"data": "data", "model": "model"}  # custom/ 子目录 -> tab id
 TAB_LABELS = {"daily": "每日报告", "data": "数据掘金", "model": "金融建模"}
 TYPE_LABEL_EN = {"morning": "Morning", "evening": "Evening", "custom": "Other",
                  "data": "Data Mining", "model": "Financial Modeling"}
@@ -670,7 +670,7 @@ _abs_file = os.path.join(SITE, "abstracts.json")
 if os.path.exists(_abs_file):
     with open(_abs_file, encoding="utf-8") as _f:
         ABSTRACTS = json.load(_f)
-MSG_DIR = os.path.join(CUSTOM_DIR, "快讯")  # 及时消息：YYYY-MM-DD-HHMM-标题.md
+MSG_DIR = os.path.join(CUSTOM_DIR, "flash")  # 及时消息：YYYY-MM-DD-HHMM-english-slug.md（标题取正文 H1）
 
 
 def collect_messages():
@@ -681,9 +681,11 @@ def collect_messages():
         m = re.match(r"(\d{4}-\d{2}-\d{2})-(\d{4})-(.+)\.md$", fname)
         if not m:
             continue
-        date, hm, title = m.group(1), m.group(2), m.group(3)
-        items.append((f"{date} {hm}", date, f"{hm[:2]}:{hm[2:]}", title,
-                      os.path.join(MSG_DIR, fname)))
+        date, hm = m.group(1), m.group(2)
+        src = os.path.join(MSG_DIR, fname)
+        h1 = extract_h1(open(src, encoding="utf-8").read())
+        title = re.sub(r"\*\*(.+?)\*\*", r"\1", h1).strip() or m.group(3)
+        items.append((f"{date} {hm}", date, f"{hm[:2]}:{hm[2:]}", title, src))
     return items
 
 
@@ -880,17 +882,13 @@ def _cn_num(s):
 
 
 def _custom_sort_key(fname):
-    """同日文章按文件名倒序；带「第X讲/第X篇」的系列文章先按序号倒序（新篇在前），「开篇」记为 0。"""
+    """同日文章按文件名倒序；系列文章（variational-lecture-NN /
+    transformer-practice-NN，开篇为 00）先按编号倒序（新篇在前）。"""
     m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)\.(md|html)$", fname)
     if not m:
         return ("", -1, fname)
-    lm = re.search(r"第([一二三四五六七八九十两]+|\d+)[讲篇]", m.group(2))
-    if not lm:
-        n = 0 if "开篇" in m.group(2) else -1
-    elif lm.group(1).isdigit():
-        n = int(lm.group(1))
-    else:
-        n = _cn_num(lm.group(1))
+    lm = re.search(r"(?:lecture|practice)-(\d+)", m.group(2))
+    n = int(lm.group(1)) if lm else -1
     return (m.group(1), n, fname)
 
 
@@ -950,17 +948,16 @@ def prevnext_html(order, idx, root):
     return "".join(parts)
 
 
-SERIES_INTRO_SLUGS = ["2026-11-03-DrX-变分法学习路径与策略实现规划",
-                      "2026-11-03-DrX-HJ方程到BS方程"]
-SERIES_STUDY_SLUGS = ["2026-11-08-DrX-变分法研究方案第二讲",
-                      "2026-11-03-DrX-美式期权变分不等式与自由边界"]
+SERIES_INTRO_SLUGS = ["2026-11-03-DrX-variational-learning-path",
+                      "2026-11-03-DrX-hj-to-bs-equation"]
+SERIES_STUDY_SLUGS = ["2026-11-08-DrX-variational-research-plan-lecture-02",
+                      "2026-11-03-DrX-american-option-variational-inequality"]
 
 
 def _is_series_slug(slug):
     """变分法专题成员：导读/专题研究固定名单 + 逐讲研读（按文件名匹配）。"""
     return (slug in SERIES_INTRO_SLUGS or slug in SERIES_STUDY_SLUGS
-            or re.search(r"变分学讲义第([一二三四五六七八九十两]+|\d+)讲",
-                         slug) is not None)
+            or re.search(r"variational-lecture-(\d+)", slug) is not None)
 
 
 SERIES_LECTURE_PHASES = [
@@ -979,10 +976,9 @@ def build_series_page(model_by_slug):
     study_slugs = SERIES_STUDY_SLUGS
     lectures = []  # (讲次, slug)
     for slug in model_by_slug:
-        m = re.search(r"变分学讲义第([一二三四五六七八九十两]+|\d+)讲", slug)
+        m = re.search(r"variational-lecture-(\d+)", slug)
         if m:
-            n = int(m.group(1)) if m.group(1).isdigit() else _cn_num(m.group(1))
-            lectures.append((n, slug))
+            lectures.append((int(m.group(1)), slug))
     lectures.sort()
 
     def _li(slug):
@@ -1156,10 +1152,10 @@ def build():
 
     # 数据掘金置顶：两个每日更新的模拟交易博客固定排在最前（新金路 → 100万组合）
     if data_cards_keyed:
-        _pinned = ["2026-10-14-DrX-100万组合模拟仓",
-                   "2026-10-14-DrX-新金路箱体回归模拟交易",
-                   "2026-12-01-DrX-滨江集团箱体对照模拟盘",
-                   "2026-11-06-SGu-双基金核心卫星模拟仓"]
+        _pinned = ["2026-10-14-DrX-portfolio-100w-sim",
+                   "2026-10-14-DrX-xinjinlu-boxreg-sim",
+                   "2026-12-01-DrX-binjiang-boxreg-control-sim",
+                   "2026-11-06-SGu-dual-fund-core-satellite-sim"]
         _map = dict(data_cards_keyed)
         tab_cards["data"] = ([_map[k] for k in _pinned if k in _map]
                              + [h for k, h in data_cards_keyed
@@ -1174,7 +1170,7 @@ def build():
     _model_by_slug = {os.path.basename(p["href"])[:-5]: (p["href"], p["title"])
                       for p in custom_pages if p["tab_id"] == "model"}
     build_series_page(_model_by_slug)
-    _series_date = max((s[:10] for s in _model_by_slug if "变分" in s),
+    _series_date = max((s[:10] for s in _model_by_slug if "variational" in s),
                        default="2026-11-03")
     _series_card = card(
         "series-variational.html", "model", "2026-11-03",
@@ -1213,10 +1209,10 @@ def build():
                      "Morning · US-China cross-market mapping / Evening · A-share close technical analysis - updated automatically on schedule"),
                   [c for _, c in daily_cards],
                   f"archive-{daily_cards[0][0][:7]}.html" if daily_cards else ""),
-        "data": (bi("量化分析与数据挖掘 — 把 .md / .html 按 <code>YYYY-MM-DD-标题</code> 命名放入 custom/数据掘金/ 重新构建",
+        "data": (bi("量化分析与数据挖掘 — 把 .md / .html 按 <code>YYYY-MM-DD-标题</code> 命名放入 custom/data/ 重新构建",
                     "Quantitative analysis and data mining - research notes and reproducible strategy studies"),
                  tab_cards["data"], "archive-data.html"),
-        "model": (bi("金融建模相关报告 — 把 .md / .html 按 <code>YYYY-MM-DD-标题</code> 命名放入 custom/金融建模/ 重新构建",
+        "model": (bi("金融建模相关报告 — 把 .md / .html 按 <code>YYYY-MM-DD-标题</code> 命名放入 custom/model/ 重新构建",
                      "Financial modeling - paper studies and derivations in stochastic control, variational methods and derivatives pricing"),
                   tab_cards["model"], "archive-model.html"),
     }
