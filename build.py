@@ -1022,6 +1022,56 @@ def build_series_page(model_by_slug):
     return total
 
 
+# Lévy 过程与金融建模专题：固定顺序名单 + 后续 DrX-levy-* 自动追加
+LEVY_ORDER_SLUGS = ["2026-12-18-DrX-levy-opening",
+                    "2026-12-18-DrX-levy-foundations",
+                    "2026-12-18-DrX-levy-infinite-divisibility",
+                    "2026-12-18-DrX-levy-examples"]
+
+
+def _is_levy_slug(slug):
+    return "DrX-levy-" in slug
+
+
+def _levy_ordered_slugs(model_by_slug):
+    fixed = [s for s in LEVY_ORDER_SLUGS if s in model_by_slug]
+    rest = sorted(s for s in model_by_slug
+                  if _is_levy_slug(s) and s not in LEVY_ORDER_SLUGS)
+    return fixed + rest
+
+
+def build_levy_series_page(model_by_slug):
+    """Lévy 过程与金融建模专题页：按阅读顺序汇编，新篇发布后自动追加。"""
+    slugs = _levy_ordered_slugs(model_by_slug)
+
+    def _li(slug):
+        href, title = model_by_slug[slug]
+        return (f'<li><a href="{href}">{htmlmod.escape(title)}</a>'
+                f'<span class="sdate">{slug[:10]}</span></li>')
+
+    total = len(slugs)
+    parts = ["<p>" + bi(
+        "本专题汇集「Lévy 过程与金融建模」系列全部文章：以 Applebaum《Lévy Processes and Stochastic Calculus》为纲，一节一篇，从测度与条件期望的基础出发，经无穷可分与 Lévy 过程的定义例子，走向跳跃模型、测度变换定价与 PIDE。文章按阅读顺序排列，新篇发布后自动追加。",
+        "This series collects all articles of the Levy Processes and Financial Modelling programme, following Applebaum's Levy Processes and Stochastic Calculus one section at a time: from measure theory and conditional expectation through infinite divisibility and the definition and examples of Levy processes, towards jump models, change-of-measure pricing and PIDEs. Articles are listed in reading order; new posts are appended automatically.") + "</p>"]
+    parts.append(
+        '<details class="series-group" open>'
+        '<summary>' + bi("全部文章 · 按阅读顺序", "All posts · in reading order")
+        + ' · ' + bi(str(total) + " 篇", str(total) + " posts")
+        + '</summary><ul class="series-list">'
+        + "".join(_li(s) for s in slugs) + '</ul></details>')
+    page = PAGE_TMPL.format(
+        title="专题 · Lévy 过程与金融建模", body="\n".join(parts),
+        meta_line=bi(f"专题 · 共 {total} 篇 · 金融建模",
+                     f"Series · {total} posts · Financial Modeling"),
+        root="", mathjax="", mermaid="", themeinit=THEME_INIT,
+        donatefloat=donatefloat_html(""), backhash="#model", prevnext="", comments="")
+    with open(os.path.join(SITE, "series-levy.html"), "w",
+              encoding="utf-8") as f:
+        f.write(page)
+    print(f"page: series-levy.html ({total} 篇)")
+    return total
+
+
 def build():
     messages = collect_messages()
     build_messages_page(messages)
@@ -1182,12 +1232,30 @@ def build():
     # 系列单篇卡片折叠成一组：专栏卡片在栏首、折叠块紧随其后、默认合上，
     # 其余文章排在折叠块之后（用户 2026-11-19 定）
     _fold_cards = [h for s, h in model_cards_keyed if _is_series_slug(s)]
-    _rest_cards = [h for s, h in model_cards_keyed if not _is_series_slug(s)]
     _fold = ('<details class="series-fold"><summary>'
              + bi(f"变分法与金融数学系列 · 全 {len(_fold_cards)} 篇（点击展开）",
                   f"Calculus of Variations series · {len(_fold_cards)} posts (click to expand)")
              + '</summary>' + "\n".join(_fold_cards) + '</details>')
-    tab_cards["model"] = [_series_card, _fold] + _rest_cards
+    # Lévy 专题入口卡 + 折叠块（同变分法体例，均不进 tab_order）
+    build_levy_series_page(_model_by_slug)
+    _levy_date = max((s[:10] for s in _model_by_slug if _is_levy_slug(s)),
+                     default="2026-12-18")
+    _levy_card = card(
+        "series-levy.html", "model", "2026-12-18",
+        "专题 · Lévy 过程与金融建模（全系列汇编）",
+        "Applebaum《Lévy Processes and Stochastic Calculus》逐节研读：一节一篇，从测度与条件期望到跳跃模型与测度变换定价——按阅读顺序汇编，一页读完整个系列。",
+        "2026-12-18", update_date=_levy_date,
+        title_html=bi("专题 · Lévy 过程与金融建模（全系列汇编）",
+                      "Series · Levy Processes and Financial Modelling"))
+    _levy_fold_cards = [h for s, h in model_cards_keyed if _is_levy_slug(s)]
+    _levy_fold = ('<details class="series-fold"><summary>'
+                  + bi(f"Lévy 过程与金融建模系列 · 全 {len(_levy_fold_cards)} 篇（点击展开）",
+                       f"Levy Processes series · {len(_levy_fold_cards)} posts (click to expand)")
+                  + '</summary>' + "\n".join(_levy_fold_cards) + '</details>')
+    _rest_cards = [h for s, h in model_cards_keyed
+                   if not _is_series_slug(s) and not _is_levy_slug(s)]
+    tab_cards["model"] = ([_series_card, _fold, _levy_card, _levy_fold]
+                          + _rest_cards)
 
     for p in custom_pages:
         _order = tab_order[p["tab_id"]]
