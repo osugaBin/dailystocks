@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrX-Lévy 过程与金融建模：Lévy 过程的定义与例子巡礼 · DrX Daily</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261201a">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<script>(function(){try{var t=localStorage.getItem('drx_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script><script>(function(){try{var l=localStorage.getItem('drx_lang');if(l==='en'){document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';}}catch(e){}})();</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top-row"><p class="back"><a href="../../index.html#model">← <span class="lz">全部报告</span><span class="le">All Reports</span></a></p><span class="top-btns"><a class="msg-btn drx-account-link" href="../../account.html"><span class="lz">账号</span><span class="le">Account</span></a><button type="button" class="theme-toggle lang-toggle">EN</button></span></div>
+<p class="actions"><button type="button" onclick="window.print()"><span class="lz">下载 PDF / 打印</span><span class="le">Download PDF / Print</span></button> <button type="button" class="theme-toggle">深色模式</button><span class="prevnext"><a href="../../custom/model/2026-12-18-DrX-levy-foundations.html" title="DrX-Lévy 过程与金融建模：基础篇——测度、随机变量与期望"><span class="lz">后一篇 ↑</span><span class="le">Next ↑</span></a><a href="../../custom/model/2026-12-12-regime-switching-transaction-costs-line-reading.html" title="隐藏 regime、交易成本与不交易带：从 Li–Mulvey 到 Kwon 的一条文献线"><span class="lz">前一篇 ↓</span><span class="le">Prev ↓</span></a></span></p>
+<h1><span class="lz">DrX-Lévy 过程与金融建模：Lévy 过程的定义与例子巡礼</span><span class="le">DrX-Lévy Processes and Financial Modelling: Definition and a Tour of Examples</span></h1><div class="abstract"><h3><span class="lz">英文摘要</span><span class="le">Abstract</span></h3><p>The fourth instalment of the Lévy processes and financial modelling series, covering Applebaum&#x27;s section 1.3. A Lévy process is defined by three conditions: starting at zero, stationary independent increments, and stochastic continuity, the last excluding jumps scheduled at fixed times. The tour of examples follows the triplet (b, sigma-squared, nu): Brownian motion, from Brown&#x27;s pollen and Einstein&#x27;s theory to Bachelier&#x27;s price model, is pure diffusion with quadratic variation t; Poisson and compound Poisson processes carry finitely many jumps and yield Merton&#x27;s jump-diffusion by interlacing, with Kou&#x27;s double-exponential variant; stable processes arise from the generalised central limit theorem of Lévy and Gnedenko and mark the heavy-tail boundary Mandelbrot identified in cotton prices; subordinators act as random clocks, and subordinating Brownian motion produces the Variance Gamma and Normal Inverse Gaussian models, where volatility clustering and fat tails share one source, while CGMY connects finite activity, infinite activity and diffusion in a single parameter family. A three-panel figure contrasts the path types, and a table organises the examples by triplet, path and financial prototype.</p></div>
+<p><strong>DrX Quantitative Research</strong> · 2026年12月18日</p>
+<p>上一篇讲清了无穷可分与 Lévy–Khintchine 三元组 $(b,\sigma^{2},\nu)$。这一篇进入 Applebaum 第一章第三节：先给 Lévy 过程下正式定义，然后巡礼例子——Brown 运动、Poisson 过程、复合 Poisson 过程、稳定过程、从属过程，以及把 Brown 运动装上随机时钟得到的 Variance Gamma 与 NIG。例子不是附录式的点缀：三元组的每一种形态都在某个例子里现身，金融里每一个跳跃模型都能在这一节找到原型。每个例子都从它的来历讲起，配上公式，再落到金融。</p>
+<h2>一、定义：三个条件</h2>
+<p>过程 $X = (X_{t}, t \geq 0)$ 称为 <strong>Lévy 过程</strong>，若它满足三个条件：</p>
+<ul>
+<li>(L1) $X_{0} = 0$ 几乎必然——从原点出发；</li>
+<li>(L2) 增量独立且平稳：不交区间上的增量相互独立，且 $X_{t} - X_{s}$ 的分布只依赖于时长 $t-s$；</li>
+<li>(L3) 随机连续：$t \to s$ 时 $P(|X_{t} - X_{s}| &gt; a) \to 0$ 对一切 $a &gt; 0$ 成立。</li>
+</ul>
+<p>(L2) 是灵魂：未来增量与过去独立、规律不随时间改变——「市场无记忆、机制恒定」的数学化。注意它说的是增量无记忆，不是价格无记忆：价格本身是增量的累积，全部历史都压在当前水平里，这正是有效市场假说的随机游走形态。(L3) 看似技术，含义却很实际：跳跃可以发生，但不能<strong>预定</strong>在某个固定时刻——若某时刻 $s$ 必然跳，则 $t \uparrow s$ 时 $|X_{t} - X_{s}|$ 不趋于零，违反 (L3)。财报在预定时刻公布、价格随之跳，严格说不在 Lévy 过程的框架内，要靠时变强度或事件模型另行处理；Lévy 过程的跳是「随机时刻的意外」。</p>
+<p>三条件与上一篇的三元组严丝合缝：(L2) 推出每个 $X_{t}$ 无穷可分，特征函数必为</p>
+<p>$$\phi_{X_{t}}(u) = E\lbrack e^{iuX_{t}} \rbrack = e^{t\psi(u)}$$</p>
+<p>$\psi$ 是 Lévy–Khintchine 指数；反之任给三元组 $(b,\sigma^{2},\nu)$ 都存在对应的 Lévy 过程，取 càdlàg 版本。<strong>定义、三元组、特征指数，三者互相决定</strong>——这是全书的地基等式。</p>
+<h2>二、例子一：Brown 运动——从花粉到华尔街</h2>
+<p>1827 年，植物学家 Robert Brown 在显微镜下观察悬浮在水中的花粉颗粒，发现它们永不停歇地做无规则抖动。起初以为是生命活动，后来发现无机颗粒同样如此。1905 年 Einstein 给出理论解释：抖动来自水分子热运动的随机碰撞，并导出位移的方差与时间成正比——这一年他还发表了相对论与光电效应。Perrin 的实验随后证实，原子论由此尘埃落定。数学上，Wiener 于 1923 年构造了 Brown 运动的严格概率模型，故又称 Wiener 过程。</p>
+<p>有意思的是，金融用上它比物理还早：Bachelier 在 1900 年的博士论文里就用 Brown 运动建模巴黎证券交易所的价格，比 Einstein 早五年。标准 Brown 运动 $B_{t}$ 的增量服从正态分布，</p>
+<p>$$B_{t} - B_{s} \sim N(0, t-s), \quad \mathrm{Var}(B_{t}) = t$$</p>
+<p>三元组是 $(0,1,0)$：只有扩散，没有跳。它是唯一路径连续的 Lévy 过程（$\nu = 0$ 的一般情形是带漂移的 Brown 运动）。路径的两个标志性性质值得记住：<strong>处处不可微</strong>（放大任何一段都同样粗糙），以及<strong>二次变差</strong> $\lbrack B \rbrack_{t} = t$——增量平方和收敛到时间本身，这是 Itô 积分里 $(dB_{t})^{2} = dt$ 的来源，第四章的主角。</p>
+<p>金融里它撑起 Black–Scholes 世界：对数价格 $X_{t} = \mu t + \sigma B_{t}$。局限开篇已述：增量正态意味着尾部太薄、波动率微笑不存在。后面所有例子，都是在往这个骨架上加跳跃。</p>
+<h2>三、例子二：Poisson 与复合 Poisson——数事件与量跳跃</h2>
+<p>Poisson 分布来自 1837 年 Poisson 对二项分布的极限研究，后来 Bortkiewicz 用普鲁士骑兵被马踢死的年度计数验证了它——稀有事件计数的经典。强度 $\lambda$ 的 Poisson 过程 $N_{t}$ 是它的过程版本：$N_{t}$ 是 $[0,t]$ 内的事件个数，</p>
+<p>$$P(N_{t} = n) = e^{-\lambda t} \frac{(\lambda t)^{n}}{n!}$$</p>
+<p>相邻事件的间隔服从指数分布且无记忆。路径是阶梯函数，每次跳高 1；Lévy 测度 $\nu = \lambda\delta_{1}$，全部质量压在 $x=1$ 一点；特征指数 $\psi(u) = \lambda(e^{iu} - 1)$。</p>
+<p><strong>复合 Poisson 过程</strong>把每次跳跃的大小随机化：</p>
+<p>$$Y_{t} = \sum_{k=1}^{N_{t}} Z_{k}, \quad E\lbrack e^{iuY_{t}} \rbrack = \exp\left\lbrace \lambda t \left( \phi_{Z}(u) - 1 \right) \right\rbrace$$</p>
+<p>$Z_{k}$ 独立同分布、与 $N_{t}$ 独立。均值与方差一目了然：$E\lbrack Y_{t} \rbrack = \lambda t E\lbrack Z \rbrack$，$\mathrm{Var}(Y_{t}) = \lambda t E\lbrack Z^{2} \rbrack$。Lévy 测度 $\nu(dx) = \lambda f_{Z}(x)\,dx$，总质量 $\nu(\mathbb{R}) = \lambda &lt; \infty$：有限时间内只有有限次跳，跳与跳之间路径是平的（加漂移后是斜线）。这是<strong>有限活动</strong>跳跃的原型。</p>
+<p>金融里最著名的用法是 Merton（1976）跳跃扩散：</p>
+<p>$$X_{t} = \mu t + \sigma B_{t} + \sum_{k=1}^{N_{t}} Z_{k}, \quad Z_{k} \sim N(\mu_{J}, \sigma_{J}^{2})$$</p>
+<p>Applebaum 把这种独立叠加称为 interlacing（交织）：Gaussian 部分与复合 Poisson 部分相加，三元组逐项相加。事件风险——财报、政策、违约——的建模语言就是它：平时扩散，偶尔一跳。Kou（2002）把 $Z$ 换成双指数分布，换来期权定价的解析式；框架不变，换的只是跳跃分布。</p>
+<h2>四、例子三：稳定过程——中心极限定理的另一半</h2>
+<p>本科的中心极限定理说：独立同分布、方差有限的变量之和，标准化后趋于正态。Lévy 与 Gnedenko 在 20 世纪 30 年代补全了另一半：<strong>方差无限时，极限是稳定分布</strong>。$\alpha$-稳定 Lévy 过程满足缩放律</p>
+<p>$$X_{ct} \overset{d}{=} c^{1/\alpha} X_{t}, \quad \alpha \in (0,2\rbrack$$</p>
+<p>时间放大 $c$ 倍，空间放大 $c^{1/\alpha}$ 倍。$\alpha = 2$ 是 Brown 运动；$\alpha &lt; 2$ 时路径纯跳、无限活动、方差无限，Lévy 测度是幂律 $\nu(dx) = C|x|^{-1-\alpha}dx$。Mandelbrot 在 1960 年代研究棉花价格时发现收益尾部远厚于正态，主张用稳定分布建模——这是分形金融的起点。上一篇说过它在金融里的位置：厚尾的理论边界。现代模型向它折中：保留无限活动与厚尾，用指数衰减驯服大跳，使方差与指数矩存在、定价可行。</p>
+<h2>五、例子四：从属过程——给市场装随机时钟</h2>
+<p>只增不减的 Lévy 过程称为<strong>从属过程</strong>（subordinator）：漂移非负、$\sigma = 0$、$\nu$ 支撑在 $(0,\infty)$ 上。Poisson 过程是最简单的；Gamma 过程的增量服从 Gamma 分布，路径纯跳无限活动但变差有限；$\frac{1}{2}$-稳定从属过程是 Brown 运动的首达时过程；逆高斯从属过程与之相近。</p>
+<p>从属过程本身未必直接建模价格，它的真正威力是<strong>当随机时钟用</strong>。取 Brown 运动 $B$ 与独立的从属过程 $T_{t}$，复合</p>
+<p>$$X_{t} = B_{T_{t}}$$</p>
+<p>仍是 Lévy 过程，称为 Brown 运动的从属化（subordination）。直觉极动人：市场有自己的时钟，消息密集时时钟走得快、价格波动大，消息清淡时时钟几乎停摆——波动率聚集与厚尾由此一并产生，且不需要另加跳跃，时钟的跳跃自动变成价格的跳跃。特征函数也随之复合：$\phi_{X_{t}}(u) = E\lbrack e^{-T_{t}u^{2}/2} \rbrack$，即时钟分布的 Laplace 变换，闭式可得性由此而来。</p>
+<p>两个金融明星正是这样构造的：</p>
+<ul>
+<li><strong>Variance Gamma（VG）</strong>：$T_{t}$ 取 Gamma 过程。Madan–Carr–Chang（1998）的模型，无限活动纯跳，尾部指数衰减，特征函数是初等函数的幂；</li>
+<li><strong>Normal Inverse Gaussian（NIG）</strong>：$T_{t}$ 取逆高斯从属过程。Barndorff-Nielsen 的模型，半厚尾（semi-heavy tail），特征函数同样有闭式。</li>
+</ul>
+<p>CGMY 模型则从 Lévy 测度一端推广 VG：</p>
+<p>$$\nu(dx) = C \frac{e^{-Mx}}{x^{1+Y}}dx\ (x&gt;0), \quad \nu(dx) = C \frac{e^{Gx}}{|x|^{1+Y}}dx\ (x&lt;0)$$</p>
+<p>参数 $Y$ 控制小跳活动性：$Y \to 0$ 回到 VG，$Y \to 2$ 逼近 Brown 运动——一个参数族把有限活动、无限活动与扩散连成连续谱，Carr–Geman–Madan–Yor（2002）用它拟合指数期权微笑，至今仍是跳跃模型的标杆之一。</p>
+<p><img alt="三种路径形态：Brown 运动（只有扩散）、复合 Poisson（有限跳）、Variance Gamma（无限小跳）" src="levy-examples.png" /></p>
+<p>上图并排三种路径：左为 Brown 运动，连续而粗糙；中为复合 Poisson，跳与跳之间是平的；右为 Variance Gamma，无扩散却处处在跳，小跳密集到路径看似连续、实则纯跳。三元组决定路径形态，这张图就是 $(b,\sigma^{2},\nu)$ 的肖像。</p>
+<h2>六、例子巡礼的读法</h2>
+<p>把例子按三元组排开，谱系一目了然：</p>
+<table>
+<thead>
+<tr>
+<th>过程</th>
+<th>$\sigma^{2}$</th>
+<th>$\nu$</th>
+<th>路径</th>
+<th>金融原型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brown 运动</td>
+<td>$&gt;0$</td>
+<td>$0$</td>
+<td>连续</td>
+<td>Black–Scholes</td>
+</tr>
+<tr>
+<td>Poisson / 复合 Poisson</td>
+<td>$0$</td>
+<td>有限</td>
+<td>有限跳、段间平坦</td>
+<td>事件风险</td>
+</tr>
+<tr>
+<td>Merton 跳跃扩散</td>
+<td>$&gt;0$</td>
+<td>有限</td>
+<td>扩散 + 有限跳</td>
+<td>财报跳空</td>
+</tr>
+<tr>
+<td>Gamma / VG / NIG / CGMY</td>
+<td>$0$</td>
+<td>无限</td>
+<td>无限小跳</td>
+<td>波动聚集 + 厚尾</td>
+</tr>
+<tr>
+<td>$\alpha$-稳定（$\alpha&lt;2$）</td>
+<td>$0$</td>
+<td>幂律无限</td>
+<td>无限跳、方差无限</td>
+<td>厚尾边界</td>
+</tr>
+</tbody>
+</table>
+<p>读这一节的方法，是把每个例子都问三遍：三元组是什么、路径长什么样、特征函数写不写得出。三个问题答完，第五章讲测度变换与定价时，每个模型在风险中性测度下如何变形，就都有了落点。</p>
+<h2>七、本篇小结与下一讲</h2>
+<ul>
+<li>Lévy 过程由三个条件定义：起点为零、增量独立平稳、随机连续（跳跃不能预定在固定时刻）；与三元组、特征指数 $e^{t\psi(u)}$ 互相决定；</li>
+<li>Brown 运动从花粉抖动到 Bachelier 的价格模型，只有扩散、路径连续、二次变差为 $t$；</li>
+<li>Poisson 数事件、复合 Poisson 量跳跃，Merton 模型是扩散与复合 Poisson 的交织；</li>
+<li>稳定过程是广义中心极限定理的极限，自相似、方差无限，标出厚尾边界；</li>
+<li>从属过程是随机时钟：Brown 运动从属化得到 VG 与 NIG，波动聚集与厚尾同源；CGMY 用一个参数连通有限活动、无限活动与扩散。</li>
+</ul>
+<p>下一讲进入 §1.4 卷积半群：把「分布随时间演化」写成半群语言，它是第三章生成元与定价 PIDE 的前奏。</p>
+<section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
+<p class="meta"><span class="lz">2026-12-18 发布 · 类型：金融建模</span><span class="le">Published 2026-12-18 · Financial Modeling</span></p>
+<footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
+<p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
+<script>
+(function(){
+  if(!window.fetch)return;
+  var key=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/\//g,'-')||'index';
+  function fill(cls,v){document.querySelectorAll('.'+cls).forEach(function(e){e.textContent=v.toLocaleString('en-US');});}
+  function show(){var b=document.getElementById('pv-line');if(b)b.hidden=false;}
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/'+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-num',d.value);show();}}).catch(function(){});
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/site-total').then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-total',d.value);show();}}).catch(function(){});
+})();
+</script>
+</div>
+<div id="donatefloat">
+  <button id="donatefloat-open" type="button" hidden><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></button>
+  <div id="donatefloat-panel">
+    <button id="donatefloat-close" type="button" aria-label="关闭打赏窗口">&times;</button>
+    <div class="donate-title"><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></div>
+    <img class="donate-coffee" src="../../assets/donate-coffee.jpg" alt="Buy me a coffee">
+    <img class="donate-qr" src="../../assets/donate-wechat2.png" alt="微信支付收款码">
+    <div class="donate-label"><span class="lz">微信</span><span class="le">WeChat</span></div>
+    <img class="donate-qr" src="../../assets/donate-alipay2.png" alt="支付宝收款码">
+    <div class="donate-label"><span class="lz">支付宝</span><span class="le">Alipay</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('donatefloat-panel'),
+      openBtn=document.getElementById('donatefloat-open'),
+      closeBtn=document.getElementById('donatefloat-close');
+  function setClosed(closed,save){
+    panel.hidden=closed;
+    openBtn.hidden=!closed;
+    if(save){try{localStorage.setItem('drx_donate_closed',closed?'1':'0');}catch(e){}}
+  }
+  var wasClosed=false;
+  try{wasClosed=localStorage.getItem('drx_donate_closed')==='1';}catch(e){}
+  if(window.matchMedia&&matchMedia('(max-width:600px)').matches){wasClosed=true;}
+  setClosed(wasClosed,false);
+  closeBtn.addEventListener('click',function(){setClosed(true,true);});
+  openBtn.addEventListener('click',function(){setClosed(false,true);});
+})();
+</script><script>
+(function(){
+  function effective(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark'||t==='light') return t;
+    return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    var label=effective()==='dark'?(en?'Light Mode':'浅色模式'):(en?'Dark Mode':'深色模式');
+    document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){b.textContent=label;});
+  }
+  window.drxPaintTheme=paint;
+  document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nxt=effective()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',nxt);
+      try{localStorage.setItem('drx_theme',nxt);}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script><script>
+(function(){
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    document.querySelectorAll('.lang-toggle').forEach(function(b){b.textContent=en?'中文':'EN';});
+    if(window.drxPaintTheme)window.drxPaintTheme();
+  }
+  document.querySelectorAll('.lang-toggle').forEach(function(b){
+    b.addEventListener('click',function(){
+      var en=document.documentElement.getAttribute('data-lang')==='en';
+      if(en){document.documentElement.removeAttribute('data-lang');document.documentElement.lang='zh-CN';try{localStorage.setItem('drx_lang','zh');}catch(e){}}
+      else{document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';try{localStorage.setItem('drx_lang','en');}catch(e){}}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<script src="../../assets/community.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1b6ae6c4d5044050b11d2fb881fff0f6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
