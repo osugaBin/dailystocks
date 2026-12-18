@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrX-Lévy 过程与金融建模：基础篇——测度、随机变量与期望 · DrX Daily</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261201a">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<script>(function(){try{var t=localStorage.getItem('drx_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script><script>(function(){try{var l=localStorage.getItem('drx_lang');if(l==='en'){document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';}}catch(e){}})();</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top-row"><p class="back"><a href="../../index.html#model">← <span class="lz">全部报告</span><span class="le">All Reports</span></a></p><span class="top-btns"><a class="msg-btn drx-account-link" href="../../account.html"><span class="lz">账号</span><span class="le">Account</span></a><button type="button" class="theme-toggle lang-toggle">EN</button></span></div>
+<p class="actions"><button type="button" onclick="window.print()"><span class="lz">下载 PDF / 打印</span><span class="le">Download PDF / Print</span></button> <button type="button" class="theme-toggle">深色模式</button><span class="prevnext"><a href="../../custom/model/2026-12-18-DrX-levy-opening.html" title="DrX-Lévy 过程与金融建模：开篇"><span class="lz">后一篇 ↑</span><span class="le">Next ↑</span></a><a href="../../custom/model/2026-12-12-regime-switching-transaction-costs-line-reading.html" title="隐藏 regime、交易成本与不交易带：从 Li–Mulvey 到 Kwon 的一条文献线"><span class="lz">前一篇 ↓</span><span class="le">Prev ↓</span></a></span></p>
+<h1><span class="lz">DrX-Lévy 过程与金融建模：基础篇——测度、随机变量与期望</span><span class="le">DrX-Lévy Processes and Financial Modelling: Foundations — Measure, Random Variables and Expectation</span></h1><div class="abstract"><h3><span class="lz">英文摘要</span><span class="le">Abstract</span></h3><p>The foundations instalment of the Lévy processes and financial modelling series, covering Applebaum&#x27;s review of measure and probability. A sigma-algebra is read as an information set, a random variable as a measurable function, and expectation is rebuilt from its Lebesgue integral construction: weighted averages of simple variables, monotone approximation for nonnegative variables, and the positive-negative decomposition, with integrability as the threshold that heavy tails can violate. Conditional expectation receives the fullest treatment: it is a random variable rather than a number, characterised by measurability and the integral identity over the conditioning sigma-algebra, existing by Radon-Nikodym and unique almost surely, geometrically the orthogonal projection onto the information subspace and hence the mean-square best predictor. The tower property, taking out what is known, independence and conditional Jensen follow, martingales appear as conditional expectation read dynamically along a filtration, and the pricing formula V0 = e^{-rT} E^Q[H] ties the foundations to the whole series.</p></div>
+<p><strong>DrX Quantitative Research</strong> · 2026年12月18日</p>
+<p>开篇立了动机：价格带跳、尾部厚、微笑存在，所以需要 Lévy 过程。这一篇打地基，对应 Applebaum 第一章第一节「测度与概率复习」。地基里最值得讲透的是<strong>期望</strong>与<strong>条件期望</strong>——期望在本科概率论里以「加权平均」的面目出现，到了测度论里却变成一个积分；条件期望则从「已知某事件时的平均」推广为「给定信息集时的最佳预测」。这两个概念是后面鞅、停时、随机积分与测度变换的共同地基，也是整个金融定价的中心：<strong>定价，就是算一个（条件）期望</strong>。</p>
+<h2>一、样本空间、事件与 σ-代数</h2>
+<p>概率论的起点不是公式，而是三个对象：</p>
+<ul>
+<li><strong>样本空间</strong> $\Omega$：一次随机试验所有可能结果的集合。掷一次骰子，$\Omega = \lbrace 1,2,3,4,5,6 \rbrace$；看一只股票明天的价格，$\Omega$ 可以是 $(0,\infty)$，也可以是更抽象的路径空间。</li>
+<li><strong>事件</strong>：$\Omega$ 的子集，「结果落在某个范围内」这类命题。事件的全体记为 $\mathcal{F}$。</li>
+<li><strong>概率测度</strong> $P$：给每个事件赋一个 $[0,1]$ 之间的数，满足 $P(\Omega)=1$ 与可数可加性。</li>
+</ul>
+<p>为什么事件的全体 $\mathcal{F}$ 要满足一串公理（包含 $\Omega$、对补集封闭、对可数并封闭，即 <strong>σ-代数</strong>）？因为我们要对事件做逻辑运算并谈概率：「A 或 B」「A 不发生」「A、B、C……至少一个发生」，这些运算的结果必须还是事件，概率才有定义。σ-代数就是「能谈概率的命题全体」必须满足的最低结构。</p>
+<p>这不是形式主义。在金融里，σ-代数有直接的含义：<strong>信息</strong>。$\mathcal{F}_{t}$ 表示到时刻 $t$ 为止能观测到的全部信息——价格走过的路径、公布过的数据。$\mathcal{F}_{s} \subseteq \mathcal{F}_{t}$（$s&lt;t$）就是「信息随时间累积」。后面条件期望、鞅、停时，全部是围绕「相对于哪个 σ-代数」展开的。先把这个直觉钉住：<strong>σ-代数 = 信息集</strong>。</p>
+<h2>二、随机变量与分布</h2>
+<p><strong>随机变量</strong> $X$ 是从 $\Omega$ 到 $\mathbb{R}$ 的可测函数：对任何 Borel 集 $B$，$\lbrace \omega : X(\omega) \in B \rbrace$ 必须是事件。可测性保证「$X$ 落在 $B$ 里」这个命题能谈概率。</p>
+<p>随机变量的全部概率信息压缩在它的<strong>分布</strong>（律）里：</p>
+<p>$$\mu_{X}(B) = P(X \in B)$$</p>
+<p>$\mu_{X}$ 是 $\mathbb{R}$ 上的概率测度。若它有密度 $f$，即 $\mu_{X}(B) = \int_{B} f(x)\,dx$，就是本科里熟悉的情形；但分布也可以是离散的（骰子）、奇异的，或三者的混合。Lévy 过程的增量分布一般没有初等密度，靠特征函数刻画——这是第一章后半的主题。</p>
+<h2>三、期望：它到底是什么</h2>
+<h3>3.1 本科定义为什么不够</h3>
+<p>本科定义：离散时 $E\lbrack X \rbrack = \sum_{k} x_{k} p_{k}$，连续时 $E\lbrack X \rbrack = \int x f(x)\,dx$。两个公式、两种情形，中间地带（既不离散也不绝对连续的分布）无处安放；而且「为什么期望可以逐项相加」「极限与期望何时能交换」这类问题，本科定义答不了。</p>
+<p>测度论的解法是把期望统一定义为<strong>积分</strong>：</p>
+<p>$$E\lbrack X \rbrack = \int_{\Omega} X(\omega)\,P(d\omega)$$</p>
+<p>右边是 Lebesgue 积分。它不是换个记号，而是换了一套构造：先对最简单的随机变量定义，再逐级扩张，最后用极限定理保证扩张合理。下面把构造走一遍。</p>
+<h3>3.2 构造三步</h3>
+<p><strong>第一步：简单随机变量。</strong> 若 $X$ 只取有限个值，$X = \sum_{k=1}^{n} a_{k} \mathbf{1}_{A_{k}}$（$A_{k}$ 是事件，$\mathbf{1}_{A}$ 是示性函数），定义</p>
+<p>$$E\lbrack X \rbrack = \sum_{k=1}^{n} a_{k} P(A_{k})$$</p>
+<p>这就是加权平均，权重是概率。注意：定义只依赖 $X$ 的取值与对应事件的概率，不依赖表示方式——这一点需要验证，但成立。</p>
+<p><strong>第二步：非负随机变量。</strong> 若 $X \geq 0$，取一列简单随机变量 $X_{n} \uparrow X$（逐点单调上升逼近，标准构造是把值域切成小格），定义</p>
+<p>$$E\lbrack X \rbrack = \lim_{n\to\infty} E\lbrack X_{n} \rbrack$$</p>
+<p>极限可以是 $+\infty$。关键定理是<strong>单调收敛定理</strong>保证这个定义与逼近列的选取无关。直觉上：把 $X$ 的图像从下方用阶梯函数逼近，阶梯的「概率加权面积」取极限。</p>
+<p><strong>第三步：一般随机变量。</strong> 分解 $X = X^{+} - X^{-}$，其中 $X^{+} = \max(X,0)$，$X^{-} = \max(-X,0)$，定义</p>
+<p>$$E\lbrack X \rbrack = E\lbrack X^{+} \rbrack - E\lbrack X^{-} \rbrack$$</p>
+<p>前提是右边不同时为 $\infty$。若 $E\lbrack |X| \rbrack &lt; \infty$，称 $X$ <strong>可积</strong>，期望是有限数；若 $E\lbrack X^{+} \rbrack = E\lbrack X^{-} \rbrack = \infty$，期望<strong>不存在</strong>——这不是病态构造，厚尾分布下真实发生：Cauchy 分布的期望就不存在。金融里这对应「平均收益无意义」的极端厚尾情形，Lévy 测度的大跳尾部正是为刻画这类现象准备的。</p>
+<h3>3.3 期望的四条支柱性质</h3>
+<p>构造完成后，四条性质撑起后面全部理论：</p>
+<p><strong>线性性</strong>：$E\lbrack aX + bY \rbrack = aE\lbrack X \rbrack + bE\lbrack Y \rbrack$，不需要独立性。这是期望最反直觉也最有用的性质——组合的期望收益是各资产期望收益的加权和，与相关性无关；相关性只进入方差。</p>
+<p><strong>单调性</strong>：$X \leq Y$ 蕴含 $E\lbrack X \rbrack \leq E\lbrack Y \rbrack$。定价里「收益处处占优则价格不低」就是它。</p>
+<p><strong>控制收敛定理</strong>：若 $X_{n} \to X$ 且 $|X_{n}| \leq Y$、$E\lbrack Y \rbrack &lt; \infty$，则 $E\lbrack X_{n} \rbrack \to E\lbrack X \rbrack$。极限与期望交换的条件写在这里——数值模拟里「样本平均收敛到期望」的大数定律、期权定价里离散化逼近的合法性，靠的都是它和它的亲戚。</p>
+<p><strong>用分布计算</strong>：$E\lbrack g(X) \rbrack = \int_{\mathbb{R}} g(x)\,\mu_{X}(dx)$。算期望不必回到 $\Omega$，知道分布就够了。特征函数 $E\lbrack e^{iuX} \rbrack$ 就是 $g(x)=e^{iux}$ 的特例——Lévy–Khintchine 表示写的正是这个期望。</p>
+<h3>3.4 方差与矩</h3>
+<p>方差 $\mathrm{Var}(X) = E\lbrack (X - E\lbrack X \rbrack)^{2} \rbrack$ 是期望的派生量：先中心化，再平方取期望。它度量的是「偏离均值的平均平方距离」。矩 $E\lbrack |X|^{p} \rbrack$ 是否有限，刻画尾部的厚薄：$p$ 越大要求尾部越薄。Lévy 过程的矩存在性由 Lévy 测度的大跳部分决定，这是第二章的主题；金融里「方差不存在但期望存在」的分布（如某些稳定分布）正是厚尾建模的极端形态。</p>
+<h2>四、条件期望：给定信息时的最佳预测</h2>
+<p>期望回答「平均是多少」，条件期望回答「<strong>已知这些信息时，平均是多少</strong>」。它是全书使用频率最高的概念——鞅、停时、随机积分、测度变换，每一章都在对它做文章。这一节把它从直觉到定义讲透。</p>
+<h3>4.1 从离散情形看直觉</h3>
+<p>先看最具体的情形。设事件 $A$ 已发生且 $P(A) &gt; 0$，则</p>
+<p>$$E\lbrack X \mid A \rbrack = \frac{E\lbrack X \mathbf{1}_{A} \rbrack}{P(A)}$$</p>
+<p>就是把样本空间限制在 $A$ 上重新算平均。若信息是「随机变量 $Y$ 的取值」，则 $E\lbrack X \mid Y = y \rbrack$ 是 $y$ 的函数；把 $y$ 换回 $Y$ 本身，得到 $E\lbrack X \mid Y \rbrack$——注意它是一个<strong>随机变量</strong>，随 $Y$ 的实现而变。这一步是理解条件期望的第一个关口：<strong>条件期望不是数，是随机变量</strong>；它是在信息揭晓之前就写好的「预测规则」，信息一到，代入即得预测值。</p>
+<p>金融里最自然的例子：$\mathcal{F}_{t}$ 是到时刻 $t$ 的全部市场信息，$H$ 是到期收益，则 $E\lbrack H \mid \mathcal{F}_{t} \rbrack$ 是「站在时刻 $t$、看着已走出的价格路径，对到期收益的预测」。它随路径演化，本身构成一个过程——定价过程正是它的贴现版本。</p>
+<h3>4.2 为什么需要测度论的定义</h3>
+<p>离散直觉在连续情形立刻撞墙：$\lbrace Y = y \rbrace$ 的概率通常为零，上面的分式无从谈起。测度论的解法是绕开「条件在零概率事件上」，改为<strong>条件在 σ-代数上</strong>：信息不是单个事件，而是事件全体 $\mathcal{G} \subseteq \mathcal{F}$。</p>
+<p><strong>定义</strong>：设 $X$ 可积，$\mathcal{G} \subseteq \mathcal{F}$ 是子 σ-代数。条件期望 $E\lbrack X \mid \mathcal{G} \rbrack$ 是满足以下两条的随机变量：</p>
+<ol>
+<li>它相对于 $\mathcal{G}$ 可测（即它只使用 $\mathcal{G}$ 中的信息）；</li>
+<li>对一切 $A \in \mathcal{G}$，有 $\int_{A} E\lbrack X \mid \mathcal{G} \rbrack\,dP = \int_{A} X\,dP$。</li>
+</ol>
+<p>第二条的含义是：在 $\mathcal{G}$ 能分辨的任何事件上，预测与真实值的平均一致——预测在信息集内部无系统偏差。这样的随机变量存在（由 Radon–Nikodym 定理保证），且在几乎必然意义下唯一：两个版本只可能在一个零概率集上不同。存在性证明不在此展开，但请记住结论的形态：<strong>条件期望是被两条性质刻画的随机变量，而不是一个计算公式</strong>。本科公式 $E\lbrack X \mid A \rbrack$ 与 $E\lbrack X \mid Y = y \rbrack$ 都是它的特例。</p>
+<h3>4.3 几何图像：投影</h3>
+<p>若 $E\lbrack X^{2} \rbrack &lt; \infty$，条件期望有一个极清晰的几何意义：它是 $X$ 在「$\mathcal{G}$-可测随机变量全体」这个子空间上的<strong>正交投影</strong>。也就是说，在所有只使用 $\mathcal{G}$ 信息的预测规则里，条件期望使均方误差 $E\lbrack (X - Z)^{2} \rbrack$ 最小——它是均方意义下的最佳预测。信息越多（$\mathcal{G}$ 越大），投影子空间越大，预测越准；$\mathcal{G} = \mathcal{F}$ 时投影就是 $X$ 本身，$\mathcal{G} = \lbrace \emptyset, \Omega \rbrace$（无信息）时投影退化为常数 $E\lbrack X \rbrack$。期望与条件期望由此统一：<strong>期望是无信息时的条件期望</strong>。</p>
+<h3>4.4 四条常用性质</h3>
+<p><strong>塔式法则</strong>：若 $\mathcal{G}_{1} \subseteq \mathcal{G}_{2}$，则 $E\lbrack E\lbrack X \mid \mathcal{G}_{2} \rbrack \mid \mathcal{G}_{1} \rbrack = E\lbrack X \mid \mathcal{G}_{1} \rbrack$。信息少的预测，是信息多的预测再平均。特别地 $E\lbrack E\lbrack X \mid \mathcal{G} \rbrack \rbrack = E\lbrack X \rbrack$。动态定价的一致性——今天的价格等于明天的价格再贴现取期望——就是塔式法则。</p>
+<p><strong>提出已知量</strong>：若 $Z$ 相对于 $\mathcal{G}$ 可测（即 $Z$ 在信息 $\mathcal{G}$ 下已知），则 $E\lbrack ZX \mid \mathcal{G} \rbrack = Z\,E\lbrack X \mid \mathcal{G} \rbrack$。已知量可以当常数提出。贴现因子、已实现的价格，都是这样提出来的。</p>
+<p><strong>独立性</strong>：若 $X$ 与 $\mathcal{G}$ 独立，则 $E\lbrack X \mid \mathcal{G} \rbrack = E\lbrack X \rbrack$——信息与 $X$ 无关，预测不更新。Lévy 过程增量独立于过去，正是靠这条让未来增量的条件期望退化为无条件期望。</p>
+<p><strong>条件 Jensen 不等式</strong>：$\varphi$ 为凸函数时 $\varphi(E\lbrack X \mid \mathcal{G} \rbrack) \leq E\lbrack \varphi(X) \mid \mathcal{G} \rbrack$。风险厌恶、凸性定价调整（如凸性校正）的数学根源在此。</p>
+<h3>4.5 鞅：条件期望的动态形态</h3>
+<p>把条件期望沿时间排开，就得到全书的主角。过程 $M_{t}$ 称为<strong>鞅</strong>，若它可积、适应于信息流 $\mathcal{F}_{t}$，且对 $s &lt; t$，</p>
+<p>$$E\lbrack M_{t} \mid \mathcal{F}_{s} \rbrack = M_{s}$$</p>
+<p>即「对未来的最佳预测等于当前值」——公平游戏，无系统漂移。无套利定价的数学形态正是：贴现价格过程在风险中性测度下是鞅。Brown 运动是鞅，补偿 Poisson 过程是鞅，Lévy 过程的鞅部分（Lévy–Itô 分解中的小跳补偿项）也是鞅。第二章将正式展开鞅与停时；此处只需记住，鞅不是新概念，而是条件期望沿信息流的动态读法。</p>
+<h2>五、为什么定价就是算期望</h2>
+<p>把上面拼起来，金融定价的核心公式只有一行。设衍生品到期收益为 $H$，无风险利率为 $r$，则无套利价格</p>
+<p>$$V_{0} = e^{-rT} E^{Q}\lbrack H \rbrack$$</p>
+<p>其中 $Q$ 是风险中性测度（等价鞅测度）。读这一行需要本篇的全部地基：$H$ 是随机变量，$E^{Q}$ 是相对于测度 $Q$ 的积分，$Q$ 与真实世界测度 $P$ 的关系是测度变换——第五章的主题。跳跃市场里 $Q$ 不唯一，选哪个 $Q$ 就是选哪种风险定价原则；但无论选哪个，价格都是一个期望。</p>
+<p>所以期望不是概率论的入门练习，而是定价机器的引擎。把它从积分构造开始学明白，后面的鞅、停时、随机积分、测度变换，每一章都是在回答「这个期望相对于什么信息、在哪个测度下、沿什么路径取」。</p>
+<h2>六、本篇小结与下一讲</h2>
+<ul>
+<li>σ-代数是信息集，随机变量是可测函数，分布是随机变量的全部概率信息；</li>
+<li>期望是 Lebesgue 积分：简单函数加权平均 → 非负函数单调逼近 → 正负部分相减；可积性 $E\lbrack |X| \rbrack &lt; \infty$ 是期望有限的门槛，厚尾可以让它不存在；</li>
+<li>线性性、单调性、控制收敛、用分布计算，四条性质撑起后续理论；</li>
+<li>条件期望是「给定信息集时的最佳预测」：它本身是随机变量，由可测性与积分等式两条性质刻画（Radon–Nikodym 保证存在、几乎必然唯一），几何上是向信息子空间的正交投影；塔式法则、提出已知量、独立性、条件 Jensen 是其四条常用性质，鞅是它沿信息流的动态形态；</li>
+<li>定价公式 $V_{0} = e^{-rT}E^{Q}\lbrack H \rbrack$ 把本篇地基与全书主线接上。</li>
+</ul>
+<p>下一讲进入第一章第二节：无穷可分性——为什么 Lévy 过程的增量分布必须无穷可分，以及特征函数如何成为刻画分布的完备工具。</p>
+<section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
+<p class="meta"><span class="lz">2026-12-18 发布 · 类型：金融建模</span><span class="le">Published 2026-12-18 · Financial Modeling</span></p>
+<footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
+<p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
+<script>
+(function(){
+  if(!window.fetch)return;
+  var key=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/\//g,'-')||'index';
+  function fill(cls,v){document.querySelectorAll('.'+cls).forEach(function(e){e.textContent=v.toLocaleString('en-US');});}
+  function show(){var b=document.getElementById('pv-line');if(b)b.hidden=false;}
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/'+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-num',d.value);show();}}).catch(function(){});
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/site-total').then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-total',d.value);show();}}).catch(function(){});
+})();
+</script>
+</div>
+<div id="donatefloat">
+  <button id="donatefloat-open" type="button" hidden><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></button>
+  <div id="donatefloat-panel">
+    <button id="donatefloat-close" type="button" aria-label="关闭打赏窗口">&times;</button>
+    <div class="donate-title"><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></div>
+    <img class="donate-coffee" src="../../assets/donate-coffee.jpg" alt="Buy me a coffee">
+    <img class="donate-qr" src="../../assets/donate-wechat2.png" alt="微信支付收款码">
+    <div class="donate-label"><span class="lz">微信</span><span class="le">WeChat</span></div>
+    <img class="donate-qr" src="../../assets/donate-alipay2.png" alt="支付宝收款码">
+    <div class="donate-label"><span class="lz">支付宝</span><span class="le">Alipay</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('donatefloat-panel'),
+      openBtn=document.getElementById('donatefloat-open'),
+      closeBtn=document.getElementById('donatefloat-close');
+  function setClosed(closed,save){
+    panel.hidden=closed;
+    openBtn.hidden=!closed;
+    if(save){try{localStorage.setItem('drx_donate_closed',closed?'1':'0');}catch(e){}}
+  }
+  var wasClosed=false;
+  try{wasClosed=localStorage.getItem('drx_donate_closed')==='1';}catch(e){}
+  if(window.matchMedia&&matchMedia('(max-width:600px)').matches){wasClosed=true;}
+  setClosed(wasClosed,false);
+  closeBtn.addEventListener('click',function(){setClosed(true,true);});
+  openBtn.addEventListener('click',function(){setClosed(false,true);});
+})();
+</script><script>
+(function(){
+  function effective(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark'||t==='light') return t;
+    return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    var label=effective()==='dark'?(en?'Light Mode':'浅色模式'):(en?'Dark Mode':'深色模式');
+    document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){b.textContent=label;});
+  }
+  window.drxPaintTheme=paint;
+  document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nxt=effective()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',nxt);
+      try{localStorage.setItem('drx_theme',nxt);}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script><script>
+(function(){
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    document.querySelectorAll('.lang-toggle').forEach(function(b){b.textContent=en?'中文':'EN';});
+    if(window.drxPaintTheme)window.drxPaintTheme();
+  }
+  document.querySelectorAll('.lang-toggle').forEach(function(b){
+    b.addEventListener('click',function(){
+      var en=document.documentElement.getAttribute('data-lang')==='en';
+      if(en){document.documentElement.removeAttribute('data-lang');document.documentElement.lang='zh-CN';try{localStorage.setItem('drx_lang','zh');}catch(e){}}
+      else{document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';try{localStorage.setItem('drx_lang','en');}catch(e){}}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<script src="../../assets/community.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1b6ae6c4d5044050b11d2fb881fff0f6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
