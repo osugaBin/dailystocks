@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrX-Lévy 过程与金融建模：开篇 · DrX Daily</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261201a">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<script>(function(){try{var t=localStorage.getItem('drx_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script><script>(function(){try{var l=localStorage.getItem('drx_lang');if(l==='en'){document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';}}catch(e){}})();</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top-row"><p class="back"><a href="../../index.html#model">← <span class="lz">全部报告</span><span class="le">All Reports</span></a></p><span class="top-btns"><a class="msg-btn drx-account-link" href="../../account.html"><span class="lz">账号</span><span class="le">Account</span></a><button type="button" class="theme-toggle lang-toggle">EN</button></span></div>
+<p class="actions"><button type="button" onclick="window.print()"><span class="lz">下载 PDF / 打印</span><span class="le">Download PDF / Print</span></button> <button type="button" class="theme-toggle">深色模式</button><span class="prevnext"><a href="../../custom/model/2026-12-12-regime-switching-transaction-costs-line-reading.html" title="隐藏 regime、交易成本与不交易带：从 Li–Mulvey 到 Kwon 的一条文献线"><span class="lz">前一篇 ↓</span><span class="le">Prev ↓</span></a></span></p>
+<h1><span class="lz">DrX-Lévy 过程与金融建模：开篇</span><span class="le">DrX-Lévy Processes and Financial Modelling: Opening</span></h1><div class="abstract"><h3><span class="lz">英文摘要</span><span class="le">Abstract</span></h3><p>After the twenty-lecture variational calculus series, the financial modelling column opens a new line: re-reading David Applebaum&#x27;s Lévy Processes and Stochastic Calculus (2nd edition, Cambridge University Press, 2009), a reference from the author&#x27;s doctoral dissertation, now with an explicit financial-modelling purpose. Brownian motion fails markets in three ways — jumps, fat tails, and the volatility smile — and Lévy processes supply the unified correction: the Lévy–Khintchine representation compresses drift, Gaussian part and Lévy measure into a single characteristic exponent, under which Merton, Kou, Variance Gamma, NIG and CGMY models differ only in their Lévy measures. The series follows a pricing chain through the book: Lévy–Itô decomposition, stochastic integration and Itô&#x27;s formula with jumps, exponential martingales and change of measure for risk-neutral pricing in incomplete markets, and Lévy-driven SDEs, meeting the variational line where the HJB equation becomes an HJB-PIDE.</p></div>
+<p><strong>DrX Quantitative Research</strong> · 2026年12月18日</p>
+<p>变分学二十讲收官之后，金融建模栏开启一条新线：重读 David Applebaum 的《Lévy Processes and Stochastic Calculus》（第二版，Cambridge University Press，2009）。这本书是我博士论文的参考书之一，当年读它是为了学位；这一次重读，目的很明确——把它与金融建模接起来。跳跃模型、测度变换定价、带跳对冲，这些在实务里天天要用的东西，数学骨架都在这本书里。本篇是开篇：为什么 Brown 运动不够、Lévy 过程补的是哪一块、这条线打算怎么走。</p>
+<h2>一、Brown 运动不够在哪</h2>
+<p>Black–Scholes 世界的价格过程是连续的：对数价格服从 Brown 运动，增量独立、平稳、正态。这套假设给出了优美的闭式解，也留下了三个与市场对不上的地方。</p>
+<p>第一，<strong>跳跃</strong>。财报、政策、突发事件会在一瞬间把价格打到另一个水平，路径不连续。连续模型里对冲是完美复制的；一旦有跳，delta 对冲在跳跃瞬间失效，市场变不完备，定价从「复制成本」变成「选测度」的问题。</p>
+<p>第二，<strong>厚尾</strong>。真实收益的尾部比正态厚得多，极端涨跌的频率远高于正态预测。厚尾不是把波动率调大能补的——调大波动率会同时把中间部分撑宽，与期权市场报价对不上。</p>
+<p>第三，<strong>波动率微笑</strong>。同一标的、同一到期日，不同行权价的隐含波动率画出一条微笑曲线。Black–Scholes 里波动率是常数，微笑在模型内不存在；它本质上是市场在为跳跃与厚尾定价。</p>
+<p>这三件事指向同一个修正：让价格过程带跳，并且让跳的大小服从一个可以厚尾的分布。Lévy 过程正是为此而生的统一框架。</p>
+<h2>二、Lévy 过程：跳跃模型的统一语言</h2>
+<p>Lévy 过程是 Brown 运动的自然推广：增量独立、平稳，但不再要求正态，也不再要求路径连续。它的全部信息压缩在特征指数里。设 $X_{t}$ 为一维 Lévy 过程，则</p>
+<p>$$E\lbrack e^{iuX_{t}} \rbrack = e^{t\psi(u)}$$</p>
+<p>其中 Lévy–Khintchine 表示给出</p>
+<p>$$\psi(u) = ibu - \frac{1}{2}\sigma^{2}u^{2} + \int_{\mathbb{R}\setminus\lbrace 0 \rbrace} \left( e^{iux} - 1 - iux\,\mathbf{1}_{\lbrace |x| &lt; 1 \rbrace} \right) \nu(dx)$$</p>
+<p>三元组 $(b, \sigma^{2}, \nu)$ 决定一切：$b$ 是漂移，$\sigma^{2}$ 是 Brown 部分的方差率，$\nu$ 是 Lévy 测度——它刻画跳跃的强度与大小分布，满足 $\int \min(1, x^{2})\,\nu(dx) &lt; \infty$。</p>
+<p>实务里耳熟能详的跳跃模型，在这个框架里只是 Lévy 测度的不同取法：</p>
+<ul>
+<li><strong>Merton 跳扩散</strong>：$\nu$ 是有限测度（复合 Poisson），跳跃次数有限、跳幅正态；</li>
+<li><strong>Kou 双指数模型</strong>：跳幅服从双指数分布，尾部比正态厚；</li>
+<li><strong>Variance Gamma</strong>：$\nu$ 在零点附近无限活动，小跳无穷多；</li>
+<li><strong>NIG 与 CGMY</strong>：用不同的衰减率刻画小跳活动性与大跳尾部，CGMY 的参数 $Y$ 直接控制路径的粗糙程度。</li>
+</ul>
+<p>换句话说，五套参数化、五篇文献，底层是同一个对象。读懂 Lévy 测度在零点与无穷远的行为，就读懂了每个模型在为哪一种市场现象定价——小跳活动性对应高频下的价格粗糙性，大跳尾部对应事件风险与微笑的翅膀。</p>
+<h2>三、这条线怎么走：一条定价链</h2>
+<p>Applebaum 全书六章。这条研读线不按章序平均用力，而是按一条定价链组织：</p>
+<p><strong>第一章 Lévy 过程</strong>给出特征指数语言（上文的 Lévy–Khintchine 表示），先把测度与概率的基础补齐，再进入无穷可分性与卷积半群。</p>
+<p><strong>第二章随机测度与 Lévy–Itô 分解</strong>给出价格过程的结构定理：任一 Lévy 过程分解为漂移、Brown 运动、大跳复合 Poisson 与小跳补偿鞅四部分，彼此独立。补偿项是定价时跳跃风险溢价的藏身之处，后面会反复回来。</p>
+<p><strong>第四章随机积分与 Itô 公式</strong>给出带跳的微积分。带跳 Itô 公式比 Brown 版多出一项跳跃增量求和——对冲误差的来源在这一项里写得明明白白。变分系列里我们从 Hamilton–Jacobi 方程走到 Black–Scholes 方程；进入跳跃世界，HJB 方程变成 HJB-PIDE（偏积分微分方程），这是两条线的接口。</p>
+<p><strong>第五章指数鞅、测度变换与金融应用</strong>是核心章。跳跃市场不完备，等价鞅测度不唯一，定价必须选测度：Esscher 变换、最小熵测度、方差最优测度，各自对应一种风险定价原则。实务里「风险中性跳跃强度为什么和历史强度不一样」，数学回答就在这一章。Malliavin 微积分入门部分则对应 Greeks 的路径模拟计算。</p>
+<p><strong>第六章 Lévy 驱动 SDE</strong> 把过程落成模型：系数带状态依赖之后，随机波动加跳跃（如 Bates 模型）都在这一章的框架里，适定性、Markov 性、Feynman–Kac 公式与定价 PIDE 的对应都在这里收束。</p>
+<p><strong>第三章半群与生成元</strong>只取一个接口：Lévy 过程的生成元是伪微分算子，定价 PIDE 就是它加上贴现项。概率语言与 PDE 语言在此对齐。</p>
+<h2>四、读法与产出</h2>
+<p>读法是苏格拉底式的逐节推进：每节先给核心定理与证明骨架，再追问验收，习题挑与金融建模相关的做，推导全过程保留、不压缩成提纲——与变分系列同一口径。重学不假设旧知识还在，测度与概率从第一章第一节正式开始，前置概念用到时先补齐。</p>
+<p>产出上，每学完一章沉淀一篇研读发在本栏，标题以 DrX 开头，公式与数字逐项核对。变分二十讲回答的是「极值与最优控制的数学」，这条线回答的是「跳跃与不完备市场的数学」——两条线在 HJB-PIDE 处汇合，那将是本系列最值得期待的一站。</p>
+<p>下一讲从第一章第一节开始：样本空间、σ-代数与概率测度——先把地基打牢，再谈跳跃。</p>
+<section id="drx-comments" class="comments"><h2 class="comments-h"><span class="lz">留言</span><span class="le">Comments</span></h2><div class="comments-list"></div><div class="comments-form"></div><p class="comments-note"><span class="lz">留言将公开展示，请友善发言；会员由管理员开通。</span><span class="le">Comments are public. Please be kind. Membership is activated by the admin.</span></p></section>
+<p class="meta"><span class="lz">2026-12-18 发布 · 类型：金融建模</span><span class="le">Published 2026-12-18 · Financial Modeling</span></p>
+<footer class="site-foot"><span class="lz">本站内容由定时任务自动生成，仅供学习参考，不构成投资建议。</span><span class="le">Content on this site is generated automatically on a schedule, for study and reference only. Not investment advice.</span></footer>
+<p class="pv-line" id="pv-line" hidden><span class="lz">本页已被阅读 <b class="pv-num">…</b> 次 · 本站累计访问 <b class="pv-total">…</b> 次</span><span class="le">This page has been read <b class="pv-num">…</b> times · <b class="pv-total">…</b> total site visits</span></p>
+<script>
+(function(){
+  if(!window.fetch)return;
+  var key=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/\//g,'-')||'index';
+  function fill(cls,v){document.querySelectorAll('.'+cls).forEach(function(e){e.textContent=v.toLocaleString('en-US');});}
+  function show(){var b=document.getElementById('pv-line');if(b)b.hidden=false;}
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/'+encodeURIComponent(key)).then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-num',d.value);show();}}).catch(function(){});
+  fetch('https://abacus.jasoncameron.dev/hit/drx-xreport/site-total').then(function(r){return r.json();}).then(function(d){if(d&&typeof d.value==='number'){fill('pv-total',d.value);show();}}).catch(function(){});
+})();
+</script>
+</div>
+<div id="donatefloat">
+  <button id="donatefloat-open" type="button" hidden><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></button>
+  <div id="donatefloat-panel">
+    <button id="donatefloat-close" type="button" aria-label="关闭打赏窗口">&times;</button>
+    <div class="donate-title"><span class="lz">赞赏我的开发</span><span class="le">Buy me a coffee</span></div>
+    <img class="donate-coffee" src="../../assets/donate-coffee.jpg" alt="Buy me a coffee">
+    <img class="donate-qr" src="../../assets/donate-wechat2.png" alt="微信支付收款码">
+    <div class="donate-label"><span class="lz">微信</span><span class="le">WeChat</span></div>
+    <img class="donate-qr" src="../../assets/donate-alipay2.png" alt="支付宝收款码">
+    <div class="donate-label"><span class="lz">支付宝</span><span class="le">Alipay</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('donatefloat-panel'),
+      openBtn=document.getElementById('donatefloat-open'),
+      closeBtn=document.getElementById('donatefloat-close');
+  function setClosed(closed,save){
+    panel.hidden=closed;
+    openBtn.hidden=!closed;
+    if(save){try{localStorage.setItem('drx_donate_closed',closed?'1':'0');}catch(e){}}
+  }
+  var wasClosed=false;
+  try{wasClosed=localStorage.getItem('drx_donate_closed')==='1';}catch(e){}
+  if(window.matchMedia&&matchMedia('(max-width:600px)').matches){wasClosed=true;}
+  setClosed(wasClosed,false);
+  closeBtn.addEventListener('click',function(){setClosed(true,true);});
+  openBtn.addEventListener('click',function(){setClosed(false,true);});
+})();
+</script><script>
+(function(){
+  function effective(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark'||t==='light') return t;
+    return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    var label=effective()==='dark'?(en?'Light Mode':'浅色模式'):(en?'Dark Mode':'深色模式');
+    document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){b.textContent=label;});
+  }
+  window.drxPaintTheme=paint;
+  document.querySelectorAll('.theme-toggle:not(.lang-toggle)').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nxt=effective()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',nxt);
+      try{localStorage.setItem('drx_theme',nxt);}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script><script>
+(function(){
+  function paint(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    document.querySelectorAll('.lang-toggle').forEach(function(b){b.textContent=en?'中文':'EN';});
+    if(window.drxPaintTheme)window.drxPaintTheme();
+  }
+  document.querySelectorAll('.lang-toggle').forEach(function(b){
+    b.addEventListener('click',function(){
+      var en=document.documentElement.getAttribute('data-lang')==='en';
+      if(en){document.documentElement.removeAttribute('data-lang');document.documentElement.lang='zh-CN';try{localStorage.setItem('drx_lang','zh');}catch(e){}}
+      else{document.documentElement.setAttribute('data-lang','en');document.documentElement.lang='en';try{localStorage.setItem('drx_lang','en');}catch(e){}}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+<script src="../../assets/community.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1b6ae6c4d5044050b11d2fb881fff0f6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
