@@ -485,34 +485,73 @@ def md_to_html(text):
 
 
 def collapse_daily_records(body, keep_days=3):
-    """「三、每日记录」小节只展开最近 keep_days 天，更早条目折叠进 <details>。
+    """「每日记录」小节倒序呈现：最近 keep_days 天展开在最前，更早折叠。
 
     条目以 <h3>YYYY-MM-DD 开头；按不同日期计天数（同一天多条一并展开）。
-    md 源文件保持全量，只改页面呈现；每日追加新条目后自动滚动折叠。
+    md 源文件保持全量与原顺序，只改页面呈现：源文件正序（逐日追加）时
+    整体倒过来，源文件已倒序（如 SGu 逐日插到顶部）时保持原样。
+    条目里与正文上半部分重复的图片（固定名覆盖的最新图）只展示一次，
+    后面的重复图及其说明行一并去掉，历史条目只留文字。
     """
-    marker = "<h2>三、每日记录</h2>"
-    idx = body.find(marker)
-    if idx < 0:
+    m = re.search(r"<h2>[^<]*每日记录</h2>", body)
+    if not m:
         return body
-    head, rest = body[:idx + len(marker)], body[idx + len(marker):]
-    entries = list(re.finditer(r"<h3>(\d{4}-\d{2}-\d{2})", rest))
-    if not entries:
+    head, rest = body[:m.end()], body[m.end():]
+    nxt = rest.find("<h2>")
+    tail = ""
+    if nxt >= 0:
+        rest, tail = rest[:nxt], rest[nxt:]
+    starts = list(re.finditer(r"<h3>(\d{4}-\d{2}-\d{2})", rest))
+    if not starts:
         return body
+    preamble = rest[:starts[0].start()]
+    chunks = []
+    for i, s in enumerate(starts):
+        end = starts[i + 1].start() if i + 1 < len(starts) else len(rest)
+        chunks.append([s.group(1), rest[s.start():end]])
+    # 文末免责行挂在源文件最后一条上，摘出来固定放回最末尾
+    footer = ""
+    fm = re.search(r"(?:<hr\s*/>\s*)?<p><em>本模拟[^<]*</em></p>\s*$",
+                   chunks[-1][1])
+    if fm:
+        footer = fm.group(0)
+        chunks[-1][1] = chunks[-1][1][:fm.start()]
+    if chunks[0][0] < chunks[-1][0]:
+        chunks.reverse()
+    # 去掉重复展示的图片：上半部分已出现过的图，条目里不再重复
+    seen = set(re.findall(r'<img[^>]*src="([^"]+)"', head))
+    for chunk in chunks:
+        removed = []
+
+        def _drop(mm):
+            if mm.group(1) in seen:
+                removed.append(mm.group(1))
+                return ""
+            seen.add(mm.group(1))
+            return mm.group(0)
+
+        chunk[1] = re.sub(r'<p>\s*<img[^>]*src="([^"]+)"[^>]*>\s*</p>',
+                          _drop, chunk[1])
+        chunk[1] = re.sub(r'<img[^>]*src="([^"]+)"[^>]*>', _drop, chunk[1])
+        if removed:
+            chunk[1] = re.sub(r"<li>当日[^<]*图[^<]*：</li>\s*", "",
+                              chunk[1])
     dates = []
-    for m in entries:
-        if m.group(1) not in dates:
-            dates.append(m.group(1))
+    for d, _ in chunks:
+        if d not in dates:
+            dates.append(d)
     if len(dates) <= keep_days:
-        return body
-    keep = set(dates[-keep_days:])
-    split = next(m.start() for m in entries if m.group(1) in keep)
-    older, recent = rest[:split], rest[split:]
-    n_old = sum(1 for m in entries if m.start() < split)
+        return head + preamble + "".join(c for _, c in chunks) + footer + tail
+    keep = set(dates[:keep_days])
+    recent = "".join(c for d, c in chunks if d in keep)
+    older_chunks = [(d, c) for d, c in chunks if d not in keep]
+    older = "".join(c for _, c in older_chunks)
     details = (f'<details class="older-records"><summary>'
-               f'更早的记录（共 {n_old} 条 · {dates[0]} 至 '
-               f'{dates[-keep_days - 1]}，点击展开）</summary>\n'
+               f'更早的记录（共 {len(older_chunks)} 条 · '
+               f'{older_chunks[-1][0]} 至 {older_chunks[0][0]}，'
+               f'点击展开）</summary>\n'
                + older + "</details>\n")
-    return head + details + recent
+    return head + preamble + recent + details + footer + tail
 
 
 def extract_h1(text):
